@@ -1,4 +1,5 @@
 import {
+  Program,
   Scholarship,
   ScholarshipCoverage,
   ScholarshipFundingType,
@@ -50,6 +51,11 @@ export const studyLevelLabel = (v: StudyLevel) => labelOf(STUDY_LEVELS, v);
 export const socialCategoryLabel = (v: SocialCategory) =>
   labelOf(SOCIAL_CATEGORIES, v);
 
+// Share of tuition covered: as stated, else 100% for a fully funded
+// scholarship; null when unknown
+export const scholarshipPercent = (s: Scholarship): number | null =>
+  s.coveragePercent ?? (s.coverage === "full" ? 100 : null);
+
 // Where it can be used: country, destination label, or both
 export const scholarshipDestination = (s: Scholarship) =>
   s.countryName ?? s.destinationLabel ?? s.countryId ?? "—";
@@ -87,7 +93,7 @@ export function scholarshipStatus(s: Scholarship): {
 export interface StudentProfile {
   level: StudyLevel | ""; // "" = not given
   workExperienceYears: number | null;
-  gender: "woman" | "man" | "";
+  gender: "female" | "male" | "other" | "";
   category: SocialCategory | "general" | "";
 }
 
@@ -121,7 +127,7 @@ export function matchProfile(
       `Needs ${months % 12 === 0 ? `${months / 12} year${months === 12 ? "" : "s"}` : `${months} months`} of work experience`,
     );
   }
-  if (p.gender === "man" && s.womenOnly) reasons.push("Only for women");
+  if (p.gender === "male" && s.womenOnly) reasons.push("Only for women");
   if (
     p.category &&
     s.socialCategories.length > 0 &&
@@ -134,6 +140,53 @@ export function matchProfile(
 
   const notes: string[] = [];
   if (s.needBased) notes.push("Check the family income limit");
-  if (s.womenOnly && !p.gender) notes.push("Only for women");
+  // "Other": a women-only scholarship may or may not accept them
+  if (s.womenOnly && (!p.gender || p.gender === "other")) {
+    notes.push("Only for women");
+  }
   return { eligible: reasons.length === 0, reasons, notes };
+}
+
+// The scholarship study level a program falls under (programs.level);
+// null when the program has no level set
+export function programStudyLevel(level: Program["level"]): StudyLevel | null {
+  switch (level) {
+    case "Undergraduate":
+      return "bachelors";
+    case "Postgraduate":
+    case "Executive":
+      return "masters";
+    case "Doctoral":
+      return "phd";
+    case "Vocational":
+      return "diploma";
+    default:
+      return null;
+  }
+}
+
+// How a scholarship fits the program a student wants to study:
+// "program" = tagged for it, "open" = not tied to programs but open at its
+// level, null = not for this program.
+export type ProgramFit = "program" | "open" | null;
+
+export function programFit(
+  s: Scholarship,
+  program: Program,
+  // Program slugs each university offers, by university id
+  universityPrograms: Map<string, string[]>,
+): ProgramFit {
+  if (s.programIds.length > 0) {
+    return s.programIds.includes(program.id) ? "program" : null;
+  }
+  const level = programStudyLevel(program.level);
+  if (level && s.studyLevels.length > 0 && !s.studyLevels.includes(level)) {
+    return null;
+  }
+  // A university's own scholarship only helps if it offers the program
+  const offered = s.universityId ? universityPrograms.get(s.universityId) : undefined;
+  if (offered && offered.length > 0 && !offered.includes(program.slug)) {
+    return null;
+  }
+  return "open";
 }

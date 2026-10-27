@@ -17,6 +17,8 @@ import {
   LayoutDashboard,
   Zap,
   Sparkles,
+  FilePenLine,
+  Gauge,
   Library,
   SlidersHorizontal,
   CalendarClock,
@@ -50,6 +52,9 @@ import { AdminBuyersTab } from "@/components/admin/AdminBuyersTab";
 import { AdminAICounsellorKBTab } from "@/components/admin/AdminAICounsellorKBTab";
 import { AdminStudyDataTab } from "@/components/admin/AdminStudyDataTab";
 import { AdminTestModuleTab, type TestModuleSection } from "@/components/admin/AdminTestModuleTab";
+import { AdminCourseRequestsTab } from "@/components/admin/AdminCourseRequestsTab";
+import { AdminChangeRequestsTab } from "@/components/admin/AdminChangeRequestsTab";
+import { AdminProfileScoresTab } from "@/components/admin/AdminProfileScoresTab";
 
 type AdminTab =
   | "overview"
@@ -57,6 +62,9 @@ type AdminTab =
   | "universities"
   | "countries"
   | "programs"
+  | "course-requests"
+  | "change-requests"
+  | "profile-scores"
   | "deadlines"
   | "loan-lenders"
   | "scholarships"
@@ -126,6 +134,9 @@ function AdminPortalContent() {
         "universities",
         "countries",
         "programs",
+        "course-requests",
+        "change-requests",
+        "profile-scores",
         "deadlines",
         "loan-lenders",
         "scholarships",
@@ -172,6 +183,34 @@ function AdminPortalContent() {
     );
   };
 
+  const handleRejectClaim = async (claim: any, note: string) => {
+    const res = await fetch("/api/claims/approve", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(await getAuthHeaders()),
+      },
+      body: JSON.stringify({
+        claimId: claim.id,
+        action: "rejected",
+        universityId: claim.universityId || claim.universitySlug,
+        note,
+      }),
+    });
+    if (!res.ok) {
+      const json = await res.json().catch(() => ({}));
+      throw new Error(json.error || "Failed to reject claim.");
+    }
+
+    setClaimsList((prev) =>
+      prev.map((c) =>
+        c.id === claim.id
+          ? { ...c, status: "rejected", verificationNotes: note || null }
+          : c,
+      ),
+    );
+  };
+
   const refreshClaims = async () => {
     setIsRefreshingClaims(true);
     try {
@@ -209,6 +248,51 @@ function AdminPortalContent() {
       }, 8000);
 
       return () => clearInterval(pollInterval);
+    }
+  }, [user, isVerifiedAdmin]);
+
+  // Courses universities submitted that are waiting for review
+  const [pendingCoursesCount, setPendingCoursesCount] = useState(0);
+  const refreshPendingCourses = async () => {
+    try {
+      const res = await fetch("/api/admin/course-requests", {
+        headers: await getAuthHeaders(),
+        cache: "no-store",
+      });
+      const data = await res.json();
+      if (data.success) {
+        setPendingCoursesCount(
+          data.courses.filter((c: { status: string }) => c.status === "pending")
+            .length,
+        );
+      }
+    } catch {
+      // The badge is only a hint; the tab itself reports load errors
+    }
+  };
+  // Locked-detail changes universities asked for, waiting for review
+  const [pendingChangesCount, setPendingChangesCount] = useState(0);
+  const refreshPendingChanges = async () => {
+    try {
+      const res = await fetch("/api/admin/change-requests", {
+        headers: await getAuthHeaders(),
+        cache: "no-store",
+      });
+      const data = await res.json();
+      if (data.success) {
+        setPendingChangesCount(
+          data.requests.filter((r: { status: string }) => r.status === "pending")
+            .length,
+        );
+      }
+    } catch {
+      // The badge is only a hint; the tab itself reports load errors
+    }
+  };
+  useEffect(() => {
+    if (user && isVerifiedAdmin) {
+      refreshPendingCourses();
+      refreshPendingChanges();
     }
   }, [user, isVerifiedAdmin]);
 
@@ -366,6 +450,26 @@ function AdminPortalContent() {
       icon: BookOpen,
       badge: programsList.length || null,
       badgeColor: "bg-slate-100 text-slate-700",
+    },
+    {
+      id: "course-requests" as AdminTab,
+      label: "Course Requests",
+      icon: Library,
+      badge: pendingCoursesCount > 0 ? pendingCoursesCount : null,
+      badgeColor: "bg-amber-500 text-white",
+    },
+    {
+      id: "change-requests" as AdminTab,
+      label: "Change Requests",
+      icon: FilePenLine,
+      badge: pendingChangesCount > 0 ? pendingChangesCount : null,
+      badgeColor: "bg-amber-500 text-white",
+    },
+    {
+      id: "profile-scores" as AdminTab,
+      label: "Profile Scores",
+      icon: Gauge,
+      badge: null,
     },
     {
       id: "deadlines" as AdminTab,
@@ -526,6 +630,7 @@ function AdminPortalContent() {
             <AdminClaimsTab
               claimsList={claimsList}
               onApproveClaim={handleApproveClaim}
+              onRejectClaim={handleRejectClaim}
               onRefreshClaims={refreshClaims}
               isRefreshing={isRefreshingClaims}
             />
@@ -553,6 +658,16 @@ function AdminPortalContent() {
           {activeTab === "programs" && (
             <AdminProgramsTab programsList={programsList} />
           )}
+
+          {activeTab === "course-requests" && (
+            <AdminCourseRequestsTab onReviewed={refreshPendingCourses} />
+          )}
+
+          {activeTab === "change-requests" && (
+            <AdminChangeRequestsTab onReviewed={refreshPendingChanges} />
+          )}
+
+          {activeTab === "profile-scores" && <AdminProfileScoresTab />}
 
           {activeTab === "deadlines" && (
             <AdminDeadlinesTab

@@ -2,19 +2,21 @@ import { NextResponse } from "next/server";
 import { checkClaimEmailDomain } from "@/lib/claims/domainCheck";
 import { createOtp, otpKey, OTP_TTL_MS } from "@/lib/claims/otpStore";
 import { rateLimit } from "@/lib/rateLimit";
+import {
+  isEmailConfigured,
+  sendClaimVerificationCode,
+} from "@/lib/email/sendEmail";
 
 /**
- * Issues a verification code for a university profile claim.
+ * Issues a verification code for a university profile claim and emails it
+ * to the official address (needs RESEND_API_KEY and EMAIL_FROM).
  *
- * No email provider is integrated yet, so a code can't be delivered to the
- * official email. In local development (NODE_ENV !== "production") with
- * CLAIM_OTP_DEV_MODE="true", the code is returned and shown on screen for
- * testing. Everywhere else this endpoint refuses rather than pretending a
- * code was sent — returning the code would let anyone claim any university.
+ * Without email configured, CLAIM_OTP_DEV_MODE="true" returns the code to
+ * show on screen for testing. Otherwise this endpoint refuses rather than
+ * pretending a code was sent. Turn the flag off once email works: returning
+ * the code lets anyone pass verification for any university.
  */
-const DEV_MODE =
-  process.env.NODE_ENV !== "production" &&
-  process.env.CLAIM_OTP_DEV_MODE === "true";
+const DEV_MODE = process.env.CLAIM_OTP_DEV_MODE === "true";
 
 export async function POST(request: Request) {
   try {
@@ -39,8 +41,8 @@ export async function POST(request: Request) {
     const ip =
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     if (
-      !rateLimit(`claim-otp:email:${String(officialEmail).toLowerCase()}`, 3, 10 * 60_000) ||
-      !rateLimit(`claim-otp:ip:${ip}`, 10, 10 * 60_000)
+      !(await rateLimit(`claim-otp:email:${String(officialEmail).toLowerCase()}`, 3, 10 * 60_000)) ||
+      !(await rateLimit(`claim-otp:ip:${ip}`, 10, 10 * 60_000))
     ) {
       return NextResponse.json(
         { error: "Too many verification requests. Please try again in a few minutes." },
@@ -59,8 +61,33 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: domainError }, { status: 400 });
     }
 
+    if (isEmailConfigured()) {
+      const { code } = await createOtp(otpKey(officialEmail, universityId));
+      try {
+        await sendClaimVerificationCode(
+          String(officialEmail).trim(),
+          String(universityName),
+          code,
+          OTP_TTL_MS / 60_000,
+        );
+      } catch (mailErr) {
+        console.error("Claim verification email failed:", mailErr);
+        return NextResponse.json(
+          {
+            error:
+              "We couldn't send the verification email. Please check the address and try again.",
+          },
+          { status: 502 },
+        );
+      }
+      return NextResponse.json({
+        success: true,
+        delivered: "email",
+        expiresInSeconds: OTP_TTL_MS / 1000,
+      });
+    }
+
     if (!DEV_MODE) {
-      // TODO: create the code and email it once a mail provider exists.
       return NextResponse.json(
         {
           error:
@@ -70,7 +97,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { code } = createOtp(otpKey(officialEmail, universityId));
+    const { code } = await createOtp(otpKey(officialEmail, universityId));
     return NextResponse.json({
       success: true,
       delivered: "devDisplay",

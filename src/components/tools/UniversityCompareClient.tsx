@@ -2,15 +2,14 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Building2,
-  Check,
   X,
   Plus,
   Trash2,
   DollarSign,
   Award,
-  BookOpen,
   ShieldCheck,
   ArrowRight,
   Sparkles,
@@ -18,23 +17,29 @@ import {
   Calendar,
   Layers,
   SlidersHorizontal,
-  FileCheck,
+  Trees,
 } from "lucide-react";
 import type { CompareUniversity } from "@/lib/compareTypes";
-import { formatDateOnly } from "@/lib/deadlines";
 import { useHomeModals } from "@/components/home/HomeClientContext";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { NotProvided } from "./NotProvided";
+import { ProfileReviewModal } from "./ProfileReviewModal";
+import { useAuth } from "@/lib/auth/AuthContext";
 
 const MAX_COMPARE = 5;
-const MAX_DEADLINES_SHOWN = 3;
 const MAX_SCHOLARSHIPS_SHOWN = 3;
+// Universities kept across the login round trip for shortlist help
+const SAVED_SELECTION_KEY = "compare-universities-selection";
+const LOGIN_HREF = "/login?redirect=/compare/universities";
 
 const locationOf = (uni: CompareUniversity) =>
   [uni.city, uni.countryName].filter(Boolean).join(", ");
 
 export function UniversityCompareClient() {
   const homeModals = useHomeModals();
+  const { isLoggedIn, isLoading: authLoading } = useAuth();
+  const router = useRouter();
+  const [reviewOpen, setReviewOpen] = useState(false);
   const [allUniversities, setAllUniversities] = useState<CompareUniversity[]>(
     [],
   );
@@ -55,8 +60,26 @@ export function UniversityCompareClient() {
         }
         const list: CompareUniversity[] = json.universities;
         setAllUniversities(list);
-        // Start with the top-ranked universities (API returns them ranked)
-        setSelectedSlugs(list.slice(0, MAX_COMPARE).map((u) => u.slug));
+        // The visitor's picks from before logging in, else the top-ranked
+        // universities (API returns them ranked)
+        let saved: string[] = [];
+        try {
+          const raw = sessionStorage.getItem(SAVED_SELECTION_KEY);
+          sessionStorage.removeItem(SAVED_SELECTION_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          if (Array.isArray(parsed)) {
+            saved = parsed
+              .filter((slug) => list.some((u) => u.slug === slug))
+              .slice(0, MAX_COMPARE);
+          }
+        } catch {
+          // Storage unavailable or corrupt: use the defaults
+        }
+        setSelectedSlugs(
+          saved.length > 0
+            ? saved
+            : list.slice(0, MAX_COMPARE).map((u) => u.slug),
+        );
       } catch (err) {
         console.warn("Compare universities fetch error:", err);
         setLoadError(true);
@@ -70,6 +93,28 @@ export function UniversityCompareClient() {
   const activeUnis = selectedSlugs
     .map((slug) => allUniversities.find((u) => u.slug === slug))
     .filter(Boolean) as CompareUniversity[];
+
+  // Pre-fill the review's country when every compared university shares one
+  const sharedCountry = activeUnis.every(
+    (u) => u.countryId && u.countryId === activeUnis[0]?.countryId,
+  )
+    ? (activeUnis[0]?.countryId ?? undefined)
+    : undefined;
+
+  // Shortlist help is for signed-in students; visitors log in first and
+  // come back to the same comparison
+  const requestShortlistHelp = () => {
+    if (isLoggedIn) {
+      setReviewOpen(true);
+      return;
+    }
+    try {
+      sessionStorage.setItem(SAVED_SELECTION_KEY, JSON.stringify(selectedSlugs));
+    } catch {
+      // Storage unavailable: the visitor re-adds universities
+    }
+    router.push(LOGIN_HREF);
+  };
 
   const addUniversity = (slug: string) => {
     if (
@@ -116,10 +161,9 @@ export function UniversityCompareClient() {
             University Comparison Matrix
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base font-sans font-normal">
-            Compare QS global rankings, annual tuition in INR, admission cutoffs
-            (IELTS, GRE/GMAT, Acceptance Rates), intake windows, scholarship
-            schemes, degree programs offered, and application deadlines
-            side-by-side.
+            Compare QS global rankings, annual tuition in INR, degree programs
+            offered, intake windows, scholarship schemes, post-study work
+            rights and campus life side-by-side.
           </p>
         </div>
 
@@ -174,7 +218,8 @@ export function UniversityCompareClient() {
                   </button>
                 )}
                 <button
-                  onClick={() => homeModals.openLeadModal()}
+                  disabled={authLoading}
+                  onClick={requestShortlistHelp}
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#D89A3E] px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#c4872f] cursor-pointer active:scale-98"
                 >
                   <span>Get Expert Shortlist Help</span>
@@ -341,72 +386,7 @@ export function UniversityCompareClient() {
                     ))}
                   </tr>
 
-                  {/* 3. Admission Requirements (IELTS, TOEFL, GRE/GMAT, Acceptance Rate) */}
-                  <tr className={highlightDifferences ? "bg-[#D89A3E]/10" : ""}>
-                    <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
-                      <div className="flex items-center gap-1.5">
-                        <BookOpen className="h-4 w-4 text-sky-600" />
-                        <span>Admission Requirements</span>
-                      </div>
-                    </td>
-                    {activeUnis.map((uni) => (
-                      <td key={uni.id} className="p-4 space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] text-slate-600">
-                            IELTS:
-                          </span>
-                          {uni.ieltsMinScore !== null ? (
-                            <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900 font-mono">
-                              {uni.ieltsMinScore} Min
-                            </span>
-                          ) : (
-                            <NotProvided />
-                          )}
-                        </div>
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] text-slate-600">
-                            TOEFL:
-                          </span>
-                          {uni.toeflMinScore !== null ? (
-                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 font-mono">
-                              {uni.toeflMinScore} Min
-                            </span>
-                          ) : (
-                            <NotProvided />
-                          )}
-                        </div>
-                        <div>
-                          {uni.greGmatRequired === null ? (
-                            <span className="text-[11px] text-slate-600">
-                              GRE/GMAT: <NotProvided />
-                            </span>
-                          ) : uni.greGmatRequired ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-amber-800 font-bold bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-2 py-0.5 rounded">
-                              <Check className="h-3 w-3 text-[#D89A3E]" />{" "}
-                              GRE/GMAT Required
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-800 font-bold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                              <Check className="h-3 w-3 text-emerald-600" />{" "}
-                              GRE/GMAT Waived
-                            </span>
-                          )}
-                        </div>
-                        <div className="text-[11px] text-slate-600">
-                          Acceptance Rate:{" "}
-                          {uni.acceptanceRate !== null ? (
-                            <strong className="font-mono text-[#103B47]">
-                              {uni.acceptanceRate}%
-                            </strong>
-                          ) : (
-                            <NotProvided />
-                          )}
-                        </div>
-                      </td>
-                    ))}
-                  </tr>
-
-                  {/* 4. Programs Offered */}
+                  {/* 3. Programs Offered */}
                   <tr>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
                       <div className="flex items-center gap-1.5">
@@ -416,7 +396,7 @@ export function UniversityCompareClient() {
                     </td>
                     {activeUnis.map((uni) => (
                       <td key={uni.id} className="p-4">
-                        {uni.programs.length > 0 ? (
+                        {uni.programs.length > 0 || uni.courses.length > 0 ? (
                           <div className="flex flex-wrap gap-1">
                             {uni.programs.map((prog) => (
                               <span
@@ -424,6 +404,15 @@ export function UniversityCompareClient() {
                                 className="rounded-md bg-[#1D5A6C]/10 border border-[#1D5A6C]/20 px-2 py-0.5 text-[10px] font-bold text-[#103B47]"
                               >
                                 {prog.name}
+                              </span>
+                            ))}
+                            {/* Specific courses the university lists */}
+                            {uni.courses.map((course) => (
+                              <span
+                                key={course.id}
+                                className="rounded-md bg-[#D89A3E]/10 border border-[#D89A3E]/25 px-2 py-0.5 text-[10px] font-bold text-[#103B47]"
+                              >
+                                {course.name}
                               </span>
                             ))}
                           </div>
@@ -434,7 +423,7 @@ export function UniversityCompareClient() {
                     ))}
                   </tr>
 
-                  {/* 5. Intake Semesters */}
+                  {/* 4. Intake Semesters */}
                   <tr>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
                       <div className="flex items-center gap-1.5">
@@ -459,44 +448,7 @@ export function UniversityCompareClient() {
                     ))}
                   </tr>
 
-                  {/* 6. Application Deadlines */}
-                  <tr className={highlightDifferences ? "bg-[#D89A3E]/10" : ""}>
-                    <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
-                      <div className="flex items-center gap-1.5">
-                        <FileCheck className="h-4 w-4 text-[#D89A3E]" />
-                        <span>Application Deadlines</span>
-                      </div>
-                    </td>
-                    {activeUnis.map((uni) => (
-                      <td
-                        key={uni.id}
-                        className="p-4 text-slate-800 font-medium"
-                      >
-                        {uni.deadlines.length > 0 ? (
-                          <div className="space-y-1">
-                            {uni.deadlines
-                              .slice(0, MAX_DEADLINES_SHOWN)
-                              .map((d, idx) => (
-                                <span
-                                  key={idx}
-                                  className="rounded-md bg-[#D89A3E]/15 border border-[#D89A3E]/30 text-[#103B47] font-bold px-2 py-1 text-[11px] block"
-                                >
-                                  {d.intakeTerm} {d.intakeYear}
-                                  {d.roundName && ` (${d.roundName})`}:{" "}
-                                  {d.isRolling
-                                    ? "Rolling"
-                                    : formatDateOnly(d.deadlineDate)}
-                                </span>
-                              ))}
-                          </div>
-                        ) : (
-                          <NotProvided />
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-
-                  {/* 7. Scholarships & Financial Aid */}
+                  {/* 5. Scholarships & Financial Aid */}
                   <tr>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
                       <div className="flex items-center gap-1.5">
@@ -542,7 +494,7 @@ export function UniversityCompareClient() {
                     ))}
                   </tr>
 
-                  {/* 8. Post-Study Work Permit (PSW) */}
+                  {/* 6. Post-Study Work Permit (PSW) */}
                   <tr className={highlightDifferences ? "bg-[#D89A3E]/10" : ""}>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
                       <div className="flex items-center gap-1.5">
@@ -564,7 +516,51 @@ export function UniversityCompareClient() {
                     ))}
                   </tr>
 
-                  {/* 9. Action CTAs */}
+                  {/* 7. Campus & Student Life */}
+                  <tr className={highlightDifferences ? "bg-[#D89A3E]/10" : ""}>
+                    <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
+                      <div className="flex items-center gap-1.5">
+                        <Trees className="h-4 w-4 text-emerald-600" />
+                        <span>Campus &amp; Student Life</span>
+                      </div>
+                    </td>
+                    {activeUnis.map((uni) => (
+                      <td key={uni.id} className="p-4 space-y-1.5">
+                        <div className="text-[11px] text-slate-600">
+                          Hostel / Accommodation:{" "}
+                          {uni.accommodationAvailable === null ? (
+                            <NotProvided />
+                          ) : (
+                            <strong className="text-[#103B47]">
+                              {uni.accommodationAvailable ? "Available" : "Not available"}
+                            </strong>
+                          )}
+                        </div>
+                        <div className="text-[11px] text-slate-600">
+                          Campus Area:{" "}
+                          {uni.campusAreaAcres !== null ? (
+                            <strong className="font-mono text-[#103B47]">
+                              {uni.campusAreaAcres.toLocaleString("en-IN")} acres
+                            </strong>
+                          ) : (
+                            <NotProvided />
+                          )}
+                        </div>
+                        <div className="text-[11px] text-slate-600">
+                          On-Campus Work:{" "}
+                          {uni.onCampusWorkPermitted === null ? (
+                            <NotProvided />
+                          ) : (
+                            <strong className="text-[#103B47]">
+                              {uni.onCampusWorkPermitted ? "Permitted" : "Not permitted"}
+                            </strong>
+                          )}
+                        </div>
+                      </td>
+                    ))}
+                  </tr>
+
+                  {/* 8. Action CTAs */}
                   <tr className="bg-[#FDFCF7]/40">
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
                       <span>Admissions Action</span>
@@ -598,6 +594,13 @@ export function UniversityCompareClient() {
           </>
         )}
       </div>
+
+      {reviewOpen && (
+        <ProfileReviewModal
+          onClose={() => setReviewOpen(false)}
+          defaultCountry={sharedCountry}
+        />
+      )}
     </div>
   );
 }

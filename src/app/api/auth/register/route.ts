@@ -1,6 +1,104 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import { verifyOtp } from "@/lib/claims/otpStore";
+import {
+  normalizeIndianMobile,
+  phoneAccountEmail,
+  signupOtpKey,
+} from "@/lib/auth/phoneAccount";
+
+const OTP_ERRORS: Record<string, string> = {
+  missing: "Please request a verification code first.",
+  expired: "That code has expired. Please request a new one.",
+  too_many_attempts: "Too many wrong attempts. Please request a new code.",
+  mismatch: "That code is incorrect. Please check WhatsApp and try again.",
+};
+
+/**
+ * Creates a student account keyed by its WhatsApp number once the OTP
+ * sent by /api/auth/whatsapp-otp checks out. The number is the verified
+ * identity, so the account is created confirmed and can sign in at once
+ * with the number and password.
+ */
+async function registerStudentByPhone(body: any) {
+  const { password, name, firstName, lastName, otp, marketingOptIn } = body;
+  const mobile = normalizeIndianMobile(body.phone);
+
+  if (!mobile) {
+    return NextResponse.json(
+      { error: "Please enter a valid 10-digit Indian WhatsApp number." },
+      { status: 400 },
+    );
+  }
+  if (!password || String(password).length < 8) {
+    return NextResponse.json(
+      { error: "Password must be at least 8 characters long." },
+      { status: 400 },
+    );
+  }
+  if (!otp) {
+    return NextResponse.json(
+      { error: "Please enter the code sent to your WhatsApp." },
+      { status: 400 },
+    );
+  }
+
+  const check = await verifyOtp(signupOtpKey(mobile), String(otp));
+  if (!check.ok) {
+    return NextResponse.json(
+      { error: OTP_ERRORS[check.reason] },
+      { status: 400 },
+    );
+  }
+
+  const fullName = name || `${firstName || ""} ${lastName || ""}`.trim();
+  const { data, error } = await supabaseAdmin.auth.admin.createUser({
+    email: phoneAccountEmail(mobile),
+    email_confirm: true,
+    phone: `+91${mobile}`,
+    phone_confirm: true,
+    password: String(password),
+    user_metadata: {
+      name: fullName,
+      first_name: firstName,
+      last_name: lastName,
+      role: "student",
+      phone: `+91${mobile}`,
+      whatsapp_verified: true,
+      organization: null,
+      country_slug: null,
+      country_name: null,
+      dpdp_consent: true,
+      marketing_opt_in: !!marketingOptIn,
+      shortlists: Array.isArray(body.shortlists) ? body.shortlists : [],
+    },
+  });
+
+  if (error) {
+    const msg = error.message.toLowerCase();
+    if (msg.includes("already") || msg.includes("exists")) {
+      return NextResponse.json(
+        {
+          error:
+            "An account with this WhatsApp number already exists. Please sign in.",
+        },
+        { status: 409 },
+      );
+    }
+    return NextResponse.json({ error: error.message }, { status: 400 });
+  }
+
+  return NextResponse.json({
+    success: true,
+    user: {
+      id: data.user?.id,
+      phone: `+91${mobile}`,
+      name: fullName,
+      role: "student",
+    },
+  });
+}
 
 export async function POST(request: Request) {
   try {
@@ -22,6 +120,11 @@ export async function POST(request: Request) {
     // Admin cannot be self-assigned at signup
     const SIGNUP_ROLES = ["student", "buyer", "university"];
     const safeRole = SIGNUP_ROLES.includes(role) ? role : "student";
+
+    // Students sign up with a WhatsApp number verified by OTP, not an email
+    if (safeRole === "student") {
+      return registerStudentByPhone(body);
+    }
 
     if (!email || !password) {
       return NextResponse.json(

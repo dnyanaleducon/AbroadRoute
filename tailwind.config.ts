@@ -39,6 +39,38 @@ const config: Config = {
         sans: ["var(--font-inter)", "-apple-system", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "Menlo", "monospace"],
       },
+      // Profile completeness highlights (used with motion-safe:)
+      keyframes: {
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        "reminder-in": {
+          "0%": { opacity: "0", transform: "translateY(12px) scale(0.97)" },
+          "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        shimmer: {
+          "0%": { transform: "translateX(-100%)" },
+          "60%, 100%": { transform: "translateX(250%)" },
+        },
+        "soft-pulse": {
+          "0%, 100%": { boxShadow: "0 0 0 0 rgba(234, 92, 43, 0.45)" },
+          "50%": { boxShadow: "0 0 0 6px rgba(234, 92, 43, 0)" },
+        },
+        "pop-in": {
+          "0%": { opacity: "0", transform: "translateY(4px) scale(0.9)" },
+          "15%": { opacity: "1", transform: "translateY(0) scale(1.08)" },
+          "25%, 80%": { opacity: "1", transform: "translateY(0) scale(1)" },
+          "100%": { opacity: "0", transform: "translateY(-4px) scale(1)" },
+        },
+      },
+      animation: {
+        shimmer: "shimmer 3.5s ease-in-out infinite",
+        "soft-pulse": "soft-pulse 2.4s ease-in-out infinite",
+        "pop-in": "pop-in 3s ease-out forwards",
+        "overlay-in": "fade-in 200ms ease-out",
+        "reminder-in": "reminder-in 300ms ease-out",
+      },
     },
   },
   plugins: [],

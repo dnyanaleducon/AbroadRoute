@@ -1,3 +1,4 @@
+import { adminEntryColumns } from "@/lib/dataSources";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase/server";
@@ -30,7 +31,8 @@ export async function PATCH(request: Request, { params }: Params) {
     const { id } = await params;
     if (!z.string().uuid().safeParse(id).success) return invalidId();
 
-    const parsed = deadlineInputSchema.safeParse(await request.json());
+    const body = await request.json();
+    const parsed = deadlineInputSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
         { success: false, error: parsed.error.issues[0]?.message },
@@ -42,6 +44,7 @@ export async function PATCH(request: Request, { params }: Params) {
       .from("application_deadlines")
       .update({
         ...toDeadlineRow(parsed.data),
+        ...adminEntryColumns(body, false),
         updated_at: new Date().toISOString(),
       })
       .eq("id", id)

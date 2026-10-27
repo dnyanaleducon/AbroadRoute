@@ -1,5 +1,6 @@
 "use client";
 
+import { EntrySourceBadges } from "@/components/admin/EntrySourceBadges";
 import { useCallback, useEffect, useState } from "react";
 import {
   AlertCircle,
@@ -11,7 +12,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { Country, DeadlineMilestone, DeadlineType } from "@/types";
+import { Country, DeadlineMilestone, DeadlineType, University } from "@/types";
 import { getAuthHeaders } from "@/lib/supabase/client";
 import {
   DEADLINE_TYPES,
@@ -21,6 +22,10 @@ import {
 
 interface AdminMilestonesSectionProps {
   countriesList: Country[];
+  /** Admin only: names for milestones that universities set themselves */
+  universitiesList?: University[];
+  /** Set in the university portal: manage only this university's milestones */
+  university?: { name: string };
 }
 
 const inputClass =
@@ -36,6 +41,7 @@ interface MilestoneForm {
   description: string;
   actionLabel: string;
   isActive: boolean;
+  adminLocked: boolean; // admin override: university can't edit
 }
 
 const emptyForm = (): MilestoneForm => ({
@@ -46,6 +52,7 @@ const emptyForm = (): MilestoneForm => ({
   description: "",
   actionLabel: "",
   isActive: true,
+  adminLocked: false,
 });
 
 const toForm = (m: DeadlineMilestone): MilestoneForm => ({
@@ -56,6 +63,7 @@ const toForm = (m: DeadlineMilestone): MilestoneForm => ({
   description: m.description ?? "",
   actionLabel: m.actionLabel ?? "",
   isActive: m.isActive,
+  adminLocked: m.source?.adminLocked ?? false,
 });
 
 const toBody = (f: MilestoneForm) => ({
@@ -66,24 +74,37 @@ const toBody = (f: MilestoneForm) => ({
   description: f.description || null,
   actionLabel: f.actionLabel || null,
   isActive: f.isActive,
+  adminLocked: f.adminLocked,
 });
-
-// Which set a milestone belongs to, e.g. "Germany · Application"
-const scopeLabel = (m: DeadlineMilestone) =>
-  [
-    m.countryName ?? (m.countryId ? m.countryId : "All countries"),
-    m.deadlineType ? deadlineTypeLabel(m.deadlineType) : "All types",
-  ].join(" · ");
-
-const sortMilestones = (list: DeadlineMilestone[]) =>
-  [...list].sort(
-    (a, b) =>
-      scopeLabel(a).localeCompare(scopeLabel(b)) || b.daysBefore - a.daysBefore,
-  );
 
 export function AdminMilestonesSection({
   countriesList,
+  universitiesList = [],
+  university,
 }: AdminMilestonesSectionProps) {
+  const apiBase = university
+    ? "/api/university-portal/milestones"
+    : "/api/admin/deadline-milestones";
+
+  // Which set a milestone belongs to, e.g. "Germany · Application" or
+  // "TU Munich · All types" for one a university set itself
+  const scopeLabel = (m: DeadlineMilestone) =>
+    [
+      m.universityId
+        ? (university?.name ??
+          universitiesList.find((u) => u.id === m.universityId)?.name ??
+          "A university")
+        : (m.countryName ?? (m.countryId ? m.countryId : "All countries")),
+      m.deadlineType ? deadlineTypeLabel(m.deadlineType) : "All types",
+    ].join(" · ");
+
+  const sortMilestones = (list: DeadlineMilestone[]) =>
+    [...list].sort(
+      (a, b) =>
+        scopeLabel(a).localeCompare(scopeLabel(b)) ||
+        b.daysBefore - a.daysBefore,
+    );
+
   const [milestones, setMilestones] = useState<DeadlineMilestone[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusMessage, setStatusMessage] = useState<{
@@ -98,7 +119,7 @@ export function AdminMilestonesSection({
   const fetchMilestones = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/deadline-milestones", {
+      const res = await fetch(apiBase, {
         headers: await getAuthHeaders(),
       });
       const data = await res.json();
@@ -109,7 +130,8 @@ export function AdminMilestonesSection({
     } finally {
       setLoading(false);
     }
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [apiBase]);
 
   useEffect(() => {
     fetchMilestones();
@@ -130,19 +152,14 @@ export function AdminMilestonesSection({
     if (!form) return;
     setSaving(true);
     try {
-      const res = await fetch(
-        editingId
-          ? `/api/admin/deadline-milestones/${editingId}`
-          : "/api/admin/deadline-milestones",
-        {
-          method: editingId ? "PATCH" : "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(await getAuthHeaders()),
-          },
-          body: JSON.stringify(toBody(form)),
+      const res = await fetch(editingId ? `${apiBase}/${editingId}` : apiBase, {
+        method: editingId ? "PATCH" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(await getAuthHeaders()),
         },
-      );
+        body: JSON.stringify(toBody(form)),
+      });
       const data = await res.json();
       if (!data.success) {
         setStatusMessage({ type: "error", text: data.error });
@@ -176,7 +193,7 @@ export function AdminMilestonesSection({
     )
       return;
     try {
-      const res = await fetch(`/api/admin/deadline-milestones/${m.id}`, {
+      const res = await fetch(`${apiBase}/${m.id}`, {
         method: "DELETE",
         headers: await getAuthHeaders(),
       });
@@ -204,9 +221,23 @@ export function AdminMilestonesSection({
               Countdown Milestones
             </h3>
             <p className="text-[11px] text-slate-500">
-              Steps shown under each deadline, dated N days before it. A
-              deadline uses the most specific matching set: country + type, then
-              country, then type, then &ldquo;All countries · All types&rdquo;.
+              {university ? (
+                <>
+                  Steps students see under your deadlines in the Deadline
+                  Tracker, dated N days before each deadline. Milestones for a
+                  specific deadline type are used for that type; &ldquo;All
+                  types&rdquo; covers the rest. Until you add any, students see
+                  the general plan.
+                </>
+              ) : (
+                <>
+                  Steps shown under each deadline, dated N days before it. A
+                  deadline uses the most specific matching set: its
+                  university&apos;s own (set from the university portal), then
+                  country + type, then country, then type, then &ldquo;All
+                  countries · All types&rdquo;.
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -291,23 +322,31 @@ export function AdminMilestonesSection({
                   </td>
                   <td className="px-3.5 py-3">
                     <div className="flex items-center justify-end gap-1.5">
-                      <button
-                        onClick={() => {
-                          setEditingId(m.id);
-                          setForm(toForm(m));
-                        }}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#102C57] cursor-pointer"
-                        aria-label="Edit milestone"
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        onClick={() => handleDelete(m)}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                        aria-label="Delete milestone"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
+                      <EntrySourceBadges
+                        source={m.source}
+                        portal={Boolean(university)}
+                      />
+                      {!(university && m.source?.adminLocked) && (
+                        <>
+                          <button
+                            onClick={() => {
+                              setEditingId(m.id);
+                              setForm(toForm(m));
+                            }}
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#102C57] cursor-pointer"
+                            aria-label="Edit milestone"
+                          >
+                            <Pencil className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            onClick={() => handleDelete(m)}
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                            aria-label="Delete milestone"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -342,21 +381,24 @@ export function AdminMilestonesSection({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className={labelClass}>Country</label>
-                <select
-                  value={form.countryId}
-                  onChange={(e) => updateForm("countryId", e.target.value)}
-                  className={inputClass}
-                >
-                  <option value="">All countries</option>
-                  {countriesList.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {/* A university's milestones only cover its own deadlines */}
+              {!university && (
+                <div>
+                  <label className={labelClass}>Country</label>
+                  <select
+                    value={form.countryId}
+                    onChange={(e) => updateForm("countryId", e.target.value)}
+                    className={inputClass}
+                  >
+                    <option value="">All countries</option>
+                    {countriesList.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <div>
                 <label className={labelClass}>Deadline Type</label>
                 <select
@@ -370,7 +412,10 @@ export function AdminMilestonesSection({
                   className={inputClass}
                 >
                   <option value="">All types</option>
-                  {DEADLINE_TYPES.map((t) => (
+                  {/* Visa deadlines aren't set by universities */}
+                  {DEADLINE_TYPES.filter(
+                    (t) => !university || t.value !== "visa",
+                  ).map((t) => (
                     <option key={t.value} value={t.value}>
                       {t.label}
                     </option>
@@ -434,6 +479,20 @@ export function AdminMilestonesSection({
                 />
                 Show on the public tracker
               </label>
+              {!university && (
+                <label className="flex items-center gap-2 text-xs font-semibold text-rose-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={form.adminLocked}
+                    onChange={(e) =>
+                      updateForm("adminLocked", e.target.checked)
+                    }
+                    className="h-3.5 w-3.5 accent-rose-600"
+                  />
+                  Admin override: lock so the university can&apos;t edit or
+                  delete this milestone
+                </label>
+              )}
             </div>
 
             <div className="mt-6 flex items-center justify-end gap-2 border-t border-slate-100 pt-4">

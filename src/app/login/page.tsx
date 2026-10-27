@@ -19,6 +19,32 @@ import { useAuth, UserRole } from "@/lib/auth/AuthContext";
 import { supabase } from "@/lib/supabase/client";
 import { fetchBackendShortlist } from "@/lib/cookies/shortlist";
 import { BrandLogo } from "@/components/ui/BrandSignatures";
+import {
+  normalizeIndianMobile,
+  phoneAccountEmail,
+} from "@/lib/auth/phoneAccount";
+
+const ROLE_LABELS: Record<UserRole, string> = {
+  student: "Student Dashboard",
+  buyer: "B2B Buyer Portal",
+  university: "University Portal",
+  admin: "Admin Zone",
+};
+
+/**
+ * The path, query and hash of `target` if it stays on this site, else
+ * null. Anything that resolves to another origin is rejected.
+ */
+function sameSitePath(target: string): string | null {
+  if (!target.startsWith("/") || /[\\\u0000-\u001F]/.test(target)) return null;
+  try {
+    const url = new URL(target, window.location.origin);
+    if (url.origin !== window.location.origin) return null;
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return null;
+  }
+}
 
 function LoginForm() {
   const router = useRouter();
@@ -28,6 +54,7 @@ function LoginForm() {
   const { login } = useAuth();
   const [activeRoleTab, setActiveRoleTab] = useState<UserRole>("student");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState("");
@@ -47,43 +74,23 @@ function LoginForm() {
     setActiveRoleTab(role);
   };
 
-  const detectRole = (userEmail: string): UserRole => {
-    const lower = userEmail.toLowerCase();
-    if (
-      lower.includes("consult") ||
-      lower.includes("agency") ||
-      lower.includes("buyer") ||
-      lower.includes("b2b") ||
-      lower.includes("apex")
-    )
-      return "buyer";
-    if (
-      lower.includes(".edu") ||
-      lower.includes(".ac.") ||
-      lower.includes("uni") ||
-      lower.includes("admissions") ||
-      lower.includes("utoronto") ||
-      lower.includes("toronto") ||
-      lower.includes("tum.de") ||
-      lower.includes("tcd.ie") ||
-      lower.includes("tma.uz") ||
-      lower.includes("hec.fr") ||
-      lower.includes("psl.eu") ||
-      lower.includes("tudelft.nl") ||
-      lower.includes("uniroma1.it") ||
-      lower.includes("auckland.ac.nz")
-    )
-      return "university";
-    // Admin is never inferred client-side; it comes from app_metadata only
-    return activeRoleTab === "admin" ? "student" : activeRoleTab;
-  };
-
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
 
-    const userEmail = email.trim();
+    // Students sign in with their WhatsApp number, which maps to their
+    // account's internal email; every other role signs in with email
+    const isStudentTab = activeRoleTab === "student";
+    const loginMobile = isStudentTab ? normalizeIndianMobile(phone) : null;
+    if (isStudentTab && !loginMobile) {
+      setError("Please enter your 10-digit WhatsApp number.");
+      setLoading(false);
+      return;
+    }
+    const userEmail = loginMobile
+      ? phoneAccountEmail(loginMobile)
+      : email.trim();
     if (!userEmail) {
       setError("Please enter your email address.");
       setLoading(false);
@@ -112,7 +119,9 @@ function LoginForm() {
           errMsg.toLowerCase().includes("invalid credentials")
         ) {
           setError(
-            "Invalid email or password. Please check your credentials and try again.",
+            loginMobile
+              ? "Invalid WhatsApp number or password. Please check your credentials and try again."
+              : "Invalid email or password. Please check your credentials and try again.",
           );
         } else if (errMsg.toLowerCase().includes("email not confirmed")) {
           setError("Please confirm your email address before signing in.");
@@ -126,21 +135,24 @@ function LoginForm() {
       const authedUser = data.user;
       const meta = authedUser.user_metadata || {};
 
-      // 2. Determine user role. Admin comes only from server-controlled
+      // 2. Determine the account's role. Admin comes only from server-controlled
       // app_metadata; user_metadata is user-editable and can't grant it.
-      const metaRole =
-        meta.role && meta.role !== "admin" ? (meta.role as UserRole) : null;
-      let userRole: UserRole;
-      if (authedUser.app_metadata?.role === "admin") {
-        userRole = "admin";
-      } else if (metaRole) {
-        userRole = metaRole;
-      } else if (redirectParam.includes("university")) {
-        userRole = "university";
-      } else if (redirectParam.includes("buyer")) {
-        userRole = "buyer";
-      } else {
-        userRole = detectRole(userEmail);
+      // Accounts without a stored role take the role of the selected tab.
+      const isAdmin = authedUser.app_metadata?.role === "admin";
+      const metaRole = (meta.role as UserRole) || null;
+      const userRole: UserRole = isAdmin
+        ? "admin"
+        : metaRole || (activeRoleTab === "admin" ? "student" : activeRoleTab);
+
+      // The account must belong to the portal the user chose to sign in to.
+      // An "admin" claimed only in user_metadata is never accepted anywhere.
+      if (userRole !== activeRoleTab || (userRole === "admin" && !isAdmin)) {
+        await supabase.auth.signOut();
+        setError(
+          `Invalid credentials for the ${ROLE_LABELS[activeRoleTab]}. Please check your details or select the correct role.`,
+        );
+        setLoading(false);
+        return;
       }
 
       // Dynamic default name
@@ -185,15 +197,18 @@ function LoginForm() {
         ["/portal/buyer", "buyer"],
         ["/portal/university", "university"],
       ];
+      // Only paths on this site: resolving against our origin catches
+      // tricks like "/\evil.com" or "/%09/evil.com" that browsers treat
+      // as another site, which a prefix check alone lets through.
+      const safeRedirect = sameSitePath(redirectParam);
       const redirectAllowed =
-        redirectParam.startsWith("/") &&
-        !redirectParam.startsWith("//") &&
+        safeRedirect !== null &&
         roleAreas.every(
           ([prefix, role]) =>
-            !redirectParam.startsWith(prefix) || role === userRole,
+            !safeRedirect.startsWith(prefix) || role === userRole,
         );
-      if (redirectAllowed) {
-        window.location.href = redirectParam;
+      if (redirectAllowed && safeRedirect) {
+        window.location.href = safeRedirect;
       } else if (userRole === "university") {
         window.location.href = "/portal/university";
       } else if (userRole === "buyer") {
@@ -212,11 +227,6 @@ function LoginForm() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleOAuth = (provider: "google" | "linkedin") => {
-    login(`student.${provider}@gmail.com`, "student", "Student Applicant");
-    window.location.href = "/dashboard/student";
   };
 
   return (
@@ -300,7 +310,9 @@ function LoginForm() {
                 ? "🏛️ University Partner Portal (/portal/university)"
                 : activeRoleTab === "buyer"
                   ? "🏢 B2B Consultant Lead Portal (/portal/buyer)"
-                  : "🎓 Student Dashboard (/dashboard/student)"}
+                  : activeRoleTab === "admin"
+                    ? "🛡️ Admin Zone (/admin)"
+                    : "🎓 Student Dashboard (/dashboard/student)"}
             </strong>
           </div>
 
@@ -311,31 +323,56 @@ function LoginForm() {
             </div>
           )}
 
-          {/* Email + Password Form */}
+          {/* WhatsApp number (students) or email + Password Form */}
           <form onSubmit={handleSignIn} className="mt-4 space-y-3.5 text-xs">
-            <div>
-              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#103B47] mb-1">
-                Official Email Address
-              </label>
-              <div className="relative rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] transition focus-within:border-[#1D5A6C] focus-within:ring-2 focus-within:ring-[#1D5A6C]/10">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={
-                    activeRoleTab === "university"
-                      ? "admissions@university.edu"
-                      : activeRoleTab === "buyer"
-                        ? "consultant@agency.com"
-                        : activeRoleTab === "admin"
-                          ? "admin@abroadroute.com"
-                          : "name@example.com"
-                  }
-                  className="min-h-[44px] w-full rounded-xl py-2.5 px-3.5 text-[#103B47] font-semibold focus:outline-none"
-                />
+            {activeRoleTab === "student" ? (
+              <div>
+                <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#103B47] mb-1">
+                  WhatsApp Number
+                </label>
+                <div className="relative flex rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] transition focus-within:border-[#1D5A6C] focus-within:ring-2 focus-within:ring-[#1D5A6C]/10 min-h-[44px]">
+                  <span className="flex items-center pl-3 pr-2 font-mono font-semibold text-[#6B6B6B] border-r border-[#D9CFB8]/60">
+                    +91
+                  </span>
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    maxLength={10}
+                    required
+                    value={phone}
+                    onChange={(e) =>
+                      setPhone(e.target.value.replace(/\D/g, ""))
+                    }
+                    placeholder="9876543210"
+                    className="w-full rounded-r-xl py-2.5 px-2.5 text-[#103B47] font-semibold focus:outline-none"
+                  />
+                </div>
               </div>
-            </div>
+            ) : (
+              <div>
+                <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#103B47] mb-1">
+                  Official Email Address
+                </label>
+                <div className="relative rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] transition focus-within:border-[#1D5A6C] focus-within:ring-2 focus-within:ring-[#1D5A6C]/10">
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder={
+                      activeRoleTab === "university"
+                        ? "admissions@university.edu"
+                        : activeRoleTab === "buyer"
+                          ? "consultant@agency.com"
+                          : "admin@abroadroute.com"
+                    }
+                    className="min-h-[44px] w-full rounded-xl py-2.5 px-3.5 text-[#103B47] font-semibold focus:outline-none"
+                  />
+                </div>
+              </div>
+            )}
 
             <div>
               <div className="flex items-center justify-between mb-1">
@@ -343,7 +380,11 @@ function LoginForm() {
                   Password
                 </label>
                 <Link
-                  href="/forgot-password"
+                  href={
+                    activeRoleTab === "student"
+                      ? "/forgot-password"
+                      : "/forgot-password?method=email"
+                  }
                   className="text-[11px] font-semibold text-[#D89A3E] hover:underline"
                 >
                   Forgot password?

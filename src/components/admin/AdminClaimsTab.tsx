@@ -19,6 +19,7 @@ import { CountryFlag } from "@/components/ui/CountryFlag";
 interface AdminClaimsTabProps {
   claimsList: any[];
   onApproveClaim: (claim: any) => Promise<void>;
+  onRejectClaim: (claim: any, note: string) => Promise<void>;
   onRefreshClaims: () => Promise<void>;
   isRefreshing: boolean;
 }
@@ -26,6 +27,7 @@ interface AdminClaimsTabProps {
 export function AdminClaimsTab({
   claimsList,
   onApproveClaim,
+  onRejectClaim,
   onRefreshClaims,
   isRefreshing,
 }: AdminClaimsTabProps) {
@@ -65,6 +67,21 @@ export function AdminClaimsTab({
       await onApproveClaim(claim);
     } catch (err: any) {
       window.alert(err?.message || "Failed to approve claim.");
+    } finally {
+      setApprovingId(null);
+    }
+  };
+
+  const handleReject = async (claim: any) => {
+    const note = window.prompt(
+      `Reject the claim for ${claim.universityName}?\n\nReason (emailed to the applicant and shown in their portal):`,
+    );
+    if (note === null) return; // cancelled
+    setApprovingId(claim.id);
+    try {
+      await onRejectClaim(claim, note.trim());
+    } catch (err: any) {
+      window.alert(err?.message || "Failed to reject claim.");
     } finally {
       setApprovingId(null);
     }
@@ -235,6 +252,15 @@ export function AdminClaimsTab({
               {/* Action Buttons */}
               <div className="flex items-center gap-3 self-end lg:self-center">
                 {claim.status === "pending" ? (
+                  <>
+                  <button
+                    onClick={() => handleReject(claim)}
+                    disabled={approvingId === claim.id}
+                    className="flex items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50 transition cursor-pointer disabled:opacity-50"
+                  >
+                    <XCircle className="h-3.5 w-3.5" />
+                    <span>Reject</span>
+                  </button>
                   <button
                     onClick={() => handleApprove(claim)}
                     disabled={approvingId === claim.id}
@@ -247,6 +273,7 @@ export function AdminClaimsTab({
                         : "Approve Claim & Grant Portal Access"}
                     </span>
                   </button>
+                  </>
                 ) : claim.status === "approved" || claim.status === "verified" ? (
                   <span className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 text-xs font-bold text-emerald-800 flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />

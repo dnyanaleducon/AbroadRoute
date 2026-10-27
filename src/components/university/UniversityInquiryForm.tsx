@@ -53,24 +53,6 @@ export function UniversityInquiryForm({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Submission failed");
 
-      // Save to client storage
-      try {
-        const localLead = {
-          id: `live-${Date.now()}`,
-          fullName,
-          email,
-          phone,
-          countryTarget: countrySlug,
-          programTarget,
-          createdAt: new Date().toISOString(),
-        };
-        const existing = JSON.parse(localStorage.getItem("vista_submitted_leads") || "[]");
-        localStorage.setItem("vista_submitted_leads", JSON.stringify([localLead, ...existing]));
-        window.dispatchEvent(new CustomEvent("vista_lead_submitted"));
-      } catch {
-        // ignore
-      }
-
       setSubmitted(true);
     } catch (err: any) {
       setErrorMsg(err?.message || "Failed to submit request.");

@@ -17,6 +17,7 @@ import {
 import { fetchLiveUniversities } from "@/lib/supabase/dataFetchers";
 import { University } from "@/types";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { contactEmail } from "@/lib/auth/phoneAccount";
 import {
   getSavedShortlist,
   removeFromShortlist as removeShortlistCookie,
@@ -200,8 +201,12 @@ export default function StudentDashboardPage() {
               Welcome back, {displayName}!
             </h1>
             <p className="mt-1 text-xs text-white/80 font-medium">
-              {user?.email ? `Registered email: ${user.email} • ` : ""}Target
-              Intake: {latestInquiry?.intakeYear ?? "Not provided"}
+              {contactEmail(user?.email)
+                ? `Registered email: ${user?.email} • `
+                : user?.user_metadata?.phone
+                  ? `WhatsApp: ${user.user_metadata.phone} • `
+                  : ""}
+              Target Intake: {latestInquiry?.intakeYear ?? "Not provided"}
             </p>
           </div>
           <div className="flex items-center gap-3">

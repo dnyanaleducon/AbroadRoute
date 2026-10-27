@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { AIChatMessage } from "@/types";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { contactEmail } from "@/lib/auth/phoneAccount";
 import { getSavedShortlist } from "@/lib/cookies/shortlist";
 import { getContextAwareGreeting } from "@/lib/gemini/counsellorKnowledge";
 import {
@@ -186,7 +187,11 @@ export function AICounsellorDrawer({
     const userMessageCount = updatedMessages.filter(
       (m) => m.role === "user",
     ).length;
-    if (userMessageCount === 3 && !level2Captured && !user?.email) {
+    if (
+      userMessageCount === 3 &&
+      !level2Captured &&
+      !contactEmail(user?.email)
+    ) {
       setShowLevel2LeadCapture(true);
     }
 
@@ -217,7 +222,7 @@ export function AICounsellorDrawer({
           },
           userProfile: {
             name: user?.name || leadName,
-            email: user?.email || leadEmail,
+            email: contactEmail(user?.email) || leadEmail,
           },
           shortlist: savedShortlist,
           stream: true,
@@ -316,7 +321,7 @@ export function AICounsellorDrawer({
               </div>
               <p className="text-[10px] text-[#A8CDBD] font-mono">
                 {isLoggedIn
-                  ? `Active: ${user?.name || user?.email}`
+                  ? `Active: ${user?.name || contactEmail(user?.email)}`
                   : "Context-Aware · Zero Sales Bias"}
               </p>
             </div>
@@ -454,60 +459,62 @@ export function AICounsellorDrawer({
           )}
 
           {/* Progressive Lead Capture: Save Chat Prompt */}
-          {showLevel2LeadCapture && !level2Captured && !user?.email && (
-            <div className="rounded-xl border border-[#1D5A6C]/30 bg-[#F5EFE0] p-3.5 text-[#103B47] shadow-xs">
-              <div className="flex items-start gap-2.5">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#1D5A6C] text-white shadow-xs">
-                  <Mail className="h-4 w-4 text-[#D89A3E]" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold text-xs text-[#103B47] font-display">
-                    Save this Conversation & University Shortlist
-                  </h4>
-                  <p className="text-[11px] text-[#6B6B6B] mt-0.5">
-                    Enter your email to receive a saved transcript and tailored
-                    admission notes.
-                  </p>
-                  <form
-                    onSubmit={handleSaveLevel2Lead}
-                    className="mt-2.5 space-y-2"
-                  >
-                    <div className="flex gap-1.5">
-                      <input
-                        type="text"
-                        placeholder="Your Name"
-                        value={leadName}
-                        onChange={(e) => setLeadName(e.target.value)}
-                        className="w-1/2 rounded-md border border-[#D9CFB8] bg-white px-2.5 py-1.5 text-xs text-[#1A1A1A]"
-                        required
-                      />
-                      <input
-                        type="email"
-                        placeholder="Your Email"
-                        value={leadEmail}
-                        onChange={(e) => setLeadEmail(e.target.value)}
-                        className="w-1/2 rounded-md border border-[#D9CFB8] bg-white px-2.5 py-1.5 text-xs text-[#1A1A1A]"
-                        required
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      className="w-full rounded-md bg-[#1D5A6C] py-1.5 text-xs font-semibold text-white hover:bg-[#103B47] transition"
+          {showLevel2LeadCapture &&
+            !level2Captured &&
+            !contactEmail(user?.email) && (
+              <div className="rounded-xl border border-[#1D5A6C]/30 bg-[#F5EFE0] p-3.5 text-[#103B47] shadow-xs">
+                <div className="flex items-start gap-2.5">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#1D5A6C] text-white shadow-xs">
+                    <Mail className="h-4 w-4 text-[#D89A3E]" />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-semibold text-xs text-[#103B47] font-display">
+                      Save this Conversation & University Shortlist
+                    </h4>
+                    <p className="text-[11px] text-[#6B6B6B] mt-0.5">
+                      Enter your email to receive a saved transcript and
+                      tailored admission notes.
+                    </p>
+                    <form
+                      onSubmit={handleSaveLevel2Lead}
+                      className="mt-2.5 space-y-2"
                     >
-                      Save My Transcript →
-                    </button>
-                  </form>
+                      <div className="flex gap-1.5">
+                        <input
+                          type="text"
+                          placeholder="Your Name"
+                          value={leadName}
+                          onChange={(e) => setLeadName(e.target.value)}
+                          className="w-1/2 rounded-md border border-[#D9CFB8] bg-white px-2.5 py-1.5 text-xs text-[#1A1A1A]"
+                          required
+                        />
+                        <input
+                          type="email"
+                          placeholder="Your Email"
+                          value={leadEmail}
+                          onChange={(e) => setLeadEmail(e.target.value)}
+                          className="w-1/2 rounded-md border border-[#D9CFB8] bg-white px-2.5 py-1.5 text-xs text-[#1A1A1A]"
+                          required
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        className="w-full rounded-md bg-[#1D5A6C] py-1.5 text-xs font-semibold text-white hover:bg-[#103B47] transition"
+                      >
+                        Save My Transcript →
+                      </button>
+                    </form>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
           {level2Captured && (
             <div className="flex items-center gap-2 rounded-lg bg-[#A8CDBD]/20 border border-[#A8CDBD] p-2.5 text-xs font-medium text-[#103B47]">
               <CheckCircle2 className="h-4 w-4 text-[#1D5A6C] shrink-0" />
               <span>
                 Transcript & shortlists will be saved to{" "}
-                {leadEmail || user?.email}
+                {leadEmail || contactEmail(user?.email)}
               </span>
             </div>
           )}

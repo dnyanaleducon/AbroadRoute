@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -11,8 +12,9 @@ import {
   FileText,
   Info,
   Loader2,
+  Lock,
 } from "lucide-react";
-import { useHomeModals } from "@/components/home/HomeClientContext";
+import { useAuth } from "@/lib/auth/AuthContext";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { Country, University } from "@/types";
 import {
@@ -32,6 +34,7 @@ import {
   toPercentage,
 } from "@/lib/eligibility";
 import { formatDateOnly } from "@/lib/deadlines";
+import { ProfileReviewModal } from "./ProfileReviewModal";
 
 const SCALE_OPTIONS: {
   value: AcademicScale;
@@ -95,6 +98,82 @@ const TIERS: {
     iconBox: "bg-[#7C6BAE]/10 text-[#7C6BAE]",
   },
 ];
+
+// Inputs kept across the login round trip, so a visitor who logs in to
+// see strong matches comes back to the same results
+const SAVED_PROFILE_KEY = "eligibility-checker-profile";
+const LOGIN_HREF = "/login?redirect=/eligibility-checker";
+
+// Strong matches are for signed-in users. Visitors see how many there
+// are, behind blurred placeholder cards (no university data in the page).
+function StrongMatchGate({
+  count,
+  checkingLogin,
+  onBeforeLogin,
+}: {
+  count: number;
+  checkingLogin: boolean;
+  onBeforeLogin: () => void;
+}) {
+  return (
+    <div className="relative">
+      <div
+        aria-hidden="true"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3 blur-[3px] select-none pointer-events-none"
+      >
+        {/* Always 4 cards, so the gate looks the same whatever the count */}
+        {Array.from({ length: 4 }, (_, i) => (
+          <div
+            key={i}
+            className="h-36 rounded-xl border border-[#A8CDBD]/50 bg-[#A8CDBD]/10 p-4 space-y-3"
+          >
+            <div className="h-2.5 w-1/3 rounded-sm bg-[#A8CDBD]/60" />
+            <div className="h-3.5 w-3/4 rounded-sm bg-[#103B47]/25" />
+            <div className="h-2.5 w-full rounded-sm bg-[#A8CDBD]/40" />
+            <div className="h-2.5 w-5/6 rounded-sm bg-[#A8CDBD]/40" />
+          </div>
+        ))}
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center p-4">
+        <div className="max-w-sm rounded-2xl border border-[#A8CDBD] bg-white/95 p-5 text-center shadow-md">
+          <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#A8CDBD]/20 text-[#1D5A6C]">
+            <Lock className="h-4 w-4" />
+          </span>
+          <p className="mt-3 text-sm font-bold text-[#103B47]">
+            Login to get your strong match universities list
+          </p>
+          <p className="mt-1 text-xs text-[#6B6B6B]">
+            {count === 0
+              ? "See which universities are a strong match for your profile."
+              : count === 1
+                ? "1 university is a strong match for your profile."
+                : `${count} universities are a strong match for your profile.`}
+          </p>
+          {checkingLogin ? (
+            <Loader2 className="mx-auto mt-4 h-4 w-4 animate-spin text-[#1D5A6C]" />
+          ) : (
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-center">
+              <Link
+                href={LOGIN_HREF}
+                onClick={onBeforeLogin}
+                className="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-[#103B47] px-5 text-xs font-bold text-white transition hover:bg-[#1D5A6C]"
+              >
+                Login
+              </Link>
+              <Link
+                href="/signup"
+                onClick={onBeforeLogin}
+                className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-[#D9CFB8] px-5 text-xs font-bold text-[#103B47] transition hover:bg-[#F5EFE0]"
+              >
+                Create free account
+              </Link>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const inputClass =
   "min-h-[44px] w-full rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#103B47] focus:outline-none focus:border-[#1D5A6C]";
@@ -205,6 +284,14 @@ function ResultCard({
               : "Not provided"}
           </dd>
         </div>
+        <div className="flex justify-between gap-2">
+          <dt className="text-[#6B6B6B]">Campus area:</dt>
+          <dd className="font-bold text-right">
+            {u.campusAreaAcres != null
+              ? `${u.campusAreaAcres.toLocaleString("en-IN")} acres`
+              : "Not provided"}
+          </dd>
+        </div>
         <div className="pt-1 text-[10px] text-[#6B6B6B]">
           {u.requirementsVerifiedOn ? (
             <>
@@ -233,7 +320,9 @@ function ResultCard({
 }
 
 export function EligibilityCheckerClient() {
-  const homeModals = useHomeModals();
+  const { isLoggedIn, isLoading: authLoading } = useAuth();
+  const router = useRouter();
+  const [reviewOpen, setReviewOpen] = useState(false);
 
   const [universities, setUniversities] = useState<University[]>([]);
   const [countries, setCountries] = useState<Country[]>([]);
@@ -254,6 +343,32 @@ export function EligibilityCheckerClient() {
   const [bachelorYears, setBachelorYears] = useState<3 | 4>(4);
   const [neetQualified, setNeetQualified] = useState(false);
   const [hasAps, setHasAps] = useState(false);
+
+  // Restore the inputs saved before the visitor went to log in
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(SAVED_PROFILE_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(SAVED_PROFILE_KEY);
+      const saved = JSON.parse(raw);
+      if (typeof saved.degree === "string") setDegree(saved.degree);
+      if (typeof saved.countrySlug === "string") setCountrySlug(saved.countrySlug);
+      if (typeof saved.academicScale === "string") setAcademicScale(saved.academicScale);
+      if (typeof saved.academicScore === "number") setAcademicScore(saved.academicScore);
+      if (typeof saved.englishTest === "string") setEnglishTest(saved.englishTest);
+      if (typeof saved.englishScore === "number") setEnglishScore(saved.englishScore);
+      if (typeof saved.ieltsLowestBand === "number") setIeltsLowestBand(saved.ieltsLowestBand);
+      if (typeof saved.greTaken === "boolean") setGreTaken(saved.greTaken);
+      if (typeof saved.greScore === "number") setGreScore(saved.greScore);
+      if (typeof saved.workExperienceYears === "number") setWorkExperienceYears(saved.workExperienceYears);
+      if (typeof saved.backlogs === "number") setBacklogs(saved.backlogs);
+      if (saved.bachelorYears === 3 || saved.bachelorYears === 4) setBachelorYears(saved.bachelorYears);
+      if (typeof saved.neetQualified === "boolean") setNeetQualified(saved.neetQualified);
+      if (typeof saved.hasAps === "boolean") setHasAps(saved.hasAps);
+    } catch {
+      // Storage unavailable or corrupt: start from the defaults
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -311,6 +426,26 @@ export function EligibilityCheckerClient() {
     neetQualified,
     hasAps,
   };
+  const saveProfileForLogin = () => {
+    try {
+      sessionStorage.setItem(
+        SAVED_PROFILE_KEY,
+        JSON.stringify({ ...profile, countrySlug }),
+      );
+    } catch {
+      // Storage unavailable: the visitor re-enters their scores
+    }
+  };
+  // Counsellor review is for signed-in students; visitors log in first and
+  // come back to the same inputs
+  const requestCounsellorReview = () => {
+    if (isLoggedIn) {
+      setReviewOpen(true);
+      return;
+    }
+    saveProfileForLogin();
+    router.push(LOGIN_HREF);
+  };
   const results = evaluateProfile(universities, profile, activeCountry);
   const eligible = results.filter((r) => r.eligible);
   const notEligible = results.filter((r) => !r.eligible);
@@ -330,17 +465,6 @@ export function EligibilityCheckerClient() {
     const c = u.countrySlug ? countryBySlug.get(u.countrySlug) : undefined;
     return { name: c?.name ?? u.country ?? "Not provided", code: c?.code };
   };
-
-  const leadSummary = [
-    DEGREE_OPTIONS.find((d) => d.value === degree)?.label,
-    `${academicLabel} ${academicScore} (${scale.label})`,
-    englishTest === "none" ? "No English test" : `${test.label} ${englishScore}`,
-    isPostgraduate && greTaken ? `GRE ${greScore}` : null,
-    isPostgraduate ? `Exp ${workExperienceYears}y, ${backlogs} backlogs` : null,
-    degree === "mbbs" ? `NEET ${neetQualified ? "qualified" : "not qualified"}` : null,
-  ]
-    .filter(Boolean)
-    .join(", ");
 
   return (
     <div className="min-h-screen bg-[#FDFCF7] pb-20 pt-8 sm:pt-12">
@@ -634,7 +758,8 @@ export function EligibilityCheckerClient() {
 
             <button
               type="button"
-              onClick={() => homeModals.openLeadModal(`Profile Evaluation: ${leadSummary}`)}
+              disabled={authLoading}
+              onClick={requestCounsellorReview}
               className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3.5 px-6 text-xs sm:text-sm font-bold text-[#103B47] shadow-md hover:bg-[#c4872d] transition cursor-pointer"
             >
               <span>Get a Counsellor to Review My Profile →</span>
@@ -681,7 +806,14 @@ export function EligibilityCheckerClient() {
                           <p className="text-xs text-[#6B6B6B] mt-0.5">{t.subtitle}</p>
                         </div>
                       </div>
-                      {items.length === 0 ? (
+                      {/* Visitors always see the gate here, even with no strong matches */}
+                      {t.tier === "strong" && !isLoggedIn ? (
+                        <StrongMatchGate
+                          count={items.length}
+                          checkingLogin={authLoading}
+                          onBeforeLogin={saveProfileForLogin}
+                        />
+                      ) : items.length === 0 ? (
                         <p className="text-xs text-[#6B6B6B]">No universities in this group for your profile.</p>
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -754,6 +886,13 @@ export function EligibilityCheckerClient() {
           </div>
         </div>
       </div>
+
+      {reviewOpen && (
+        <ProfileReviewModal
+          onClose={() => setReviewOpen(false)}
+          defaultCountry={countrySlug}
+        />
+      )}
     </div>
   );
 }

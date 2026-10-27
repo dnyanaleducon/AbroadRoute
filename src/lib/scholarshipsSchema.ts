@@ -37,6 +37,8 @@ export const scholarshipInputSchema = z
     coverage: z
       .enum(["full", "partial", "tuition", "stipend"])
       .default("partial"),
+    // Share of tuition covered; null = not stated
+    coveragePercent: z.number().int().min(1).max(100).nullable().default(null),
     awardSummary: optionalText(255),
     awardValue: z.number().min(0).nullable().default(null),
     awardCurrency: z
@@ -51,6 +53,8 @@ export const scholarshipInputSchema = z
     studyLevels: z
       .array(z.enum(["bachelors", "masters", "phd", "diploma"]))
       .default([]),
+    // programs.id values; empty = any program
+    programIds: z.array(z.string().trim().min(1).max(32)).max(20).default([]),
     fields: optionalText(255),
     minWorkExperienceMonths: z
       .number()
@@ -102,11 +106,13 @@ export function toScholarshipRow(s: ScholarshipInput) {
     university_id: s.universityId,
     funding_type: s.fundingType,
     coverage: s.coverage,
+    coverage_percent: s.coveragePercent,
     award_summary: s.awardSummary,
     award_value: s.awardValue,
     award_currency: s.awardCurrency,
     award_period: s.awardPeriod,
     study_levels: s.studyLevels,
+    program_ids: [...new Set(s.programIds)],
     fields: s.fields,
     min_work_experience_months: s.minWorkExperienceMonths,
     women_only: s.womenOnly,

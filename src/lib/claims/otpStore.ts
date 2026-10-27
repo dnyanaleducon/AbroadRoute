@@ -1,51 +1,49 @@
 // ============================================================
-// OTP store for university profile claims.
-//
-// Deliberately in-memory: there is no email service wired up yet
-// and no claims_otp table, so codes live in the server process and
-// are cleared on restart. When a real mail provider is integrated,
-// this should move to a table with the same key/expiry semantics.
+// OTP store for university profile claims, in the `claim_otps` table
+// (migration 0028), so codes survive restarts and work on serverless
+// or multi-instance hosting. Only a hash of each code is stored.
 // ============================================================
+
+import { createHash, randomInt, timingSafeEqual } from "crypto";
+import { supabaseAdmin } from "@/lib/supabase/server";
 
 export const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 export const MAX_ATTEMPTS = 5;
 
-interface OtpRecord {
-  code: string;
-  expiresAt: number;
-  attempts: number;
-}
-
-// Survives dev hot-reloads, which otherwise re-evaluate this module
-// and drop every pending code.
-const globalForOtp = globalThis as unknown as {
-  __claimOtpStore?: Map<string, OtpRecord>;
-};
-
-const store: Map<string, OtpRecord> =
-  globalForOtp.__claimOtpStore ?? new Map<string, OtpRecord>();
-globalForOtp.__claimOtpStore = store;
+const hashCode = (code: string) =>
+  createHash("sha256").update(code).digest("hex");
 
 /** Codes are scoped to one email + university pair. */
 export function otpKey(officialEmail: string, universityId: string): string {
   return `${officialEmail.trim().toLowerCase()}::${(universityId || "").trim().toLowerCase()}`;
 }
 
-function purgeExpired() {
-  const now = Date.now();
-  for (const [key, record] of store) {
-    if (record.expiresAt <= now) store.delete(key);
-  }
+async function purgeExpired() {
+  await supabaseAdmin
+    .from("claim_otps")
+    .delete()
+    .lte("expires_at", new Date().toISOString());
 }
 
-export function createOtp(key: string): { code: string; expiresAt: number } {
-  purgeExpired();
+/** Issues a new code for `key`, replacing any pending one. */
+export async function createOtp(
+  key: string,
+): Promise<{ code: string; expiresAt: number }> {
+  await purgeExpired();
 
-  // 6 digits, never leading-zero-trimmed.
-  const code = String(Math.floor(100000 + Math.random() * 900000));
+  // 6 digits from a cryptographic source, never leading-zero-trimmed.
+  const code = String(randomInt(100000, 1000000));
   const expiresAt = Date.now() + OTP_TTL_MS;
 
-  store.set(key, { code, expiresAt, attempts: 0 });
+  const { error } = await supabaseAdmin.from("claim_otps").upsert({
+    key,
+    code_hash: hashCode(code),
+    expires_at: new Date(expiresAt).toISOString(),
+    attempts: 0,
+    created_at: new Date().toISOString(),
+  });
+  if (error) throw new Error(`Could not store verification code: ${error.message}`);
+
   return { code, expiresAt };
 }
 
@@ -53,28 +51,41 @@ export type OtpResult =
   | { ok: true }
   | { ok: false; reason: "missing" | "expired" | "too_many_attempts" | "mismatch" };
 
-export function verifyOtp(key: string, submitted: string): OtpResult {
-  purgeExpired();
-
-  const record = store.get(key);
+export async function verifyOtp(
+  key: string,
+  submitted: string,
+): Promise<OtpResult> {
+  const { data: record, error } = await supabaseAdmin
+    .from("claim_otps")
+    .select("code_hash, expires_at, attempts")
+    .eq("key", key)
+    .maybeSingle();
+  if (error) throw new Error(`Could not check verification code: ${error.message}`);
   if (!record) return { ok: false, reason: "missing" };
 
-  if (record.expiresAt <= Date.now()) {
-    store.delete(key);
+  const remove = () => supabaseAdmin.from("claim_otps").delete().eq("key", key);
+
+  if (new Date(record.expires_at).getTime() <= Date.now()) {
+    await remove();
     return { ok: false, reason: "expired" };
   }
 
   if (record.attempts >= MAX_ATTEMPTS) {
-    store.delete(key);
+    await remove();
     return { ok: false, reason: "too_many_attempts" };
   }
 
-  if (record.code !== String(submitted || "").trim()) {
-    record.attempts += 1;
+  const expected = Buffer.from(record.code_hash, "hex");
+  const actual = Buffer.from(hashCode(String(submitted || "").trim()), "hex");
+  if (!timingSafeEqual(expected, actual)) {
+    await supabaseAdmin
+      .from("claim_otps")
+      .update({ attempts: record.attempts + 1 })
+      .eq("key", key);
     return { ok: false, reason: "mismatch" };
   }
 
   // Single use.
-  store.delete(key);
+  await remove();
   return { ok: true };
 }

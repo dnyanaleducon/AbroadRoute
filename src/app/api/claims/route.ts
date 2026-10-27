@@ -91,6 +91,7 @@ export async function GET(request: Request) {
         designation: c.designation || null,
         proofDocumentUrl: c.proof_document_url,
         status: c.verification_status || "pending",
+        verificationNotes: c.review_note ?? null,
         createdAt: c.created_at
           ? new Date(c.created_at).toLocaleDateString()
           : null,

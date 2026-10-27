@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Banknote,
   DollarSign,
@@ -22,6 +23,12 @@ import { LoanLender } from "@/types";
 import { fetchLiveLoanLenders } from "@/lib/supabase/dataFetchers";
 import { formatDateOnly } from "@/lib/deadlines";
 import { formatRateRange, lenderTypeLabel } from "@/lib/loanLenders";
+import { useAuth } from "@/lib/auth/AuthContext";
+import { ProfileReviewModal } from "./ProfileReviewModal";
+
+// Inputs kept across the login round trip for loan application help
+const SAVED_INPUTS_KEY = "loan-calculator-inputs";
+const LOGIN_HREF = "/login?redirect=/loan-calculator";
 
 const COURSE_MONTH_OPTIONS = [12, 18, 24, 36, 48, 60, 72];
 
@@ -170,6 +177,9 @@ function buildLoanPlan({
 
 export function LoanCalculatorClient() {
   const homeModals = useHomeModals();
+  const { isLoggedIn, isLoading: authLoading } = useAuth();
+  const router = useRouter();
+  const [reviewOpen, setReviewOpen] = useState(false);
   // From the loan_lenders table; null while loading
   const [lenders, setLenders] = useState<LoanLender[] | null>(null);
 
@@ -263,6 +273,78 @@ export function LoanCalculatorClient() {
     }
     if (course > 0 && course <= 120) setCourseMonths(Math.round(course));
   }, []);
+
+  // Restore the inputs saved before the visitor went to log in (runs after
+  // the link prefill, so the visitor's own inputs win)
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(SAVED_INPUTS_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(SAVED_INPUTS_KEY);
+      const saved = JSON.parse(raw);
+      const num = (v: unknown, set: (n: number) => void) => {
+        if (typeof v === "number" && Number.isFinite(v)) set(v);
+      };
+      const bool = (v: unknown, set: (b: boolean) => void) => {
+        if (typeof v === "boolean") set(v);
+      };
+      num(saved.loanAmountINR, setLoanAmountINR);
+      num(saved.coSignerIncomeINR, setCoSignerIncomeINR);
+      num(saved.existingEmisINR, setExistingEmisINR);
+      if (typeof saved.creditBand === "string") setCreditBand(saved.creditBand);
+      if (typeof saved.admissionStatus === "string") setAdmissionStatus(saved.admissionStatus);
+      bool(saved.hasCollateral, setHasCollateral);
+      num(saved.repaymentTenureYears, setRepaymentTenureYears);
+      if (saved.rateEdited === true) {
+        num(saved.interestRate, setInterestRate);
+        setRateEdited(true);
+      }
+      num(saved.courseMonths, setCourseMonths);
+      num(saved.graceMonths, setGraceMonths);
+      bool(saved.payInterestDuringStudy, setPayInterestDuringStudy);
+      bool(saved.disburseYearly, setDisburseYearly);
+      num(saved.totalCostINR, setTotalCostINR);
+      num(saved.marginPct, setMarginPct);
+      num(saved.taxSlabPct, setTaxSlabPct);
+    } catch {
+      // Storage unavailable or corrupt: start from the defaults
+    }
+  }, []);
+
+  // Loan application help is for signed-in students; visitors log in first
+  // and come back to the same inputs
+  const requestLoanHelp = () => {
+    if (isLoggedIn) {
+      setReviewOpen(true);
+      return;
+    }
+    try {
+      sessionStorage.setItem(
+        SAVED_INPUTS_KEY,
+        JSON.stringify({
+          loanAmountINR,
+          coSignerIncomeINR,
+          existingEmisINR,
+          creditBand,
+          admissionStatus,
+          hasCollateral,
+          repaymentTenureYears,
+          interestRate,
+          rateEdited,
+          courseMonths,
+          graceMonths,
+          payInterestDuringStudy,
+          disburseYearly,
+          totalCostINR,
+          marginPct,
+          taxSlabPct,
+        }),
+      );
+    } catch {
+      // Storage unavailable: the visitor re-enters their inputs
+    }
+    router.push(LOGIN_HREF);
+  };
 
   const moratoriumMonths = courseMonths + graceMonths;
   const plan = buildLoanPlan({
@@ -990,11 +1072,8 @@ export function LoanCalculatorClient() {
               {/* Context-Aware Lead Action */}
               <div className="mt-6 pt-4 border-t border-[#1D5A6C]/60">
                 <button
-                  onClick={() =>
-                    homeModals.openLeadModal(
-                      `Education Loan Sanction: ${formatCurrency(loanAmountINR)} (${hasCollateral ? "Collateral" : "Non-Collateral"}, ${interestRate}% p.a., ${formatMonths(courseMonths)} course, EMI: ${formatCurrency(emiINR)}/mo for ${repaymentTenureYears} yrs)`,
-                    )
-                  }
+                  disabled={authLoading}
+                  onClick={requestLoanHelp}
                   className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3.5 px-6 text-xs sm:text-sm font-bold text-[#103B47] shadow-md hover:bg-[#c4872d] transition cursor-pointer"
                 >
                   <ShieldCheck className="h-4 w-4" />
@@ -1319,6 +1398,10 @@ export function LoanCalculatorClient() {
           </div>
         </div>
       </div>
+
+      {reviewOpen && (
+        <ProfileReviewModal onClose={() => setReviewOpen(false)} />
+      )}
     </div>
   );
 }

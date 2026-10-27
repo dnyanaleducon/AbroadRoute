@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 import { checkClaimEmailDomain } from "@/lib/claims/domainCheck";
 import { verifyOtp, otpKey, MAX_ATTEMPTS } from "@/lib/claims/otpStore";
 import { getRequestUser, hasConfirmedEmail } from "@/lib/supabase/requestAuth";
+import { notify, sendClaimReceived } from "@/lib/email/sendEmail";
 
 const OTP_ERRORS: Record<string, string> = {
   missing:
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
       countryId,
       countrySlug,
       countryName,
+      cityName,
       applicantName,
       officialEmail,
       designation,
@@ -73,7 +75,7 @@ export async function POST(request: Request) {
 
     // 0b. Verify the emailed code. Consumed on success, so a claim cannot
     // be replayed with the same OTP.
-    const otpResult = verifyOtp(otpKey(officialEmail, universityId), otp);
+    const otpResult = await verifyOtp(otpKey(officialEmail, universityId), otp);
     if (!otpResult.ok) {
       return NextResponse.json(
         { error: OTP_ERRORS[otpResult.reason], otpFailed: true },
@@ -81,45 +83,52 @@ export async function POST(request: Request) {
       );
     }
 
-    const claimId = `claim-${Date.now()}`;
-    let realId = claimId;
     const finalCountryId = countryId || countrySlug || null;
 
-    const validUserId = user.id;
-
-    // 1. Attempt Supabase Table Insert
-    try {
-      const { data, error } = await supabaseAdmin
-        .from("university_claims")
-        .insert({
-          university_id: universityId,
-          university_name: universityName,
-          country_id: finalCountryId,
-          user_id: validUserId,
-          applicant_name: applicantName,
-          official_email: officialEmail,
-          designation: designation || null,
-          proof_document_url: proofDocumentUrl || "",
-          verification_status: "pending",
-          created_at: new Date().toISOString(),
-        })
-        .select()
-        .single();
-
-      if (data && data.id) {
-        realId = data.id;
-      }
-      if (error) {
-        console.warn("Supabase claims insert fallback:", error.message);
-      }
-    } catch (err) {
-      console.warn("Supabase claims table error:", err);
+    // The code is already used up, so a failed insert must be reported:
+    // telling the applicant it worked would lose the claim silently.
+    const { data, error } = await supabaseAdmin
+      .from("university_claims")
+      .insert({
+        university_id: universityId,
+        university_name: universityName,
+        country_id: finalCountryId,
+        // Only sent for institutions not yet in the catalog
+        ...(cityName ? { city_name: String(cityName).trim() } : {}),
+        user_id: user.id,
+        applicant_name: applicantName,
+        official_email: officialEmail,
+        designation: designation || null,
+        proof_document_url: proofDocumentUrl || "",
+        verification_status: "pending",
+        created_at: new Date().toISOString(),
+      })
+      .select("id")
+      .single();
+    if (error || !data) {
+      console.error("Claim insert failed:", error);
+      return NextResponse.json(
+        {
+          error:
+            "We couldn't save your claim. Please request a new code and try again.",
+        },
+        { status: 500 },
+      );
     }
+
+    // Best effort: the claim is saved even if this email fails
+    await notify("Claim received email", () =>
+      sendClaimReceived(
+        String(officialEmail).trim(),
+        String(applicantName),
+        String(universityName),
+      ),
+    );
 
     return NextResponse.json({
       success: true,
       claim: {
-        id: realId,
+        id: data.id,
         universityName,
         applicantName,
         officialEmail,

@@ -1,6 +1,41 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import {
+  notify,
+  sendInquiryConfirmation,
+  sendNewInquiryToUniversity,
+  universityContactEmail,
+} from "@/lib/email/sendEmail";
+
+/** Emails the university and the student about an inquiry from its page. */
+async function notifyUniversityInquiry(
+  universityId: string,
+  lead: z.infer<typeof leadSchema>,
+) {
+  const [contact, programRes] = await Promise.all([
+    universityContactEmail(universityId),
+    supabaseAdmin
+      .from("programs")
+      .select("name")
+      .eq("id", lead.programTarget)
+      .maybeSingle(),
+  ]);
+  if (!contact) return;
+  await Promise.all([
+    notify("New inquiry email", () =>
+      sendNewInquiryToUniversity(
+        contact.email,
+        contact.universityName,
+        lead.fullName,
+        programRes.data?.name ?? null,
+      ),
+    ),
+    notify("Inquiry confirmation email", () =>
+      sendInquiryConfirmation(lead.email, lead.fullName, contact.universityName),
+    ),
+  ]);
+}
 
 const leadSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
@@ -64,6 +99,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: "We couldn't save your request. Please try again in a moment." },
         { status: 500 },
+      );
+    }
+
+    if (validated.universityId && dbRecord.university_id) {
+      await notifyUniversityInquiry(validated.universityId, validated).catch(
+        (err) => console.error("Inquiry notifications failed:", err),
       );
     }
 

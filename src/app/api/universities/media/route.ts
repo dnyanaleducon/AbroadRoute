@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { getRequestUser, isAdminUser } from "@/lib/supabase/requestAuth";
+import { getUniversityForUser } from "@/lib/universityPortal";
 import {
   UNIVERSITY_MEDIA_BUCKET,
   UNIVERSITY_MEDIA_COLUMNS,
@@ -46,7 +47,13 @@ async function authorize(
     .from("universities")
     .select("id, slug, logo_url, banner_url")
     .eq("slug", slug);
-  if (!isAdminUser(user)) query = query.eq("claimed_by_user_id", user.id);
+  if (!isAdminUser(user)) {
+    // Owner or team member of this university
+    const managed = await getUniversityForUser(user);
+    if (!managed || managed.slug !== slug) {
+      return fail("You can only change images for your own university", 403);
+    }
+  }
 
   const { data, error } = await query.maybeSingle();
   if (error) return fail(error.message, 500);

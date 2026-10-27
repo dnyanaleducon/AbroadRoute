@@ -1,5 +1,6 @@
 "use client";
 
+import { EntrySourceBadges } from "@/components/admin/EntrySourceBadges";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import {
   Country,
+  Program,
   Scholarship,
   ScholarshipCoverage,
   ScholarshipFundingType,
@@ -22,6 +24,7 @@ import {
   University,
 } from "@/types";
 import { getAuthHeaders } from "@/lib/supabase/client";
+import { fetchLivePrograms } from "@/lib/supabase/dataFetchers";
 import { formatDateOnly } from "@/lib/deadlines";
 import {
   COVERAGES,
@@ -36,6 +39,8 @@ import {
 interface AdminScholarshipsTabProps {
   countriesList: Country[];
   universitiesList: University[];
+  /** Set in the university portal: manage only this university's entries */
+  university?: { name: string };
 }
 
 const inputClass =
@@ -64,11 +69,13 @@ interface ScholarshipForm {
   universityId: string;
   fundingType: ScholarshipFundingType;
   coverage: ScholarshipCoverage;
+  coveragePercent: string;
   awardSummary: string;
   awardValue: string;
   awardCurrency: string;
   awardPeriod: "" | "month" | "year" | "total";
   studyLevels: StudyLevel[];
+  programIds: string[];
   fields: string;
   minWorkExperienceMonths: string;
   womenOnly: boolean;
@@ -83,6 +90,7 @@ interface ScholarshipForm {
   lastVerifiedOn: string;
   sortOrder: string;
   isActive: boolean;
+  adminLocked: boolean; // admin override: university can't edit
 }
 
 const emptyForm = (): ScholarshipForm => ({
@@ -93,11 +101,13 @@ const emptyForm = (): ScholarshipForm => ({
   universityId: "",
   fundingType: "scholarship",
   coverage: "partial",
+  coveragePercent: "",
   awardSummary: "",
   awardValue: "",
   awardCurrency: "",
   awardPeriod: "",
   studyLevels: [],
+  programIds: [],
   fields: "",
   minWorkExperienceMonths: "",
   womenOnly: false,
@@ -112,6 +122,7 @@ const emptyForm = (): ScholarshipForm => ({
   lastVerifiedOn: "",
   sortOrder: "0",
   isActive: false,
+  adminLocked: false,
 });
 
 const str = (v: number | string | null) => (v === null ? "" : String(v));
@@ -124,11 +135,13 @@ const toForm = (s: Scholarship): ScholarshipForm => ({
   universityId: s.universityId ?? "",
   fundingType: s.fundingType,
   coverage: s.coverage,
+  coveragePercent: str(s.coveragePercent),
   awardSummary: s.awardSummary ?? "",
   awardValue: str(s.awardValue),
   awardCurrency: s.awardCurrency ?? "",
   awardPeriod: s.awardPeriod ?? "",
   studyLevels: s.studyLevels,
+  programIds: s.programIds,
   fields: s.fields ?? "",
   minWorkExperienceMonths: str(s.minWorkExperienceMonths),
   womenOnly: s.womenOnly,
@@ -143,6 +156,7 @@ const toForm = (s: Scholarship): ScholarshipForm => ({
   lastVerifiedOn: s.lastVerifiedOn ?? "",
   sortOrder: String(s.sortOrder),
   isActive: s.isActive,
+  adminLocked: s.source?.adminLocked ?? false,
 });
 
 const num = (v: string) => (v.trim() === "" ? null : Number(v));
@@ -155,11 +169,13 @@ const toBody = (f: ScholarshipForm) => ({
   universityId: f.universityId || null,
   fundingType: f.fundingType,
   coverage: f.coverage,
+  coveragePercent: num(f.coveragePercent),
   awardSummary: f.awardSummary || null,
   awardValue: num(f.awardValue),
   awardCurrency: f.awardCurrency || null,
   awardPeriod: f.awardPeriod || null,
   studyLevels: f.studyLevels,
+  programIds: f.programIds,
   fields: f.fields || null,
   minWorkExperienceMonths: num(f.minWorkExperienceMonths),
   womenOnly: f.womenOnly,
@@ -174,6 +190,7 @@ const toBody = (f: ScholarshipForm) => ({
   lastVerifiedOn: f.lastVerifiedOn || null,
   sortOrder: Number(f.sortOrder) || 0,
   isActive: f.isActive,
+  adminLocked: f.adminLocked,
 });
 
 const sortScholarships = (list: Scholarship[]) =>
@@ -187,7 +204,11 @@ const toggle = <T,>(list: T[], value: T) =>
 export function AdminScholarshipsTab({
   countriesList,
   universitiesList,
+  university,
 }: AdminScholarshipsTabProps) {
+  const apiBase = university
+    ? "/api/university-portal/scholarships"
+    : "/api/admin/scholarships";
   const [scholarships, setScholarships] = useState<Scholarship[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusMessage, setStatusMessage] = useState<{
@@ -202,7 +223,7 @@ export function AdminScholarshipsTab({
   const fetchScholarships = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/scholarships", {
+      const res = await fetch(apiBase, {
         headers: await getAuthHeaders(),
       });
       const data = await res.json();
@@ -213,11 +234,19 @@ export function AdminScholarshipsTab({
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [apiBase]);
 
   useEffect(() => {
     fetchScholarships();
   }, [fetchScholarships]);
+
+  // Programs a scholarship can be tagged with (programs table)
+  const [programs, setPrograms] = useState<Program[]>([]);
+  useEffect(() => {
+    fetchLivePrograms().then((list) =>
+      setPrograms([...list].sort((a, b) => a.name.localeCompare(b.name))),
+    );
+  }, []);
 
   // Universities in the form's country that exist in the database
   const formUniversities = useMemo(() => {
@@ -247,19 +276,14 @@ export function AdminScholarshipsTab({
     if (!form) return;
     setSaving(true);
     try {
-      const res = await fetch(
-        editingId
-          ? `/api/admin/scholarships/${editingId}`
-          : "/api/admin/scholarships",
-        {
-          method: editingId ? "PATCH" : "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(await getAuthHeaders()),
-          },
-          body: JSON.stringify(toBody(form)),
+      const res = await fetch(editingId ? `${apiBase}/${editingId}` : apiBase, {
+        method: editingId ? "PATCH" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(await getAuthHeaders()),
         },
-      );
+        body: JSON.stringify(toBody(form)),
+      });
       const data = await res.json();
       if (!data.success) {
         setStatusMessage({ type: "error", text: data.error });
@@ -293,7 +317,7 @@ export function AdminScholarshipsTab({
     )
       return;
     try {
-      const res = await fetch(`/api/admin/scholarships/${s.id}`, {
+      const res = await fetch(`${apiBase}/${s.id}`, {
         method: "DELETE",
         headers: await getAuthHeaders(),
       });
@@ -347,9 +371,19 @@ export function AdminScholarshipsTab({
             <div>
               <h3 className="text-sm font-bold text-slate-900">Scholarships</h3>
               <p className="text-[11px] text-slate-500">
-                Shown on the public Scholarship Finder. Check each against its
-                official page, record the date, then tick &ldquo;Show on the
-                public finder&rdquo;.
+                {university ? (
+                  <>
+                    Scholarships offered by {university.name}. They appear on
+                    your profile and the public Scholarship Finder as soon as
+                    you save them.
+                  </>
+                ) : (
+                  <>
+                    Shown on the public Scholarship Finder. Check each against
+                    its official page, record the date, then tick &ldquo;Show on
+                    the public finder&rdquo;.
+                  </>
+                )}
                 {hiddenCount > 0 && (
                   <strong className="text-amber-700">
                     {" "}
@@ -362,7 +396,8 @@ export function AdminScholarshipsTab({
           <button
             onClick={() => {
               setEditingId(null);
-              setForm(emptyForm());
+              // University entries go live right away; admin drafts start hidden
+              setForm({ ...emptyForm(), isActive: Boolean(university) });
             }}
             className="flex items-center justify-center gap-1.5 rounded-xl bg-[#102C57] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0c2244] cursor-pointer shrink-0"
           >
@@ -453,23 +488,31 @@ export function AdminScholarshipsTab({
                               <ExternalLink className="h-3.5 w-3.5" />
                             </a>
                           )}
-                          <button
-                            onClick={() => {
-                              setEditingId(s.id);
-                              setForm(toForm(s));
-                            }}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#102C57] cursor-pointer"
-                            aria-label="Edit scholarship"
-                          >
-                            <Pencil className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            onClick={() => handleDelete(s)}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                            aria-label="Delete scholarship"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
+                          <EntrySourceBadges
+                            source={s.source}
+                            portal={Boolean(university)}
+                          />
+                          {!(university && s.source?.adminLocked) && (
+                            <>
+                              <button
+                                onClick={() => {
+                                  setEditingId(s.id);
+                                  setForm(toForm(s));
+                                }}
+                                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#102C57] cursor-pointer"
+                                aria-label="Edit scholarship"
+                              >
+                                <Pencil className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                onClick={() => handleDelete(s)}
+                                className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                                aria-label="Delete scholarship"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -552,64 +595,70 @@ export function AdminScholarshipsTab({
                 </p>
               </div>
 
-              {/* Where */}
-              <p className={sectionClass}>Where</p>
-              <div>
-                <label className={labelClass}>Country</label>
-                <select
-                  value={form.countryId}
-                  onChange={(e) =>
-                    setForm((prev) =>
-                      prev
-                        ? {
-                            ...prev,
-                            countryId: e.target.value,
-                            universityId: "",
-                          }
-                        : prev,
-                    )
-                  }
-                  className={inputClass}
-                >
-                  <option value="">Several countries</option>
-                  {countriesList.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className={labelClass}>Destination Label</label>
-                <input
-                  value={form.destinationLabel}
-                  onChange={(e) =>
-                    updateForm("destinationLabel", e.target.value)
-                  }
-                  placeholder="e.g. European Union, Any country"
-                  maxLength={64}
-                  className={inputClass}
-                />
-                <p className={hintClass}>
-                  Needed when no single country is chosen.
-                </p>
-              </div>
-              <div className="sm:col-span-2">
-                <label className={labelClass}>University</label>
-                <select
-                  value={form.universityId}
-                  onChange={(e) => updateForm("universityId", e.target.value)}
-                  disabled={!form.countryId}
-                  className={inputClass}
-                >
-                  <option value="">Not specific to one university</option>
-                  {formUniversities.map((u) => (
-                    <option key={u.id} value={u.id}>
-                      {u.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {/* Where (fixed to the university in the portal) */}
+              {!university && (
+                <>
+                  <p className={sectionClass}>Where</p>
+                  <div>
+                    <label className={labelClass}>Country</label>
+                    <select
+                      value={form.countryId}
+                      onChange={(e) =>
+                        setForm((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                countryId: e.target.value,
+                                universityId: "",
+                              }
+                            : prev,
+                        )
+                      }
+                      className={inputClass}
+                    >
+                      <option value="">Several countries</option>
+                      {countriesList.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelClass}>Destination Label</label>
+                    <input
+                      value={form.destinationLabel}
+                      onChange={(e) =>
+                        updateForm("destinationLabel", e.target.value)
+                      }
+                      placeholder="e.g. European Union, Any country"
+                      maxLength={64}
+                      className={inputClass}
+                    />
+                    <p className={hintClass}>
+                      Needed when no single country is chosen.
+                    </p>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className={labelClass}>University</label>
+                    <select
+                      value={form.universityId}
+                      onChange={(e) =>
+                        updateForm("universityId", e.target.value)
+                      }
+                      disabled={!form.countryId}
+                      className={inputClass}
+                    >
+                      <option value="">Not specific to one university</option>
+                      {formUniversities.map((u) => (
+                        <option key={u.id} value={u.id}>
+                          {u.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </>
+              )}
 
               {/* Award */}
               <p className={sectionClass}>Award</p>
@@ -631,6 +680,27 @@ export function AdminScholarshipsTab({
                     </option>
                   ))}
                 </select>
+              </div>
+              <div>
+                <label className={labelClass}>
+                  Scholarship Percentage (% of tuition)
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={100}
+                  step={1}
+                  value={form.coveragePercent}
+                  onChange={(e) =>
+                    updateForm("coveragePercent", e.target.value)
+                  }
+                  placeholder={form.coverage === "full" ? "100" : "e.g. 50"}
+                  className={inputClass}
+                />
+                <p className={hintClass}>
+                  Students see results grouped by this. Blank = not stated
+                  (Fully Funded counts as 100%).
+                </p>
               </div>
               <div>
                 <label className={labelClass}>Award Summary</label>
@@ -715,6 +785,38 @@ export function AdminScholarshipsTab({
                   ))}
                 </div>
                 <p className={hintClass}>None ticked = any level.</p>
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelClass}>Programs</label>
+                {programs.length === 0 ? (
+                  <p className={hintClass}>No programs found.</p>
+                ) : (
+                  <div className="flex flex-wrap gap-3">
+                    {programs.map((p) => (
+                      <label
+                        key={p.id}
+                        className="flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={form.programIds.includes(p.id)}
+                          onChange={() =>
+                            updateForm(
+                              "programIds",
+                              toggle(form.programIds, p.id),
+                            )
+                          }
+                          className="h-3.5 w-3.5 accent-[#102C57]"
+                        />
+                        {p.name}
+                      </label>
+                    ))}
+                  </div>
+                )}
+                <p className={hintClass}>
+                  Students find scholarships by the program they want to study.
+                  None ticked = any program at the levels above.
+                </p>
               </div>
               <div>
                 <label className={labelClass}>Fields</label>
@@ -849,26 +951,32 @@ export function AdminScholarshipsTab({
                   className={inputClass}
                 />
               </div>
-              <div>
-                <label className={labelClass}>Last Checked On</label>
-                <input
-                  type="date"
-                  value={form.lastVerifiedOn}
-                  onChange={(e) => updateForm("lastVerifiedOn", e.target.value)}
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label className={labelClass}>Display Order</label>
-                <input
-                  type="number"
-                  step={1}
-                  value={form.sortOrder}
-                  onChange={(e) => updateForm("sortOrder", e.target.value)}
-                  className={inputClass}
-                />
-                <p className={hintClass}>Lower numbers show first.</p>
-              </div>
+              {!university && (
+                <>
+                  <div>
+                    <label className={labelClass}>Last Checked On</label>
+                    <input
+                      type="date"
+                      value={form.lastVerifiedOn}
+                      onChange={(e) =>
+                        updateForm("lastVerifiedOn", e.target.value)
+                      }
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Display Order</label>
+                    <input
+                      type="number"
+                      step={1}
+                      value={form.sortOrder}
+                      onChange={(e) => updateForm("sortOrder", e.target.value)}
+                      className={inputClass}
+                    />
+                    <p className={hintClass}>Lower numbers show first.</p>
+                  </div>
+                </>
+              )}
               <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer self-center">
                 <input
                   type="checkbox"
@@ -878,6 +986,20 @@ export function AdminScholarshipsTab({
                 />
                 Show on the public finder
               </label>
+              {!university && (
+                <label className="flex items-center gap-2 text-xs font-semibold text-rose-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={form.adminLocked}
+                    onChange={(e) =>
+                      updateForm("adminLocked", e.target.checked)
+                    }
+                    className="h-3.5 w-3.5 accent-rose-600"
+                  />
+                  Admin override: lock so the university can&apos;t edit or
+                  delete this scholarship
+                </label>
+              )}
             </div>
 
             <div className="mt-6 flex items-center justify-end gap-2 border-t border-slate-100 pt-4">

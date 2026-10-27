@@ -1,3 +1,4 @@
+import { adminEntryColumns } from "@/lib/dataSources";
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { getRequestUser, isAdminUser } from "@/lib/supabase/requestAuth";
@@ -47,7 +48,8 @@ export async function POST(request: Request) {
   try {
     if (!isAdminUser(await getRequestUser(request))) return forbidden();
 
-    const parsed = scholarshipInputSchema.safeParse(await request.json());
+    const body = await request.json();
+    const parsed = scholarshipInputSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
         { success: false, error: parsed.error.issues[0]?.message },
@@ -57,7 +59,7 @@ export async function POST(request: Request) {
 
     const { data, error } = await supabaseAdmin
       .from("scholarships")
-      .insert(toScholarshipRow(parsed.data))
+      .insert({ ...toScholarshipRow(parsed.data), ...adminEntryColumns(body, true) })
       .select(SCHOLARSHIP_SELECT)
       .single();
     if (error) throw error;

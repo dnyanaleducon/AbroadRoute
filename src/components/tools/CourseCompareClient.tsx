@@ -304,13 +304,13 @@ export function CourseCompareClient() {
                     </span>
                   </button>
                 )}
-                <button
-                  onClick={() => homeModals.openLeadModal()}
+                <Link
+                  href="/eligibility-checker"
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#D89A3E] px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#c4872f] cursor-pointer active:scale-98"
                 >
                   <span>Get Course Eligibility Review</span>
                   <ArrowRight className="h-3.5 w-3.5" />
-                </button>
+                </Link>
               </div>
             </div>
 

@@ -38,9 +38,14 @@ export interface UniversityPortalData {
     universityName: string;
     status: string;
     createdAt: string | null;
+    reviewNote: string | null; // admin's reason, e.g. for a rejection
   } | null;
   programsCatalog: { id: string; name: string }[];
+  // Program id -> disciplines listed for it in `specialisations`
+  disciplineOptions: Record<string, string[]>;
   inquiries: UniversityInquiry[];
+  // Daily public profile views (university_page_views), oldest first
+  pageViews: { date: string; views: number }[];
   listingPlans: ListingPlan[];
   contactEmail: string | null; // site_settings.contact_email, for upgrades
 }

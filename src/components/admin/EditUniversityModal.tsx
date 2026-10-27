@@ -6,6 +6,7 @@ import { City, Program, ProgramCategory, University, UniversityProgram } from "@
 import { getAuthHeaders } from "@/lib/supabase/client";
 import { fetchLiveCities, fetchLivePrograms } from "@/lib/supabase/dataFetchers";
 import { UniversityMediaUploader } from "./UniversityMediaUploader";
+import { UniversityFieldSourcesPanel } from "./UniversityFieldSourcesPanel";
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -578,6 +579,9 @@ function EditUniversityForm({
               </div>
             )}
           </div>
+
+          {/* Who entered each field, and admin overrides */}
+          <UniversityFieldSourcesPanel slug={university.slug} />
 
           <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
             <button

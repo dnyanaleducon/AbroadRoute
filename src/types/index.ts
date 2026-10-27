@@ -1,3 +1,4 @@
+import type { EntrySource } from "@/lib/dataSources";
 // ============================================================
 // AbroadRoute - Core Domain Types
 // ============================================================
@@ -127,6 +128,7 @@ export interface University {
   acceptanceRate: number | null; // percentage
   nmcCompliant?: boolean; // For MBBS
   postStudyWorkMonths: number | null;
+  campusAreaAcres?: number | null; // migration 0037; null = not provided
   featured: boolean;
   logoUrl?: string;
   bannerUrl?: string;
@@ -137,6 +139,16 @@ export interface University {
   tierBadge?: "Platinum Partner" | "Gold Partner" | "Silver Partner";
   // Programs assigned in `university_programs`; empty when none assigned yet
   programs?: UniversityProgram[];
+}
+
+/** Monthly student living costs (INR) of a city (`cities`); null = not set. */
+export interface CityLivingCosts {
+  cityName: string;
+  accommodationMonthly: number | null;
+  foodMonthly: number | null;
+  transportMonthly: number | null;
+  miscMonthly: number | null;
+  bufferPercentage: number | null; // % on top for emergencies
 }
 
 /** A program offered by a university (row of `university_programs`). */
@@ -173,6 +185,7 @@ export interface ApplicationDeadline {
   sourceUrl: string | null;
   notes: string | null;
   isActive: boolean;
+  source?: EntrySource; // who added / edited it (migration 0040)
   // Set on scholarship deadlines shown in the Deadline Tracker (built from
   // the scholarships table): the scholarship's name
   scholarshipName?: string;
@@ -183,12 +196,15 @@ export interface DeadlineMilestone {
   id: string;
   countryId: string | null; // null = every country
   countryName: string | null;
+  // Set by a university for its own deadlines; null = general/country set
+  universityId: string | null;
   deadlineType: DeadlineType | null; // null = every deadline type
   daysBefore: number;
   title: string;
   description: string | null;
   actionLabel: string | null;
   isActive: boolean;
+  source?: EntrySource; // who added / edited it (migration 0040)
 }
 
 export type LenderType = "public_bank" | "private_bank" | "nbfc" | "international";
@@ -236,11 +252,13 @@ export interface Scholarship {
   universityName: string | null;
   fundingType: ScholarshipFundingType;
   coverage: ScholarshipCoverage;
+  coveragePercent: number | null; // % of tuition covered, 1-100
   awardSummary: string | null;
   awardValue: number | null;
   awardCurrency: string | null;
   awardPeriod: "month" | "year" | "total" | null;
   studyLevels: StudyLevel[]; // empty = any level
+  programIds: string[]; // programs.id; empty = any program at those levels
   fields: string | null;
   minWorkExperienceMonths: number | null;
   womenOnly: boolean;
@@ -255,6 +273,7 @@ export interface Scholarship {
   lastVerifiedOn: string | null; // YYYY-MM-DD
   sortOrder: number;
   isActive: boolean;
+  source?: EntrySource; // who added / edited it (migration 0040)
   // Computed when read: award value in INR at the live rate, and when that
   // rate was published (absent when there is no amount or no live rate)
   awardValueINR?: number;

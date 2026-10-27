@@ -7,6 +7,8 @@ import Link from "next/link";
 import {
   Building2,
   Users,
+  UserCog,
+  BadgeCheck,
   FileCheck,
   CheckCircle2,
   LogOut,
@@ -31,10 +33,25 @@ import {
   AlertCircle,
   RefreshCw,
   Inbox,
+  CalendarClock,
+  Home,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { getAuthHeaders } from "@/lib/supabase/client";
 import { EditUniversityProfileModal } from "@/components/university/EditUniversityProfileModal";
+import { AdminScholarshipsTab } from "@/components/admin/AdminScholarshipsTab";
+import { AdminDeadlinesTab } from "@/components/admin/AdminDeadlinesTab";
+import { UniversityCoursesSection } from "@/components/university/UniversityCoursesSection";
+import { UniversityLivingCostsSection } from "@/components/university/UniversityLivingCostsSection";
+import { UniversityChangeRequestsSection } from "@/components/university/UniversityChangeRequestsSection";
+import { UniversityTeamSection } from "@/components/university/UniversityTeamSection";
+import { ProfileCompletenessCard } from "@/components/university/ProfileCompletenessCard";
+import { ProfileCompletenessStrip } from "@/components/university/ProfileCompletenessStrip";
+import { ProfileReminderModal } from "@/components/university/ProfileReminderModal";
+import {
+  computeProfileCompleteness,
+  type CompletenessAction,
+} from "@/lib/profileCompleteness";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { BrandLogo } from "@/components/ui/BrandSignatures";
 import { NotProvided, show } from "@/components/tools/NotProvided";
@@ -47,7 +64,16 @@ import type {
 } from "@/lib/universityPortalTypes";
 import type { CompareDeadline, CompareProgramRef } from "@/lib/compareTypes";
 
-type TabType = "overview" | "programs" | "analytics" | "inquiries" | "upgrade";
+type TabType =
+  | "overview"
+  | "programs"
+  | "scholarships"
+  | "deadlines"
+  | "living-costs"
+  | "analytics"
+  | "inquiries"
+  | "team"
+  | "upgrade";
 type Timeframe = "30d" | "90d" | "1y" | "all";
 
 const INQUIRY_STATUSES: InquiryStatus[] = [
@@ -157,14 +183,16 @@ function timeframeStart(tf: Timeframe): number | null {
   return null;
 }
 
-// Monthly inquiry counts from the earliest month in range to the current one
+// Monthly totals from the earliest month in range to the current one.
+// Each entry adds `count` (default 1) to the month of its date.
 function monthlyCounts(
-  inquiries: UniversityInquiry[],
+  entries: { at: string; count?: number }[],
   tf: Timeframe,
 ): { label: string; count: number }[] {
-  const dates = inquiries
-    .map((i) => new Date(i.createdAt))
-    .filter((d) => !Number.isNaN(d.getTime()));
+  const dated = entries
+    .map((e) => ({ d: new Date(e.at), n: e.count ?? 1 }))
+    .filter((e) => !Number.isNaN(e.d.getTime()));
+  const dates = dated.map((e) => e.d);
   const now = new Date();
   const start = timeframeStart(tf);
   let first: Date;
@@ -188,11 +216,11 @@ function monthlyCounts(
     });
     cursor.setMonth(cursor.getMonth() + 1);
   }
-  for (const d of dates) {
+  for (const { d, n } of dated) {
     const m = months.find(
       (x) => x.key === `${d.getFullYear()}-${d.getMonth()}`,
     );
-    if (m) m.count += 1;
+    if (m) m.count += n;
   }
   // Keep the chart readable: show the latest 12 months at most
   return months.slice(-12).map(({ label, count }) => ({ label, count }));
@@ -324,6 +352,8 @@ export default function UniversityPortalPage() {
   const [progProgramId, setProgProgramId] = useState("");
   const [progTuition, setProgTuition] = useState("");
   const [progDuration, setProgDuration] = useState("");
+  const [progDisciplines, setProgDisciplines] = useState<string[]>([]);
+  const [customDiscipline, setCustomDiscipline] = useState("");
   const [progError, setProgError] = useState<string | null>(null);
   const [savingProg, setSavingProg] = useState(false);
   const [deletingProgramId, setDeletingProgramId] = useState<string | null>(
@@ -377,6 +407,35 @@ export default function UniversityPortalPage() {
   const programs = university?.programs ?? [];
   const inquiries = data?.inquiries ?? [];
 
+  // Profile completeness: the Overview card, the reminder strip on every
+  // other tab, and the missing-item counts on the tab buttons
+  const completeness = useMemo(
+    () => (university ? computeProfileCompleteness(university) : null),
+    [university],
+  );
+  const missingByTab = useMemo(() => {
+    const out: Partial<Record<TabType, number>> = {};
+    for (const step of completeness?.nextSteps ?? []) {
+      // Profile fields are edited from the Overview tab
+      const tab: TabType = step.action === "profile" ? "overview" : step.action;
+      out[tab] = (out[tab] ?? 0) + 1;
+    }
+    return out;
+  }, [completeness]);
+  // Opens Overview and scrolls to the full completeness card
+  const showCompletenessCard = () => {
+    setActiveTab("overview");
+    setTimeout(() => {
+      document
+        .getElementById("profile-completeness")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  };
+  const openCompletenessAction = (action: CompletenessAction) => {
+    if (action === "profile") setIsProfileModalOpen(true);
+    else setActiveTab(action);
+  };
+
   const analyticsInquiries = useMemo(() => {
     const start = timeframeStart(timeframe);
     if (start === null) return inquiries;
@@ -392,6 +451,8 @@ export default function UniversityPortalPage() {
     setProgProgramId("");
     setProgTuition("");
     setProgDuration("");
+    setProgDisciplines([]);
+    setCustomDiscipline("");
     setProgError(null);
     setIsProgramModalOpen(true);
   };
@@ -403,8 +464,22 @@ export default function UniversityPortalPage() {
       prog.yearlyTuitionINR === null ? "" : String(prog.yearlyTuitionINR),
     );
     setProgDuration(prog.duration ?? "");
+    setProgDisciplines(prog.disciplines ?? []);
+    setCustomDiscipline("");
     setProgError(null);
     setIsProgramModalOpen(true);
+  };
+
+  const toggleDiscipline = (name: string) =>
+    setProgDisciplines((prev) =>
+      prev.includes(name) ? prev.filter((d) => d !== name) : [...prev, name],
+    );
+
+  const addCustomDiscipline = () => {
+    const name = customDiscipline.trim();
+    if (!name) return;
+    setProgDisciplines((prev) => (prev.includes(name) ? prev : [...prev, name]));
+    setCustomDiscipline("");
   };
 
   const handleSaveProgram = async (e: React.FormEvent) => {
@@ -437,6 +512,7 @@ export default function UniversityPortalPage() {
           yearlyTuitionINR: tuition,
           duration: progDuration.trim() || null,
           isActive: true,
+          disciplines: progDisciplines,
         }),
       });
       const json = await res.json().catch(() => ({}));
@@ -730,12 +806,6 @@ export default function UniversityPortalPage() {
                     <ShieldCheck className="h-4 w-4" />
                     <span>Claim Your University Listing →</span>
                   </Link>
-                  <Link
-                    href="/universities"
-                    className="text-xs font-semibold text-slate-500 hover:text-[#102C57] transition"
-                  >
-                    Browse University Directory
-                  </Link>
                 </div>
               </div>
             </div>
@@ -789,6 +859,12 @@ export default function UniversityPortalPage() {
                     ? "Your claim was approved, but the university listing is not linked to your account yet. Please refresh shortly or contact the team."
                     : "Your claim is being reviewed by our partnerships team. Institutional data and student inquiries unlock automatically once approved."}
               </p>
+
+              {isRejected && claim.reviewNote && (
+                <p className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-left text-xs text-rose-800 whitespace-pre-line">
+                  <strong>Reason:</strong> {claim.reviewNote}
+                </p>
+              )}
 
               <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left text-xs space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
@@ -909,28 +985,6 @@ export default function UniversityPortalPage() {
     (i) => i.status === "shortlisted",
   ).length;
 
-  // Share of key profile fields that have a value in the database
-  const profileFields: unknown[] = [
-    university.city,
-    university.countryName,
-    university.rankingGlobal,
-    university.rankingNational,
-    university.tuitionFeeRangeINR,
-    university.ieltsMinScore,
-    university.acceptanceRate,
-    university.postStudyWorkMonths,
-    university.intakes.length > 0 ? true : null,
-    programs.length > 0 ? true : null,
-    university.logoUrl,
-    university.bannerUrl,
-  ];
-  const profileCompleteness = Math.round(
-    (profileFields.filter((v) => v !== null && v !== undefined && v !== "")
-      .length /
-      profileFields.length) *
-      100,
-  );
-
   const filteredInquiries =
     statusFilter === "all"
       ? inquiries
@@ -941,7 +995,26 @@ export default function UniversityPortalPage() {
       p.id === editingProgramId || !programs.some((owned) => owned.id === p.id),
   );
 
-  const monthly = monthlyCounts(analyticsInquiries, timeframe);
+  const monthly = monthlyCounts(
+    analyticsInquiries.map((i) => ({ at: i.createdAt })),
+    timeframe,
+  );
+  // Profile views in the selected period (dates are YYYY-MM-DD)
+  const viewsStart = timeframeStart(timeframe);
+  const periodViews = (data.pageViews ?? []).filter(
+    (v) =>
+      viewsStart === null || new Date(`${v.date}T00:00:00`).getTime() >= viewsStart,
+  );
+  const totalViews = periodViews.reduce((sum, v) => sum + v.views, 0);
+  const monthlyViews = monthlyCounts(
+    periodViews.map((v) => ({ at: `${v.date}T00:00:00`, count: v.views })),
+    timeframe,
+  );
+  const monthlyViewsMax = Math.max(0, ...monthlyViews.map((m) => m.count));
+  const conversionRate =
+    totalViews > 0
+      ? `${((analyticsInquiries.length / totalViews) * 100).toFixed(1)}%`
+      : null;
   const monthlyMax = Math.max(0, ...monthly.map((m) => m.count));
   const byStatus = INQUIRY_STATUSES.map((s) => ({
     status: s,
@@ -1016,6 +1089,21 @@ export default function UniversityPortalPage() {
                 icon: FileCheck,
               },
               {
+                id: "scholarships",
+                label: "Scholarships",
+                icon: GraduationCap,
+              },
+              {
+                id: "deadlines",
+                label: "Deadlines",
+                icon: CalendarClock,
+              },
+              {
+                id: "living-costs",
+                label: "Living Costs",
+                icon: Home,
+              },
+              {
                 id: "analytics",
                 label: "Inquiry Analytics",
                 icon: BarChart3,
@@ -1026,6 +1114,11 @@ export default function UniversityPortalPage() {
                 icon: Users,
               },
               {
+                id: "team",
+                label: "Team",
+                icon: UserCog,
+              },
+              {
                 id: "upgrade",
                 label: "Featured Plans",
                 icon: Award,
@@ -1034,6 +1127,7 @@ export default function UniversityPortalPage() {
             ].map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
+              const missing = missingByTab[tab.id as TabType] ?? 0;
               return (
                 <button
                   key={tab.id}
@@ -1050,6 +1144,17 @@ export default function UniversityPortalPage() {
                     className={`h-3.5 w-3.5 ${isActive ? "text-[#EA5C2B]" : tab.highlight ? "text-amber-600" : "text-slate-400"}`}
                   />
                   <span>{tab.label}</span>
+                  {missing > 0 && (
+                    <span
+                      className={`flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-black ${
+                        isActive ? "bg-[#EA5C2B] text-white" : "bg-orange-100 text-[#B8451C]"
+                      }`}
+                      title={`${missing} profile item${missing === 1 ? "" : "s"} to complete`}
+                      aria-label={`${missing} profile item${missing === 1 ? "" : "s"} to complete`}
+                    >
+                      {missing}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -1156,28 +1261,47 @@ export default function UniversityPortalPage() {
             </div>
           </div>
 
-          <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
-            <p className="leading-relaxed">
-              Manage your official listing, program fees, and student inquiry
-              pipeline.
-            </p>
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[11px] font-bold text-emerald-700">
-                Profile Completeness: {profileCompleteness}%
-              </span>
-              <div className="w-24 bg-slate-100 rounded-full h-2">
-                <div
-                  className="bg-emerald-600 h-2 rounded-full"
-                  style={{ width: `${profileCompleteness}%` }}
-                />
-              </div>
+          {/* Profile completeness, in view on every tab until complete */}
+          {completeness?.nextLevel ? (
+            <div className="mt-4">
+              <ProfileCompletenessStrip
+                completeness={completeness}
+                currentTab={activeTab}
+                onAction={openCompletenessAction}
+                onViewAll={showCompletenessCard}
+              />
             </div>
-          </div>
+          ) : (
+            <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
+              <p className="leading-relaxed">
+                Manage your official listing, program fees, and student inquiry
+                pipeline.
+              </p>
+              {completeness && (
+                <button
+                  onClick={showCompletenessCard}
+                  className="flex shrink-0 items-center gap-1.5 text-[11px] font-bold text-emerald-700 hover:underline cursor-pointer"
+                >
+                  <BadgeCheck className="h-3.5 w-3.5" />
+                  Complete Profile · {completeness.percent}%
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* TAB 1: OVERVIEW & DASHBOARD */}
         {activeTab === "overview" && (
           <div className="space-y-6 animate-in fade-in">
+            {completeness && (
+              <div id="profile-completeness" className="scroll-mt-6">
+                <ProfileCompletenessCard
+                  completeness={completeness}
+                  onAction={openCompletenessAction}
+                />
+              </div>
+            )}
+
             {/* Top Metric Cards */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
@@ -1325,6 +1449,22 @@ export default function UniversityPortalPage() {
                   value={show(university.minPercentage, (p) => `${p}%`)}
                 />
                 <FactTile
+                  label="Campus Area"
+                  value={show(university.campusAreaAcres, (a) => `${a} acres`)}
+                />
+                <FactTile
+                  label="Hostel / Accommodation"
+                  value={show(university.accommodationAvailable, (v) =>
+                    v ? "Available" : "Not available",
+                  )}
+                />
+                <FactTile
+                  label="On-Campus Work"
+                  value={show(university.onCampusWorkPermitted, (v) =>
+                    v ? "Permitted" : "Not permitted",
+                  )}
+                />
+                <FactTile
                   label="Intakes"
                   value={
                     university.intakes.length > 0 ? (
@@ -1336,6 +1476,8 @@ export default function UniversityPortalPage() {
                 />
               </div>
             </div>
+
+            <UniversityChangeRequestsSection onChanged={loadPortal} />
 
             {/* Deadlines & Scholarships */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -1631,11 +1773,59 @@ export default function UniversityPortalPage() {
                         value={programInquiries}
                       />
                     </div>
+
+                    <div className="mt-3 text-xs">
+                      <span className="font-bold text-slate-500">
+                        Disciplines:{" "}
+                      </span>
+                      {prog.disciplines.length > 0 ? (
+                        <span className="inline-flex flex-wrap gap-1.5 align-middle">
+                          {prog.disciplines.map((d) => (
+                            <span
+                              key={d}
+                              className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700"
+                            >
+                              {d}
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        <NotProvided />
+                      )}
+                    </div>
                   </div>
                 );
               })}
             </div>
+
+            {/* Courses the university proposes; live after admin approval */}
+            <UniversityCoursesSection
+              programsCatalog={data.programsCatalog ?? []}
+              disciplineOptions={data.disciplineOptions ?? {}}
+            />
           </div>
+        )}
+
+        {/* SCHOLARSHIPS & DEADLINES: managed by the university itself */}
+        {activeTab === "scholarships" && university && (
+          <AdminScholarshipsTab
+            countriesList={[]}
+            universitiesList={[]}
+            university={{ name: university.name }}
+          />
+        )}
+
+        {activeTab === "deadlines" && university && (
+          <AdminDeadlinesTab
+            countriesList={[]}
+            universitiesList={[]}
+            programsList={data.programsCatalog ?? []}
+            university={{ name: university.name }}
+          />
+        )}
+
+        {activeTab === "living-costs" && university && (
+          <UniversityLivingCostsSection city={university.livingCosts} />
         )}
 
         {/* TAB 3: INQUIRY ANALYTICS */}
@@ -1648,7 +1838,7 @@ export default function UniversityPortalPage() {
                   Inquiry Analytics
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
-                  Computed from the student inquiries received through your
+                  Computed from your profile page views and the student inquiries received through your
                   university page ({analyticsInquiries.length} in the selected
                   period).
                 </p>
@@ -1679,6 +1869,62 @@ export default function UniversityPortalPage() {
                   <Download className="h-3.5 w-3.5 text-[#EA5C2B]" />
                   <span>Export CSV</span>
                 </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {[
+                {
+                  label: "Profile Views",
+                  value: totalViews.toLocaleString("en-IN"),
+                  hint: "Visits to your public university page",
+                },
+                {
+                  label: "Inquiries",
+                  value: analyticsInquiries.length.toLocaleString("en-IN"),
+                  hint: "Students who sent you their details",
+                },
+                {
+                  label: "View to Inquiry Rate",
+                  value: conversionRate ?? "Not enough data",
+                  hint: "Inquiries per 100 profile views",
+                },
+              ].map((t) => (
+                <div
+                  key={t.label}
+                  className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs"
+                >
+                  <p className="text-xs font-bold text-slate-500">{t.label}</p>
+                  <p className="mt-1 text-2xl font-black text-[#102C57]">
+                    {t.value}
+                  </p>
+                  <p className="mt-1 text-[11px] text-slate-400">{t.hint}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h3 className="text-base font-black text-[#102C57]">
+                  Profile Views per Month
+                </h3>
+                <span className="text-xs font-bold text-slate-400">
+                  {totalViews.toLocaleString("en-IN")} total
+                </span>
+              </div>
+              <div className="mt-6 space-y-4">
+                {monthlyViews.length === 0 ? (
+                  <EmptyBlock>No profile views recorded yet.</EmptyBlock>
+                ) : (
+                  monthlyViews.map((m) => (
+                    <BarRow
+                      key={m.label}
+                      label={m.label}
+                      count={m.count}
+                      max={monthlyViewsMax}
+                    />
+                  ))
+                )}
               </div>
             </div>
 
@@ -1952,6 +2198,24 @@ export default function UniversityPortalPage() {
         )}
 
         {/* TAB 5: FEATURED LISTING PLANS */}
+        {completeness && university && (
+          <ProfileReminderModal
+            universityId={university.id}
+            completeness={completeness}
+            blocked={isProfileModalOpen || isProgramModalOpen}
+            onAction={openCompletenessAction}
+          />
+        )}
+
+        {activeTab === "team" && university && (
+          <UniversityTeamSection
+            onLeft={() => {
+              setActiveTab("overview");
+              loadPortal();
+            }}
+          />
+        )}
+
         {activeTab === "upgrade" && (
           <div className="space-y-6 animate-in fade-in">
             <div className="rounded-3xl bg-gradient-to-r from-indigo-900 via-indigo-800 to-[#102C57] p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -2091,13 +2355,16 @@ export default function UniversityPortalPage() {
             >
               <div>
                 <label className="block font-bold text-slate-700 mb-1">
-                  Program *
+                  Program Stream *
                 </label>
                 <select
                   required
                   value={progProgramId}
                   disabled={!!editingProgramId}
-                  onChange={(e) => setProgProgramId(e.target.value)}
+                  onChange={(e) => {
+                    setProgProgramId(e.target.value);
+                    setProgDisciplines([]);
+                  }}
                   className="w-full rounded-xl border border-slate-200 py-2.5 px-3 text-slate-800 font-medium focus:border-[#102C57] focus:outline-none bg-white disabled:bg-slate-50 disabled:text-slate-500"
                 >
                   <option value="">Select a program</option>
@@ -2113,6 +2380,79 @@ export default function UniversityPortalPage() {
                   </p>
                 )}
               </div>
+
+              {progProgramId && (
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1">
+                    Disciplines
+                  </label>
+                  {(() => {
+                    // Catalog disciplines for the stream, plus any added here
+                    const catalog =
+                      data?.disciplineOptions?.[progProgramId] ?? [];
+                    const options = [
+                      ...catalog,
+                      ...progDisciplines.filter((d) => !catalog.includes(d)),
+                    ];
+                    return options.length > 0 ? (
+                      <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
+                        {options.map((d) => {
+                          const selected = progDisciplines.includes(d);
+                          return (
+                            <button
+                              key={d}
+                              type="button"
+                              onClick={() => toggleDiscipline(d)}
+                              aria-pressed={selected}
+                              className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                                selected
+                                  ? "border-[#102C57] bg-[#102C57] text-white"
+                                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                              }`}
+                            >
+                              {selected && <Check className="h-3 w-3" />}
+                              {d}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-slate-400">
+                        No disciplines listed for this stream yet. Add the ones
+                        you offer below.
+                      </p>
+                    );
+                  })()}
+                  <div className="mt-2 flex gap-2">
+                    <input
+                      type="text"
+                      maxLength={128}
+                      value={customDiscipline}
+                      onChange={(e) => setCustomDiscipline(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          addCustomDiscipline();
+                        }
+                      }}
+                      placeholder="Add another discipline, e.g. Robotics"
+                      className="flex-1 rounded-xl border border-slate-200 py-2 px-3 text-slate-800 focus:border-[#102C57] focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={addCustomDiscipline}
+                      disabled={!customDiscipline.trim()}
+                      className="flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      Add
+                    </button>
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-400">
+                    Select every discipline you offer in this stream.
+                  </p>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
@@ -2193,13 +2533,44 @@ export default function UniversityPortalPage() {
             rankingGlobal: university.rankingGlobal ?? "",
             rankingNational: university.rankingNational ?? "",
             tuitionFeeRangeINR: university.tuitionFeeRangeINR ?? "",
-            ieltsMinScore: university.ieltsMinScore ?? "",
+            // The stored overall score, not the section-band fallback
+            ieltsMinScore: university.ieltsOverallMinScore ?? "",
             acceptanceRate: university.acceptanceRate ?? "",
             postStudyWorkMonths: university.postStudyWorkMonths ?? "",
+            intakes: university.intakes,
+            ieltsMinBand: university.ieltsMinBand ?? "",
+            toeflMinScore: university.toeflMinScore ?? "",
+            pteMinScore: university.pteMinScore ?? "",
+            duolingoMinScore: university.duolingoMinScore ?? "",
+            minPercentage: university.minPercentage ?? "",
+            maxBacklogs: university.maxBacklogs ?? "",
+            greGmatRequired: university.greGmatRequired,
+            apsRequired: university.apsRequired,
+            fourYearDegreeRequired: university.fourYearDegreeRequired,
+            accommodationAvailable: university.accommodationAvailable,
+            campusAreaAcres: university.campusAreaAcres ?? "",
+            onCampusWorkPermitted: university.onCampusWorkPermitted,
+            logoUrl: university.logoUrl ?? undefined,
+            bannerUrl: university.bannerUrl ?? undefined,
+            requirementsSourceUrl: university.requirementsSourceUrl ?? "",
+            requirementsVerifiedOn: university.requirementsVerifiedOn ?? "",
+            details: {
+              about: university.about ?? "",
+              address: university.address ?? "",
+              websiteUrl: university.websiteUrl ?? "",
+              admissionsEmail: university.admissionsEmail ?? "",
+              admissionsPhone: university.admissionsPhone ?? "",
+              establishedYear: String(university.establishedYear ?? ""),
+              totalStudents: String(university.totalStudents ?? ""),
+              internationalStudentsPct: String(
+                university.internationalStudentsPct ?? "",
+              ),
+            },
           }}
           onSave={() => {
             loadPortal();
           }}
+          onMediaChange={loadPortal}
         />
       )}
     </div>

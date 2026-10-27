@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Banknote,
   Building,
@@ -28,7 +29,8 @@ import {
   University,
 } from "@/types";
 import { formatCurrency } from "@/lib/utils";
-import { useHomeModals } from "@/components/home/HomeClientContext";
+import { useAuth } from "@/lib/auth/AuthContext";
+import { ProfileReviewModal } from "@/components/tools/ProfileReviewModal";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { PeacockEye } from "@/components/ui/BrandSignatures";
 import { ExchangeRateCredit } from "@/components/ui/ExchangeRateCredit";
@@ -38,8 +40,10 @@ import { NotProvided, show } from "@/components/tools/NotProvided";
 interface CostCalculatorProps {
   defaultCountry?: string;
   variant?: "standalone" | "embedded";
-  onOpenLeadModal?: () => void;
 }
+
+// Selections kept across the login round trip for the evaluation button
+const SAVED_SELECTION_KEY = "cost-calculator-selection";
 
 // All figures come from the database: duration and tuition from
 // university_programs, living costs from cities, rates from countries. A cost that is not set there is shown as
@@ -61,10 +65,11 @@ const NOT_SET = "Not added yet";
 export function CostCalculatorWidget({
   defaultCountry,
   variant = "standalone",
-  onOpenLeadModal,
 }: CostCalculatorProps) {
-  const homeModals = useHomeModals();
-  const handleLead = onOpenLeadModal || homeModals.openLeadModal;
+  const { isLoggedIn, isLoading: authLoading } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [reviewOpen, setReviewOpen] = useState(false);
   const [countriesList, setCountriesList] = useState<Country[]>([]);
   const [countrySlug, setCountrySlug] = useState(defaultCountry || "");
   const [programsList, setProgramsList] = useState<Program[]>([]);
@@ -74,6 +79,23 @@ export function CostCalculatorWidget({
   const [universitiesList, setUniversitiesList] = useState<University[]>([]);
   const [universityId, setUniversityId] = useState("");
   const [currencyMode, setCurrencyMode] = useState<"inr" | "dual">("dual");
+
+  // Restore the selections saved before the visitor went to log in
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(SAVED_SELECTION_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(SAVED_SELECTION_KEY);
+      const saved = JSON.parse(raw);
+      if (saved.path !== window.location.pathname) return;
+      if (typeof saved.countrySlug === "string") setCountrySlug(saved.countrySlug);
+      if (typeof saved.programSlug === "string") setProgramSlug(saved.programSlug);
+      if (typeof saved.cityId === "string") setCityId(saved.cityId);
+      if (typeof saved.universityId === "string") setUniversityId(saved.universityId);
+    } catch {
+      // Storage unavailable or corrupt: start from the defaults
+    }
+  }, []);
 
   useEffect(() => {
     fetchLiveCountries().then((c) => {
@@ -290,6 +312,30 @@ export function CostCalculatorWidget({
     : null;
   const selectClass =
     "w-full rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#1A1A1A] focus:border-[#1D5A6C] focus:bg-white focus:outline-none cursor-pointer transition disabled:cursor-not-allowed disabled:opacity-70";
+
+  // Evaluation is for signed-in students; visitors log in first and come
+  // back to the same selections
+  const requestEvaluation = () => {
+    if (isLoggedIn) {
+      setReviewOpen(true);
+      return;
+    }
+    try {
+      sessionStorage.setItem(
+        SAVED_SELECTION_KEY,
+        JSON.stringify({
+          path: pathname,
+          countrySlug,
+          programSlug: chosenProgramSlug,
+          cityId,
+          universityId,
+        }),
+      );
+    } catch {
+      // Storage unavailable: the visitor re-selects
+    }
+    router.push(`/login?redirect=${encodeURIComponent(pathname || "/cost-calculator")}`);
+  };
 
   return (
     <div
@@ -664,11 +710,8 @@ export function CostCalculatorWidget({
               </Link>
             )}
             <button
-              onClick={() =>
-                handleLead(
-                  `${selectedUniversity ? `${selectedUniversity.name}, ` : ""}${selectedCountry?.name || countrySlug}${selectedCity ? ` (${selectedCity.name})` : ""} - ${selectedProgram?.name || programSlug.toUpperCase()} Budget${hasTotal ? ` (${formatCurrency(totalCostINR)})` : ""}`,
-                )
-              }
+              disabled={authLoading}
+              onClick={requestEvaluation}
               className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-md bg-[#D89A3E] py-3 px-6 text-xs sm:text-sm font-semibold text-[#103B47] shadow-sm transition hover:bg-[#c4872d] cursor-pointer"
             >
               <Banknote className="h-4 w-4" />
@@ -680,6 +723,14 @@ export function CostCalculatorWidget({
           </div>
         </div>
       </div>
+
+      {reviewOpen && (
+        <ProfileReviewModal
+          onClose={() => setReviewOpen(false)}
+          defaultCountry={countrySlug}
+          defaultProgram={programSlug}
+        />
+      )}
     </div>
   );
 }

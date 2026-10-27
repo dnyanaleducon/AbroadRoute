@@ -1,5 +1,6 @@
 "use client";
 
+import { EntrySourceBadges } from "@/components/admin/EntrySourceBadges";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
@@ -31,7 +32,9 @@ import { AdminMilestonesSection } from "@/components/admin/AdminMilestonesSectio
 interface AdminDeadlinesTabProps {
   countriesList: Country[];
   universitiesList: University[];
-  programsList: Program[];
+  programsList: Pick<Program, "id" | "name">[];
+  /** Set in the university portal: manage only this university's entries */
+  university?: { name: string };
 }
 
 const inputClass =
@@ -57,6 +60,7 @@ interface DeadlineForm {
   sourceUrl: string;
   notes: string;
   isActive: boolean;
+  adminLocked: boolean; // admin override: university can't edit
 }
 
 const emptyForm = (countryId = ""): DeadlineForm => ({
@@ -74,6 +78,7 @@ const emptyForm = (countryId = ""): DeadlineForm => ({
   sourceUrl: "",
   notes: "",
   isActive: true,
+  adminLocked: false,
 });
 
 const toForm = (d: ApplicationDeadline): DeadlineForm => ({
@@ -91,6 +96,7 @@ const toForm = (d: ApplicationDeadline): DeadlineForm => ({
   sourceUrl: d.sourceUrl ?? "",
   notes: d.notes ?? "",
   isActive: d.isActive,
+  adminLocked: d.source?.adminLocked ?? false,
 });
 
 const toBody = (f: DeadlineForm) => ({
@@ -108,13 +114,18 @@ const toBody = (f: DeadlineForm) => ({
   sourceUrl: f.sourceUrl || null,
   notes: f.notes || null,
   isActive: f.isActive,
+  adminLocked: f.adminLocked,
 });
 
 export function AdminDeadlinesTab({
   countriesList,
   universitiesList,
   programsList,
+  university,
 }: AdminDeadlinesTabProps) {
+  const apiBase = university
+    ? "/api/university-portal/deadlines"
+    : "/api/admin/application-deadlines";
   const [deadlines, setDeadlines] = useState<ApplicationDeadline[]>([]);
   const [loading, setLoading] = useState(true);
   const [countryFilter, setCountryFilter] = useState("");
@@ -131,7 +142,7 @@ export function AdminDeadlinesTab({
   const fetchDeadlines = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/application-deadlines", {
+      const res = await fetch(apiBase, {
         headers: await getAuthHeaders(),
       });
       const data = await res.json();
@@ -142,7 +153,7 @@ export function AdminDeadlinesTab({
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [apiBase]);
 
   useEffect(() => {
     fetchDeadlines();
@@ -196,19 +207,14 @@ export function AdminDeadlinesTab({
     if (!form) return;
     setSaving(true);
     try {
-      const res = await fetch(
-        editingId
-          ? `/api/admin/application-deadlines/${editingId}`
-          : "/api/admin/application-deadlines",
-        {
-          method: editingId ? "PATCH" : "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(await getAuthHeaders()),
-          },
-          body: JSON.stringify(toBody(form)),
+      const res = await fetch(editingId ? `${apiBase}/${editingId}` : apiBase, {
+        method: editingId ? "PATCH" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(await getAuthHeaders()),
         },
-      );
+        body: JSON.stringify(toBody(form)),
+      });
       const data = await res.json();
       if (!data.success) {
         setStatusMessage({ type: "error", text: data.error });
@@ -240,7 +246,7 @@ export function AdminDeadlinesTab({
     )
       return;
     try {
-      const res = await fetch(`/api/admin/application-deadlines/${d.id}`, {
+      const res = await fetch(`${apiBase}/${d.id}`, {
         method: "DELETE",
         headers: await getAuthHeaders(),
       });
@@ -294,8 +300,9 @@ export function AdminDeadlinesTab({
                 Application Deadlines
               </h3>
               <p className="text-[11px] text-slate-500">
-                Shown on the public Deadline Tracker. Leave university or
-                program empty for a country-wide or all-program deadline.
+                {university
+                  ? `Application, scholarship and other deadlines at ${university.name}. They appear on your profile and the public Deadline Tracker as soon as you save them. Leave program empty for a deadline that applies to all programs.`
+                  : "Shown on the public Deadline Tracker. Leave university or program empty for a country-wide or all-program deadline."}
               </p>
             </div>
           </div>
@@ -309,19 +316,21 @@ export function AdminDeadlinesTab({
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          <select
-            value={countryFilter}
-            onChange={(e) => setCountryFilter(e.target.value)}
-            className={`${inputClass} sm:w-60`}
-            aria-label="Filter by country"
-          >
-            <option value="">All countries</option>
-            {countriesList.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          {!university && (
+            <select
+              value={countryFilter}
+              onChange={(e) => setCountryFilter(e.target.value)}
+              className={`${inputClass} sm:w-60`}
+              aria-label="Filter by country"
+            >
+              <option value="">All countries</option>
+              {countriesList.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          )}
           <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer">
             <input
               type="checkbox"
@@ -421,20 +430,28 @@ export function AdminDeadlinesTab({
                               <ExternalLink className="h-3.5 w-3.5" />
                             </a>
                           )}
-                          <button
-                            onClick={() => openEdit(d)}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#102C57] cursor-pointer"
-                            aria-label="Edit deadline"
-                          >
-                            <Pencil className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            onClick={() => handleDelete(d)}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                            aria-label="Delete deadline"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
+                          <EntrySourceBadges
+                            source={d.source}
+                            portal={Boolean(university)}
+                          />
+                          {!(university && d.source?.adminLocked) && (
+                            <>
+                              <button
+                                onClick={() => openEdit(d)}
+                                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#102C57] cursor-pointer"
+                                aria-label="Edit deadline"
+                              >
+                                <Pencil className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                onClick={() => handleDelete(d)}
+                                className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                                aria-label="Delete deadline"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -446,7 +463,11 @@ export function AdminDeadlinesTab({
         )}
       </div>
 
-      <AdminMilestonesSection countriesList={countriesList} />
+      <AdminMilestonesSection
+        countriesList={countriesList}
+        universitiesList={universitiesList}
+        university={university}
+      />
 
       {form && (
         <div
@@ -473,50 +494,57 @@ export function AdminDeadlinesTab({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className={labelClass}>
-                  Country <span className="text-rose-500">*</span>
-                </label>
-                <select
-                  required
-                  value={form.countryId}
-                  onChange={(e) =>
-                    setForm((prev) =>
-                      prev
-                        ? {
-                            ...prev,
-                            countryId: e.target.value,
-                            universityId: "",
-                          }
-                        : prev,
-                    )
-                  }
-                  className={inputClass}
-                >
-                  <option value="">Select country</option>
-                  {countriesList.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className={labelClass}>University</label>
-                <select
-                  value={form.universityId}
-                  onChange={(e) => updateForm("universityId", e.target.value)}
-                  disabled={!form.countryId}
-                  className={inputClass}
-                >
-                  <option value="">All universities in the country</option>
-                  {formUniversities.map((u) => (
-                    <option key={u.id} value={u.id}>
-                      {u.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {/* Country and university are fixed in the portal */}
+              {!university && (
+                <>
+                  <div>
+                    <label className={labelClass}>
+                      Country <span className="text-rose-500">*</span>
+                    </label>
+                    <select
+                      required
+                      value={form.countryId}
+                      onChange={(e) =>
+                        setForm((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                countryId: e.target.value,
+                                universityId: "",
+                              }
+                            : prev,
+                        )
+                      }
+                      className={inputClass}
+                    >
+                      <option value="">Select country</option>
+                      {countriesList.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelClass}>University</label>
+                    <select
+                      value={form.universityId}
+                      onChange={(e) =>
+                        updateForm("universityId", e.target.value)
+                      }
+                      disabled={!form.countryId}
+                      className={inputClass}
+                    >
+                      <option value="">All universities in the country</option>
+                      {formUniversities.map((u) => (
+                        <option key={u.id} value={u.id}>
+                          {u.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </>
+              )}
               <div>
                 <label className={labelClass}>Program</label>
                 <select
@@ -543,7 +571,10 @@ export function AdminDeadlinesTab({
                   }
                   className={inputClass}
                 >
-                  {DEADLINE_TYPES.map((t) => (
+                  {/* Visa deadlines aren't set by universities */}
+                  {DEADLINE_TYPES.filter(
+                    (t) => !university || t.value !== "visa",
+                  ).map((t) => (
                     <option key={t.value} value={t.value}>
                       {t.label}
                     </option>
@@ -660,6 +691,20 @@ export function AdminDeadlinesTab({
                 />
                 Show on the public tracker
               </label>
+              {!university && (
+                <label className="flex items-center gap-2 text-xs font-semibold text-rose-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={form.adminLocked}
+                    onChange={(e) =>
+                      updateForm("adminLocked", e.target.checked)
+                    }
+                    className="h-3.5 w-3.5 accent-rose-600"
+                  />
+                  Admin override: lock so the university can&apos;t edit or
+                  delete this deadline
+                </label>
+              )}
             </div>
 
             <div className="mt-6 flex items-center justify-end gap-2 border-t border-slate-100 pt-4">

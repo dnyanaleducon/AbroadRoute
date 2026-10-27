@@ -10,23 +10,86 @@ import type {
   UniversityPortalData,
 } from "@/lib/universityPortalTypes";
 
-/** The university claimed by (and verified for) this account, if any. */
+export interface OwnedUniversity {
+  id: string;
+  slug: string;
+  name: string;
+  country_id: string | null;
+  // false for team members (university_members); only the owner manages the team
+  is_owner: boolean;
+}
+
+const UNIVERSITY_COLUMNS = "id, slug, name, country_id";
+
+/**
+ * The university this account manages, if any: the one it claimed, else
+ * one it is a team member of. A pending invite to this account's
+ * confirmed email is accepted here, on first sign-in.
+ */
 export async function getUniversityForUser(
   user: User,
-): Promise<{ id: string; slug: string } | null> {
-  const { data } = await supabaseAdmin
+): Promise<OwnedUniversity | null> {
+  const { data: owned } = await supabaseAdmin
     .from("universities")
-    .select("id, slug")
+    .select(UNIVERSITY_COLUMNS)
     .eq("claimed_by_user_id", user.id)
     .limit(1)
     .maybeSingle();
-  return data ?? null;
+  if (owned) return { ...owned, is_owner: true };
+
+  // Errors here (e.g. before migration 0035) just mean no membership
+  const { data: membership } = await supabaseAdmin
+    .from("university_members")
+    .select("id, university_id")
+    .eq("user_id", user.id)
+    .eq("status", "active")
+    .limit(1)
+    .maybeSingle();
+  let universityId: string | null = membership?.university_id ?? null;
+
+  if (!universityId && user.email && hasConfirmedEmail(user)) {
+    const { data: invite } = await supabaseAdmin
+      .from("university_members")
+      .select("id, university_id")
+      .eq("email", user.email.toLowerCase())
+      .eq("status", "invited")
+      .limit(1)
+      .maybeSingle();
+    if (invite) {
+      const { error } = await supabaseAdmin
+        .from("university_members")
+        .update({
+          user_id: user.id,
+          status: "active",
+          accepted_at: new Date().toISOString(),
+        })
+        .eq("id", invite.id)
+        .eq("status", "invited");
+      if (!error) {
+        universityId = invite.university_id;
+        // So sign-in sends this account to the university portal
+        if (user.user_metadata?.role !== "university") {
+          await supabaseAdmin.auth.admin.updateUserById(user.id, {
+            user_metadata: { role: "university" },
+          });
+        }
+      }
+    }
+  }
+  if (!universityId) return null;
+
+  const { data: uni } = await supabaseAdmin
+    .from("universities")
+    .select(UNIVERSITY_COLUMNS)
+    .eq("id", universityId)
+    .maybeSingle();
+  return uni ? { ...uni, is_owner: false } : null;
 }
 
 /** Signed-in user and their claimed university, or an error response. */
 export async function requireUniversityOwner(
   request: Request,
-): Promise<{ user: User; university: { id: string; slug: string } } | { response: NextResponse }> {
+): Promise<{ user: User; university: OwnedUniversity } | { response: NextResponse }> {
   const user = await getRequestUser(request);
   if (!user) {
     return { response: NextResponse.json({ success: false, error: "Please sign in" }, { status: 401 }) };
@@ -48,7 +111,7 @@ const INQUIRY_STATUSES: InquiryStatus[] = ["new", "reviewing", "shortlisted", "c
 export async function loadUniversityPortal(user: User): Promise<UniversityPortalData> {
   const owned = await getUniversityForUser(user);
 
-  const [programsRes, plansRes, settings, claimRes] = await Promise.all([
+  const [programsRes, plansRes, settings, claimRes, specialisationsRes] = await Promise.all([
     supabaseAdmin.from("programs").select("id, name").order("name"),
     supabaseAdmin
       .from("university_listing_plans")
@@ -58,7 +121,7 @@ export async function loadUniversityPortal(user: User): Promise<UniversityPortal
     fetchSiteSettings(),
     supabaseAdmin
       .from("university_claims")
-      .select("university_name, verification_status, created_at")
+      .select("*")
       .or(
         [
           `user_id.eq.${user.id}`,
@@ -69,14 +132,38 @@ export async function loadUniversityPortal(user: User): Promise<UniversityPortal
       )
       .order("created_at", { ascending: false })
       .limit(1),
+    supabaseAdmin.from("specialisations").select("program_slug, focus_areas"),
   ]);
+
+  // Each stream's disciplines, deduplicated in catalog order
+  const disciplineOptions: Record<string, string[]> = {};
+  for (const s of specialisationsRes.data ?? []) {
+    const list = (disciplineOptions[String(s.program_slug)] ??= []);
+    for (const area of Array.isArray(s.focus_areas) ? s.focus_areas : []) {
+      if (typeof area === "string" && area.trim() && !list.includes(area.trim())) {
+        list.push(area.trim());
+      }
+    }
+  }
 
   const programNames = new Map<string, string>(
     (programsRes.data ?? []).map((p: any) => [String(p.id), p.name]),
   );
 
   let inquiries: UniversityPortalData["inquiries"] = [];
+  let pageViews: UniversityPortalData["pageViews"] = [];
   if (owned) {
+    // Fails before migration 0033: no views to show then
+    const { data: viewRows } = await supabaseAdmin
+      .from("university_page_views")
+      .select("viewed_on, views")
+      .eq("university_id", owned.id)
+      .order("viewed_on", { ascending: true });
+    pageViews = (viewRows ?? []).map((v: any) => ({
+      date: v.viewed_on,
+      views: Number(v.views) || 0,
+    }));
+
     const { data: leadRows } = await supabaseAdmin
       .from("leads")
       .select(
@@ -112,13 +199,16 @@ export async function loadUniversityPortal(user: User): Promise<UniversityPortal
           universityName: claim.university_name,
           status: claim.verification_status,
           createdAt: claim.created_at ?? null,
+          reviewNote: claim.review_note ?? null,
         }
       : null,
     programsCatalog: (programsRes.data ?? []).map((p: any) => ({
       id: String(p.id),
       name: p.name,
     })),
+    disciplineOptions,
     inquiries,
+    pageViews,
     listingPlans: (plansRes.data ?? []).map((p: any) => ({
       id: p.id,
       name: p.name,

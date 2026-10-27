@@ -20,6 +20,12 @@ const programSchema = z.object({
     .default(null)
     .transform((v) => (v ? v : null)),
   isActive: z.boolean().default(true),
+  disciplines: z
+    .array(z.string().trim().min(1).max(128))
+    .max(50)
+    .default([])
+    // Drop repeats, keeping the order chosen
+    .transform((list) => [...new Set(list)]),
 });
 
 /** Adds or updates one of the university's programs (university_programs). */
@@ -38,6 +44,7 @@ export async function PUT(request: Request) {
         yearly_tuition_inr: p.yearlyTuitionINR,
         duration: p.duration,
         is_active: p.isActive,
+        disciplines: p.disciplines,
         updated_at: new Date().toISOString(),
       },
       { onConflict: "university_id,program_id" },

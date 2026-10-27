@@ -1,9 +1,10 @@
 import "server-only";
+import { supabaseAdmin } from "@/lib/supabase/server";
 
-// Simple fixed-window rate limiter kept in server memory. It resets on
-// restart and each server instance counts separately, so it slows abuse
-// down rather than guaranteeing a hard limit; move it to a shared store
-// (e.g. a database table or Redis) when the site runs on several instances.
+// Fixed-window rate limiter backed by the `rate_limits` table and the
+// `rate_limit_hit` function (migration 0030), so limits hold across
+// restarts and server instances. If that call fails (e.g. before the
+// migration runs) it falls back to counting in this server's memory.
 
 const globalForLimits = globalThis as unknown as {
   __rateLimits?: Map<string, { count: number; resetAt: number }>;
@@ -12,8 +13,7 @@ const windows =
   globalForLimits.__rateLimits ?? new Map<string, { count: number; resetAt: number }>();
 globalForLimits.__rateLimits = windows;
 
-/** Counts one hit for `key`; false once `limit` hits happen within `windowMs`. */
-export function rateLimit(key: string, limit: number, windowMs: number): boolean {
+function memoryRateLimit(key: string, limit: number, windowMs: number): boolean {
   const now = Date.now();
   if (windows.size > 10_000) {
     for (const [k, w] of windows) if (w.resetAt <= now) windows.delete(k);
@@ -25,4 +25,22 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   }
   current.count += 1;
   return current.count <= limit;
+}
+
+/** Counts one hit for `key`; false once `limit` hits happen within `windowMs`. */
+export async function rateLimit(
+  key: string,
+  limit: number,
+  windowMs: number,
+): Promise<boolean> {
+  const { data, error } = await supabaseAdmin.rpc("rate_limit_hit", {
+    p_key: key,
+    p_limit: limit,
+    p_window_ms: windowMs,
+  });
+  if (error || typeof data !== "boolean") {
+    console.warn("rate_limit_hit failed, using in-memory limit:", error?.message);
+    return memoryRateLimit(key, limit, windowMs);
+  }
+  return data;
 }

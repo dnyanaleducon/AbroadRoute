@@ -60,29 +60,6 @@ export function CountryInquiryForm({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Submission failed");
 
-      // Save locally to client state
-      try {
-        const localLead = {
-          id: `live-${Date.now()}`,
-          fullName: fullName.trim(),
-          email: email.trim(),
-          phone: cleanPhone,
-          countryTarget: countrySlug,
-          programTarget: targetProgram,
-          createdAt: new Date().toISOString(),
-        };
-        const existing = JSON.parse(
-          localStorage.getItem("vista_submitted_leads") || "[]",
-        );
-        localStorage.setItem(
-          "vista_submitted_leads",
-          JSON.stringify([localLead, ...existing]),
-        );
-        window.dispatchEvent(new CustomEvent("vista_lead_submitted"));
-      } catch {
-        // ignore storage quota issues
-      }
-
       setSubmitted(true);
     } catch (err: any) {
       setErrorMsg(err?.message || "Failed to submit guidance request.");

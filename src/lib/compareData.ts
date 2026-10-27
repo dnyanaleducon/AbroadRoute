@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import { mapCityLivingCosts } from "@/lib/data/mappers";
 import type {
   CompareCourse,
   CompareDeadline,
@@ -10,7 +11,8 @@ import type {
 } from "@/lib/compareTypes";
 
 const UNIVERSITY_SELECT =
-  "*, countries(name), university_programs(id, program_id, yearly_tuition_inr, duration, is_active)";
+  // university_programs(*) so `disciplines` is read once its migration is applied
+  "*, countries(name), university_programs(*)";
 
 const numberOrNull = (v: any): number | null => {
   if (v === null || v === undefined || v === "") return null;
@@ -29,6 +31,8 @@ const booleanOrNull = (v: any): boolean | null =>
 
 interface CompareSource {
   universities: any[];
+  // Approved university_courses rows by university id
+  coursesByUniversity: Map<string, any[]>;
   programs: Map<string, any>;
   deadlines: any[];
   scholarships: any[];
@@ -49,9 +53,13 @@ async function loadCompareSource(slug?: string): Promise<CompareSource> {
   if (uniRes.error) throw new Error(uniRes.error.message);
 
   const today = new Date().toISOString().slice(0, 10);
-  const [programRes, cityRes, deadlineRes, scholarshipRes] = await Promise.all([
+  const [programRes, cityRes, deadlineRes, scholarshipRes, courseRes] = await Promise.all([
     supabaseAdmin.from("programs").select("*"),
-    supabaseAdmin.from("cities").select("id, name"),
+    supabaseAdmin
+      .from("cities")
+      .select(
+        "id, name, monthly_accommodation_cost, monthly_food_groceries_cost, monthly_public_transport_cost, miscellaneous, cost_buffer_percentage",
+      ),
     supabaseAdmin
       .from("application_deadlines")
       .select(
@@ -67,7 +75,22 @@ async function loadCompareSource(slug?: string): Promise<CompareSource> {
       .eq("is_active", true)
       .order("sort_order", { ascending: true })
       .order("name", { ascending: true }),
+    supabaseAdmin
+      .from("university_courses")
+      .select(
+        "id, university_id, program_id, name, level, duration, yearly_tuition_inr, disciplines",
+      )
+      .eq("status", "approved")
+      .order("name", { ascending: true }),
   ]);
+
+  // Before the university_courses migration this fails: no courses then
+  const coursesByUniversity = new Map<string, any[]>();
+  for (const c of courseRes.error ? [] : (courseRes.data ?? [])) {
+    const list = coursesByUniversity.get(c.university_id) ?? [];
+    list.push(c);
+    coursesByUniversity.set(c.university_id, list);
+  }
 
   // Deadlines and scholarships are optional; a missing table just means none
   if (deadlineRes.error) {
@@ -81,15 +104,20 @@ async function loadCompareSource(slug?: string): Promise<CompareSource> {
   }
 
   // universities.city holds the cities.id slug (e.g. 'stanford-ca')
-  const cityNames = new Map<string, string>(
-    (cityRes.data ?? []).map((c: any) => [String(c.id), c.name]),
+  const cities = new Map<string, any>(
+    (cityRes.data ?? []).map((c: any) => [String(c.id), c]),
   );
 
   return {
-    universities: (uniRes.data ?? []).map((u: any) => ({
-      ...u,
-      city: cityNames.get(u.city) ?? u.city,
-    })),
+    universities: (uniRes.data ?? []).map((u: any) => {
+      const city = cities.get(u.city);
+      return {
+        ...u,
+        city: city?.name ?? u.city,
+        livingCosts: city ? mapCityLivingCosts(city) : null,
+      };
+    }),
+    coursesByUniversity,
     programs: new Map(
       (programRes.data ?? []).map((p: any) => [String(p.id), p]),
     ),
@@ -106,6 +134,7 @@ function mapDeadline(d: any): CompareDeadline {
     deadlineDate: d.deadline_date,
     isRolling: !!d.is_rolling,
     programId: d.program_id ?? null,
+    universitySpecific: Boolean(d.university_id),
   };
 }
 
@@ -163,12 +192,15 @@ function programRefs(u: any, programs: Map<string, any>): CompareProgramRef[] {
       yearlyTuitionINR:
         numberOrNull(row.yearly_tuition_inr) ??
         numberOrNull(program?.yearly_educational_cost),
+      disciplines: stringArray(row.disciplines),
     };
   });
 }
 
+// The overall score requirement; the per-section band only when no
+// overall score is set
 const ieltsOf = (u: any) =>
-  numberOrNull(u.ielts_min_band) ?? numberOrNull(u.ielts_min_score);
+  numberOrNull(u.ielts_min_score) ?? numberOrNull(u.ielts_min_band);
 
 function mapUniversity(u: any, src: CompareSource): CompareUniversity {
   return {
@@ -182,6 +214,8 @@ function mapUniversity(u: any, src: CompareSource): CompareUniversity {
     rankingNational: numberOrNull(u.ranking_national),
     tuitionFeeRangeINR: stringOrNull(u.tuition_fee_range_inr),
     ieltsMinScore: ieltsOf(u),
+    ieltsOverallMinScore: numberOrNull(u.ielts_min_score),
+    ieltsMinBand: numberOrNull(u.ielts_min_band),
     toeflMinScore: numberOrNull(u.toefl_min_score),
     pteMinScore: numberOrNull(u.pte_min_score),
     duolingoMinScore: numberOrNull(u.duolingo_min_score),
@@ -190,6 +224,10 @@ function mapUniversity(u: any, src: CompareSource): CompareUniversity {
     intakes: stringArray(u.intakes),
     postStudyWorkMonths: numberOrNull(u.post_study_work_months),
     programs: programRefs(u, src.programs),
+    courses: (src.coursesByUniversity.get(u.id) ?? []).map((c: any) => ({
+      id: String(c.id),
+      name: String(c.name),
+    })),
     deadlines: deadlinesFor(u, src.deadlines).map(mapDeadline),
     scholarships: scholarshipsFor(u, src.scholarships),
     nmcCompliant: booleanOrNull(u.nmc_compliant),
@@ -200,8 +238,20 @@ function mapUniversity(u: any, src: CompareSource): CompareUniversity {
     requirementsSourceUrl: stringOrNull(u.requirements_source_url),
     requirementsVerifiedOn: stringOrNull(u.requirements_verified_on),
     logoUrl: stringOrNull(u.logo_url),
+    about: stringOrNull(u.about),
+    websiteUrl: stringOrNull(u.website_url),
+    admissionsEmail: stringOrNull(u.admissions_email),
+    admissionsPhone: stringOrNull(u.admissions_phone),
+    address: stringOrNull(u.address),
+    establishedYear: numberOrNull(u.established_year),
+    totalStudents: numberOrNull(u.total_students),
+    internationalStudentsPct: numberOrNull(u.international_students_pct),
+    accommodationAvailable: booleanOrNull(u.accommodation_available),
+    campusAreaAcres: numberOrNull(u.campus_area_acres),
+    onCampusWorkPermitted: booleanOrNull(u.on_campus_work_permitted),
     bannerUrl: stringOrNull(u.banner_url),
     claimedStatus: stringOrNull(u.claimed_status),
+    livingCosts: u.livingCosts ?? null,
   };
 }
 
@@ -256,7 +306,43 @@ export async function fetchCompareCourses(): Promise<CompareCourse[]> {
           postStudyWorkMonths: numberOrNull(u.post_study_work_months),
           nextDeadline: deadline ? mapDeadline(deadline) : null,
           roiScore: numberOrNull(program?.roi_score),
-          keyFields: stringArray(program?.key_fields),
+          // The university's own disciplines, else the stream's key fields
+          keyFields:
+            stringArray(row.disciplines).length > 0
+              ? stringArray(row.disciplines)
+              : stringArray(program?.key_fields),
+        });
+      });
+
+      // Courses the university added and admins approved. Grouped by
+      // course name, so the same course at two universities compares.
+      (src.coursesByUniversity.get(u.id) ?? []).forEach((c: any) => {
+        const program = c.program_id ? src.programs.get(c.program_id) : null;
+        const deadline = uniDeadlines.find(
+          (d) => !d.program_id || d.program_id === c.program_id,
+        );
+        courses.push({
+          id: `course-${c.id}`,
+          programId: `course:${String(c.name).trim().toLowerCase()}`,
+          name: c.name,
+          level: stringOrNull(c.level) ?? stringOrNull(program?.level),
+          universityId: u.id,
+          universitySlug: u.slug,
+          universityName: u.name,
+          city: stringOrNull(u.city),
+          countryId: u.country_id ?? null,
+          countryName: u.countries?.name ?? null,
+          duration: stringOrNull(c.duration),
+          yearlyTuitionINR: numberOrNull(c.yearly_tuition_inr),
+          ieltsMinScore: ieltsOf(u),
+          greGmatRequired: booleanOrNull(u.gre_gmat_required),
+          postStudyWorkMonths: numberOrNull(u.post_study_work_months),
+          nextDeadline: deadline ? mapDeadline(deadline) : null,
+          roiScore: null,
+          keyFields:
+            stringArray(c.disciplines).length > 0
+              ? stringArray(c.disciplines)
+              : stringArray(program?.key_fields),
         });
       });
     });

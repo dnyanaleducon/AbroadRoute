@@ -138,59 +138,6 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
         throw new Error(data.error || "Submission failed");
       }
 
-      // Store lead in client storage for instant live feed synchronization
-      try {
-        const localLead = {
-          id: `live-${Date.now()}`,
-          fullName: String(fullName || ""),
-          email: String(email || ""),
-          phone: String(phone || ""),
-          countryTarget: String(
-            typeof countryTarget === "string" ? countryTarget : "germany",
-          ),
-          programTarget: String(
-            typeof programTarget === "string" ? programTarget : "ms",
-          ),
-          budgetRangeINR: String(
-            typeof budgetRangeINR === "string" ? budgetRangeINR : "15-25Lakhs",
-          ),
-          intakeYear: String(
-            typeof intakeYear === "string" ? intakeYear : "2026 / 2027",
-          ),
-          createdAt: new Date().toISOString(),
-        };
-
-        let existing: any[] = [];
-        try {
-          const raw = localStorage.getItem("vista_submitted_leads");
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-              existing = parsed.filter(
-                (item) =>
-                  item &&
-                  typeof item === "object" &&
-                  typeof item.fullName === "string",
-              );
-            }
-          }
-        } catch {
-          existing = [];
-        }
-
-        try {
-          localStorage.setItem(
-            "vista_submitted_leads",
-            JSON.stringify([localLead, ...existing]),
-          );
-        } catch (stErr) {
-          console.warn("localStorage setItem warning:", stErr);
-        }
-        window.dispatchEvent(new CustomEvent("vista_lead_submitted"));
-      } catch (e) {
-        console.warn("Client lead storage warning:", e);
-      }
-
       setSubmitted(true);
     } catch (err: unknown) {
       setErrorMsg(

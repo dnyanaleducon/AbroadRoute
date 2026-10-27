@@ -49,18 +49,20 @@ export const milestoneOffsetLabel = (daysBefore: number) =>
     : `T-${daysBefore} ${daysBefore === 1 ? "Day" : "Days"}`;
 
 // Milestones for a deadline, furthest first: the most specific matching set
-// (country + type, then country, then type, then the general one).
+// (the deadline's university + type, then that university, then country +
+// type, then country, then type, then the general one).
 export function milestonesFor(
   milestones: DeadlineMilestone[],
   deadline: ApplicationDeadline,
 ): DeadlineMilestone[] {
   const matching = milestones.filter(
     (m) =>
+      (m.universityId == null || m.universityId === deadline.universityId) &&
       (m.countryId === null || m.countryId === deadline.countryId) &&
       (m.deadlineType === null || m.deadlineType === deadline.deadlineType),
   );
   const specificity = (m: DeadlineMilestone) =>
-    (m.countryId ? 2 : 0) + (m.deadlineType ? 1 : 0);
+    (m.universityId ? 4 : 0) + (m.countryId ? 2 : 0) + (m.deadlineType ? 1 : 0);
   const best = Math.max(-1, ...matching.map(specificity));
   return matching
     .filter((m) => specificity(m) === best)

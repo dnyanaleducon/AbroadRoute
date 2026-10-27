@@ -1,8 +1,10 @@
+import { mapEntrySource } from "@/lib/dataSources";
 import {
   Country,
   University,
   ProgramCategory,
   UniversityProgram,
+  CityLivingCosts,
   ApplicationDeadline,
   DeadlineMilestone,
   LoanLender,
@@ -147,11 +149,24 @@ export function mapSupabaseUniversity(
     acceptanceRate: numberOrNull(u.acceptance_rate),
     nmcCompliant: u.nmc_compliant === true,
     postStudyWorkMonths: numberOrNull(u.post_study_work_months),
+    campusAreaAcres: numberOrNull(u.campus_area_acres),
     ...mapEligibilityRequirements(u),
     logoUrl: u.logo_url || undefined,
     bannerUrl: u.banner_url || undefined,
     featured: u.featured === true,
     claimed_status: u.claimed_status || "unclaimed",
+  };
+}
+
+// A `cities` row's monthly student living costs
+export function mapCityLivingCosts(c: any): CityLivingCosts {
+  return {
+    cityName: c.name,
+    accommodationMonthly: numberOrNull(c.monthly_accommodation_cost),
+    foodMonthly: numberOrNull(c.monthly_food_groceries_cost),
+    transportMonthly: numberOrNull(c.monthly_public_transport_cost),
+    miscMonthly: numberOrNull(c.miscellaneous),
+    bufferPercentage: numberOrNull(c.cost_buffer_percentage),
   };
 }
 
@@ -179,6 +194,7 @@ export function mapSupabaseDeadline(d: any): ApplicationDeadline {
     sourceUrl: d.source_url ?? null,
     notes: d.notes ?? null,
     isActive: d.is_active !== false,
+    source: mapEntrySource(d),
   };
 }
 
@@ -189,12 +205,14 @@ export function mapSupabaseMilestone(m: any): DeadlineMilestone {
     id: m.id,
     countryId: m.country_id ?? null,
     countryName: m.countries?.name ?? null,
+    universityId: m.university_id ?? null,
     deadlineType: m.deadline_type ?? null,
     daysBefore: Number(m.days_before),
     title: m.title,
     description: m.description ?? null,
     actionLabel: m.action_label ?? null,
     isActive: m.is_active !== false,
+    source: mapEntrySource(m),
   };
 }
 
@@ -235,11 +253,13 @@ export function mapSupabaseScholarship(s: any): Scholarship {
     universityName: s.universities?.name ?? null,
     fundingType: s.funding_type,
     coverage: s.coverage,
+    coveragePercent: numberOrNull(s.coverage_percent),
     awardSummary: s.award_summary ?? null,
     awardValue: numberOrNull(s.award_value),
     awardCurrency: s.award_currency ?? null,
     awardPeriod: s.award_period ?? null,
     studyLevels: Array.isArray(s.study_levels) ? s.study_levels : [],
+    programIds: Array.isArray(s.program_ids) ? s.program_ids : [],
     fields: s.fields ?? null,
     minWorkExperienceMonths: numberOrNull(s.min_work_experience_months),
     womenOnly: !!s.women_only,
@@ -256,5 +276,6 @@ export function mapSupabaseScholarship(s: any): Scholarship {
     lastVerifiedOn: s.last_verified_on ?? null,
     sortOrder: Number(s.sort_order) || 0,
     isActive: s.is_active !== false,
+    source: mapEntrySource(s),
   };
 }

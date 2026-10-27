@@ -113,8 +113,7 @@ CREATE TABLE IF NOT EXISTS universities (
     name VARCHAR(255) NOT NULL,
     slug VARCHAR(255) UNIQUE NOT NULL,
     country_id VARCHAR(32) REFERENCES countries(id) ON DELETE CASCADE,
-    city_id UUID, -- not linked yet: cities.id is VARCHAR
-    city VARCHAR(128) NOT NULL,
+    city VARCHAR(128) NOT NULL, -- cities.id (FK added in migration 0031)
     ranking_global INT,
     ranking_national INT,
     programs_offered program_category[],
@@ -136,6 +135,10 @@ CREATE TABLE IF NOT EXISTS universities (
     max_backlogs SMALLINT CHECK (max_backlogs IS NULL OR max_backlogs >= 0),
     requirements_source_url TEXT,
     requirements_verified_on DATE,
+    -- Campus details (NULL = not provided); see migration 0037
+    accommodation_available BOOLEAN,
+    campus_area_acres NUMERIC(8, 1) CHECK (campus_area_acres IS NULL OR (campus_area_acres > 0 AND campus_area_acres <= 100000)),
+    on_campus_work_permitted BOOLEAN,
     featured BOOLEAN DEFAULT FALSE,
     logo_url TEXT,
     banner_url TEXT,
@@ -228,6 +231,8 @@ CREATE TABLE IF NOT EXISTS scholarships (
     award_currency CHAR(3),
     award_period VARCHAR(8), -- 'month' | 'year' | 'total'
     study_levels VARCHAR(16)[] NOT NULL DEFAULT '{}', -- 'bachelors' | 'masters' | 'phd' | 'diploma'
+    program_ids VARCHAR(32)[] NOT NULL DEFAULT '{}', -- programs.id; empty = any program (migration 0038)
+    coverage_percent SMALLINT CHECK (coverage_percent IS NULL OR (coverage_percent >= 1 AND coverage_percent <= 100)), -- % of tuition (migration 0039)
     fields VARCHAR(255),
     min_work_experience_months SMALLINT,
     women_only BOOLEAN NOT NULL DEFAULT FALSE,

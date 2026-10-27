@@ -27,8 +27,9 @@ import {
 import {
   fetchLiveUniversities,
   fetchLiveCountries,
+  fetchLiveCities,
 } from "@/lib/supabase/dataFetchers";
-import { University, Country } from "@/types";
+import { University, Country, City } from "@/types";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { getAuthHeaders } from "@/lib/supabase/client";
 import { CountryFlag } from "@/components/ui/CountryFlag";
@@ -47,6 +48,7 @@ export default function UniversityClaimPage() {
   const [step, setStep] = useState<ClaimStep>("select_university");
   const [universities, setUniversities] = useState<University[]>([]);
   const [countries, setCountries] = useState<Country[]>([]);
+  const [cities, setCities] = useState<City[]>([]);
   const [loadingCatalog, setLoadingCatalog] = useState(true);
 
   // Search & Selection
@@ -54,16 +56,14 @@ export default function UniversityClaimPage() {
   const [selectedUni, setSelectedUni] = useState<University | null>(null);
   const [isCustomUni, setIsCustomUni] = useState(false);
   const [customUniName, setCustomUniName] = useState("");
-  const [customCountry, setCustomCountry] = useState("Germany");
+  const [customCountry, setCustomCountry] = useState("");
   const [customCity, setCustomCity] = useState("");
 
   // Representative Info
   const [applicantName, setApplicantName] = useState(user?.name || "");
   const [officialEmail, setOfficialEmail] = useState(user?.email || "");
-  const [designation, setDesignation] = useState(
-    "Director of International Admissions",
-  );
-  const [phone, setPhone] = useState("+49 89 289 01");
+  const [designation, setDesignation] = useState("");
+  const [phone, setPhone] = useState<string>(user?.user_metadata?.phone || "");
   const [proofUrl, setProofUrl] = useState("");
   const [uploadedFileName, setUploadedFileName] = useState("");
   const [agreementSigned, setAgreementSigned] = useState(false);
@@ -81,12 +81,14 @@ export default function UniversityClaimPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const [unis, cnts] = await Promise.all([
+        const [unis, cnts, cts] = await Promise.all([
           fetchLiveUniversities(),
           fetchLiveCountries(),
+          fetchLiveCities(),
         ]);
         setUniversities(unis || []);
         setCountries(cnts || []);
+        setCities(cts || []);
       } catch (err) {
         console.warn("Failed to load catalog for claims:", err);
       } finally {
@@ -117,10 +119,21 @@ export default function UniversityClaimPage() {
   const activeUniName = selectedUni
     ? selectedUni.name
     : customUniName || "Selected University";
+  // Must stay the same between requesting and submitting the code, which
+  // is stored under this ID
   const activeUniSlug = selectedUni
     ? selectedUni.slug || selectedUni.id
-    : "custom-uni-" + Date.now();
+    : "custom-uni-" +
+      customUniName
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
   const activeUniCountry = selectedUni ? selectedUni.country : customCountry;
+  const customCountryId = countries.find((c) => c.name === customCountry)?.id;
+  const customCountryCities = cities.filter(
+    (c) => c.countryId === customCountryId,
+  );
 
   // Step 1 -> Step 2
   const handleProceedToDetails = (uni?: University) => {
@@ -132,6 +145,14 @@ export default function UniversityClaimPage() {
       setClaimError(
         "Please select an institution or enter your university name.",
       );
+      return;
+    }
+    if (!selectedUni && !uni && !customCountry) {
+      setClaimError("Please select the country of your university.");
+      return;
+    }
+    if (!selectedUni && !uni && !customCity.trim()) {
+      setClaimError("Please enter the city of your university.");
       return;
     }
     setClaimError("");
@@ -212,7 +233,8 @@ export default function UniversityClaimPage() {
           universityId: activeUniSlug,
           universityName: activeUniName,
           countryName: activeUniCountry,
-          countrySlug: selectedUni?.countrySlug || customCountry.toLowerCase(),
+          countrySlug: selectedUni?.countrySlug || customCountryId || null,
+          cityName: selectedUni ? null : customCity.trim() || null,
           applicantName: applicantName.trim(),
           officialEmail: officialEmail.trim(),
           designation: designation.trim(),
@@ -333,7 +355,7 @@ export default function UniversityClaimPage() {
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA5C2B] text-white text-[10px]">
                 3
               </span>
-              <span>2FA & SLA Approval</span>
+              <span>Email Verification</span>
             </div>
           </div>
         </div>
@@ -478,16 +500,39 @@ export default function UniversityClaimPage() {
                       Country
                     </label>
                     <select
+                      required
                       value={customCountry}
                       onChange={(e) => setCustomCountry(e.target.value)}
                       className="w-full rounded-xl border border-slate-200 bg-white py-2 px-3 focus:outline-none focus:border-[#102C57]"
                     >
+                      <option value="" disabled>
+                        Select country
+                      </option>
                       {countries.map((c) => (
                         <option key={c.id} value={c.name}>
                           {c.name}
                         </option>
                       ))}
                     </select>
+                  </div>
+                  <div className="sm:col-span-3">
+                    <label className="block font-semibold text-slate-700 mb-1">
+                      City
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      list="claim-city-options"
+                      value={customCity}
+                      onChange={(e) => setCustomCity(e.target.value)}
+                      placeholder="e.g. Rotterdam"
+                      className="w-full rounded-xl border border-slate-200 bg-white py-2 px-3 focus:outline-none focus:border-[#102C57]"
+                    />
+                    <datalist id="claim-city-options">
+                      {customCountryCities.map((c) => (
+                        <option key={c.id} value={c.name} />
+                      ))}
+                    </datalist>
                   </div>
                 </div>
               )}
@@ -506,7 +551,11 @@ export default function UniversityClaimPage() {
                 type="button"
                 onClick={() => handleProceedToDetails()}
                 disabled={
-                  !selectedUni && (!isCustomUni || !customUniName.trim())
+                  !selectedUni &&
+                  (!isCustomUni ||
+                    !customUniName.trim() ||
+                    !customCountry ||
+                    !customCity.trim())
                 }
                 className="flex items-center gap-2 rounded-xl bg-[#102C57] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#0c2242] transition disabled:opacity-40 cursor-pointer shadow-xs"
               >
@@ -596,11 +645,10 @@ export default function UniversityClaimPage() {
 
                 <div>
                   <label className="block font-bold text-slate-700 mb-1">
-                    Direct Phone / Office Extension *
+                    Direct Phone / Office Extension
                   </label>
                   <input
                     type="text"
-                    required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+49 89 289 01"
@@ -613,7 +661,6 @@ export default function UniversityClaimPage() {
               <div className="pt-2">
                 <label className="block font-bold text-slate-700 mb-1">
                   Authorization Proof (Official Document / Faculty Profile URL)
-                  *
                 </label>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="rounded-2xl border-2 border-dashed border-slate-200 p-4 text-center hover:border-slate-300 transition bg-slate-50/50">
@@ -695,7 +742,7 @@ export default function UniversityClaimPage() {
                   ) : (
                     <>
                       <MailCheck className="h-4 w-4 text-[#EA5C2B]" />
-                      <span>Send 2FA Verification Code</span>
+                      <span>Send Verification Code to Email</span>
                     </>
                   )}
                 </button>
@@ -712,11 +759,18 @@ export default function UniversityClaimPage() {
                 <KeyRound className="h-6 w-6 text-[#EA5C2B]" />
               </div>
               <h2 className="text-lg font-black text-[#102C57]">
-                Institutional Two-Factor Verification
+                Verify Your Email
               </h2>
               <p className="text-xs text-slate-500 mt-1">
-                We sent a 6-digit security code to{" "}
-                <strong className="text-slate-800">{officialEmail}</strong>.
+                {devOtp ? (
+                  "Email delivery isn't set up, so the code is shown below for testing."
+                ) : (
+                  <>
+                    We emailed a 6-digit verification code to{" "}
+                    <strong className="text-slate-800">{officialEmail}</strong>.
+                    Check your inbox (and spam folder).
+                  </>
+                )}
               </p>
             </div>
 
@@ -738,7 +792,7 @@ export default function UniversityClaimPage() {
             <form onSubmit={handleSubmitClaim} className="space-y-4 text-xs">
               <div>
                 <label className="block text-center font-bold text-slate-700 mb-2">
-                  Enter 6-Digit Institutional Security Code
+                  Enter the 6-Digit Code from Your Email
                 </label>
                 <input
                   type="text"
@@ -773,7 +827,7 @@ export default function UniversityClaimPage() {
               <div className="rounded-xl bg-slate-50 p-3 border border-slate-100 flex items-start gap-2">
                 <Clock className="h-4 w-4 text-indigo-600 shrink-0 mt-0.5" />
                 <p className="text-[11px] text-slate-500 leading-relaxed">
-                  Upon OTP verification, your claim is submitted to the{" "}
+                  Once your email is verified, your claim is submitted to the{" "}
                   <strong>AbroadRoute Institutional Partnerships Team</strong> with a
                   guaranteed <strong>3-Business-Day Review SLA</strong>.
                 </p>

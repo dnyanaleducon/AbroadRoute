@@ -1,6 +1,7 @@
 // Data for the Compare Universities / Compare Courses tools and the
 // university profile page.
 // Every field comes straight from the database; null = not provided.
+import type { CityLivingCosts } from "@/types";
 
 export interface CompareDeadline {
   intakeTerm: string;
@@ -9,6 +10,8 @@ export interface CompareDeadline {
   deadlineDate: string;
   isRolling: boolean;
   programId: string | null;
+  // Added by the university itself, not a country-wide one
+  universitySpecific: boolean;
 }
 
 export interface CompareScholarship {
@@ -24,6 +27,8 @@ export interface CompareProgramRef {
   level: string | null;
   duration: string | null;
   yearlyTuitionINR: number | null;
+  // Disciplines offered within this stream; empty when none chosen
+  disciplines: string[];
 }
 
 export interface CompareUniversity {
@@ -36,7 +41,9 @@ export interface CompareUniversity {
   rankingGlobal: number | null;
   rankingNational: number | null;
   tuitionFeeRangeINR: string | null;
-  ieltsMinScore: number | null;
+  ieltsMinScore: number | null; // overall score, else the section band
+  ieltsOverallMinScore: number | null; // universities.ielts_min_score
+  ieltsMinBand: number | null; // lowest section band (ielts_min_band)
   toeflMinScore: number | null;
   pteMinScore: number | null;
   duolingoMinScore: number | null;
@@ -45,6 +52,8 @@ export interface CompareUniversity {
   intakes: string[];
   postStudyWorkMonths: number | null;
   programs: CompareProgramRef[];
+  // Courses the university added that admins approved
+  courses: { id: string; name: string }[];
   deadlines: CompareDeadline[]; // upcoming, soonest first
   scholarships: CompareScholarship[]; // university-specific first
   nmcCompliant: boolean | null;
@@ -55,8 +64,23 @@ export interface CompareUniversity {
   requirementsSourceUrl: string | null;
   requirementsVerifiedOn: string | null;
   logoUrl: string | null;
+  // Profile details the university provides (migration 0034)
+  about: string | null;
+  websiteUrl: string | null;
+  admissionsEmail: string | null;
+  admissionsPhone: string | null;
+  address: string | null;
+  establishedYear: number | null;
+  totalStudents: number | null;
+  internationalStudentsPct: number | null;
+  // Campus details (migration 0037)
+  accommodationAvailable: boolean | null;
+  campusAreaAcres: number | null;
+  onCampusWorkPermitted: boolean | null;
   bannerUrl: string | null;
   claimedStatus: string | null;
+  // Monthly living costs of the university's city; null = no city on file
+  livingCosts: CityLivingCosts | null;
 }
 
 // One program as offered by one university (a `university_programs` row)

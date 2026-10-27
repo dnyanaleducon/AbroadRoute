@@ -1,3 +1,4 @@
+import { adminEntryColumns } from "@/lib/dataSources";
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { getRequestUser, isAdminUser } from "@/lib/supabase/requestAuth";
@@ -40,7 +41,8 @@ export async function POST(request: Request) {
   try {
     if (!isAdminUser(await getRequestUser(request))) return forbidden();
 
-    const parsed = milestoneInputSchema.safeParse(await request.json());
+    const body = await request.json();
+    const parsed = milestoneInputSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
         { success: false, error: parsed.error.issues[0]?.message },
@@ -50,7 +52,7 @@ export async function POST(request: Request) {
 
     const { data, error } = await supabaseAdmin
       .from("deadline_milestones")
-      .insert(toMilestoneRow(parsed.data))
+      .insert({ ...toMilestoneRow(parsed.data), ...adminEntryColumns(body, true) })
       .select(MILESTONE_SELECT)
       .single();
     if (error) throw error;

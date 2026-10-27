@@ -49,32 +49,82 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    // 1. Check local session cache first
+    // Inquiry forms used to keep students' name, email and phone in the
+    // browser; delete what earlier visits left behind
+    try {
+      localStorage.removeItem("vista_submitted_leads");
+    } catch {
+      // ignore
+    }
+
+    // 1. Show the cached session at once; it is verified below
+    let hasCachedSession = false;
     try {
       const stored = localStorage.getItem("vista_user_session");
       if (stored) {
         setUser(JSON.parse(stored));
+        hasCachedSession = true;
       }
     } catch {
       // ignore
     }
 
-    setIsLoading(false);
+    // A cached session stays "loading" until Supabase confirms it, so
+    // pages that need a signed-in user don't act on a stale one
+    if (!hasCachedSession) setIsLoading(false);
+
     let cancelled = false;
+    let unsubscribe: (() => void) | null = null;
+
+    const clearLocalSession = () => {
+      setUser(null);
+      try {
+        localStorage.removeItem("vista_user_session");
+      } catch {
+        // ignore
+      }
+    };
+
     const reconcileSession = async () => {
       let supabase: typeof import("@/lib/supabase/client").supabase;
       try {
         ({ supabase } = await import("@/lib/supabase/client"));
       } catch {
+        if (!cancelled) setIsLoading(false);
         return;
       }
       if (cancelled) return;
+
+      // Signed out elsewhere (another tab, an expired refresh): drop it here
+      if (!unsubscribe) {
+        const { data } = supabase.auth.onAuthStateChange((event) => {
+          if (event === "SIGNED_OUT") clearLocalSession();
+        });
+        unsubscribe = () => data.subscription.unsubscribe();
+      }
 
       try {
         const {
           data: { session },
         } = await supabase.auth.getSession();
         if (cancelled) return;
+
+        if (!session?.user) {
+          // No Supabase session: the cached user is stale or fake
+          clearLocalSession();
+          return;
+        }
+
+        // Ask the server too, so revoked or deleted accounts are caught.
+        // Only an auth error logs out; a network failure keeps the session.
+        const { error: userError } = await supabase.auth.getUser();
+        if (cancelled) return;
+        if (userError && (userError.status === 401 || userError.status === 403 || userError.name === "AuthSessionMissingError")) {
+          await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+          clearLocalSession();
+          return;
+        }
+
         if (session?.user) {
           const emailLower = (session.user.email || "").toLowerCase();
           // Admin comes only from server-controlled app_metadata
@@ -91,6 +141,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
           if (
             existingStored &&
+            existingStored.email?.toLowerCase() === emailLower &&
             existingStored.role &&
             existingStored.role !== "student" &&
             (existingStored.role !== "admin" || isAdmin)
@@ -102,6 +153,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           let role: UserRole = metaRole || "student";
           if (isAdmin) {
             role = "admin";
+          } else if (metaRole) {
+            // A stored role is authoritative; email guesses are only a fallback
           } else if (
             emailLower.includes(".edu") ||
             emailLower.includes(".ac.") ||
@@ -154,18 +207,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           );
         }
       } catch {
-        // A failed reconciliation must not disturb the cached public session.
+        // A failed reconciliation (e.g. offline) keeps the cached session.
+      } finally {
+        if (!cancelled) setIsLoading(false);
       }
     };
 
-    window.addEventListener("pointerdown", reconcileSession, {
-      once: true,
-      passive: true,
-    });
-    window.addEventListener("keydown", reconcileSession, { once: true });
+    if (hasCachedSession) {
+      // Signed-in visitors: verify right away
+      reconcileSession();
+    } else {
+      // Anonymous visitors: load the auth client only on first interaction,
+      // which still picks up a session created in another tab
+      window.addEventListener("pointerdown", reconcileSession, {
+        once: true,
+        passive: true,
+      });
+      window.addEventListener("keydown", reconcileSession, { once: true });
+    }
 
     return () => {
       cancelled = true;
+      unsubscribe?.();
       window.removeEventListener("pointerdown", reconcileSession);
       window.removeEventListener("keydown", reconcileSession);
     };

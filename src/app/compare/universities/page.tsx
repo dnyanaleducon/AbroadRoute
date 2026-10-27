@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title:
     "Compare Universities Side-by-Side (QS Rank, INR Fees & Visas) | AbroadRoute",
   description: fitMetaDescription(
-    "Compare up to 5 global universities side-by-side. Analyze QS world rankings, annual tuition fees in INR, minimum IELTS cutoffs, GRE waivers, and post-study work visa rights.",
+    "Compare up to 5 global universities side-by-side. Analyze QS world rankings, annual tuition fees in INR, programs, intakes, scholarships, post-study work visa rights and campus life.",
   ),
   alternates: {
     canonical: "https://abroadroute.com/compare/universities",

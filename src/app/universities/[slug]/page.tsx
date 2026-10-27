@@ -11,6 +11,12 @@ import {
   BookOpen,
   Award,
   ExternalLink,
+  Home,
+  BadgeCheck,
+  Globe,
+  Mail,
+  Phone,
+  Trees,
 } from "lucide-react";
 import { fetchLiveUniversities } from "@/lib/supabase/dataFetchers";
 import { fetchUniversityProfile } from "@/lib/compareData";
@@ -22,7 +28,14 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { UniversityInquiryForm } from "@/components/university/UniversityInquiryForm";
 import { UniversityActions } from "@/components/university/UniversityActions";
+import { UniversityViewTracker } from "@/components/university/UniversityViewTracker";
+import {
+  COMPLETE_PROFILE_MIN,
+  computeProfileCompleteness,
+} from "@/lib/profileCompleteness";
 import { NotProvided } from "@/components/tools/NotProvided";
+import { supabaseAdmin } from "@/lib/supabase/server";
+import { COURSE_SELECT, mapCourse } from "@/lib/universityCourses";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -129,6 +142,29 @@ export default async function UniversityDetailPage({ params }: Props) {
     notFound();
   }
 
+  // Courses the university added; only admin-approved ones are public.
+  // Errors (e.g. before the courses migration) just mean none to show.
+  const { data: courseRows } = await supabaseAdmin
+    .from("university_courses")
+    .select(COURSE_SELECT)
+    .eq("university_id", uni.id)
+    .eq("status", "approved")
+    .order("name");
+  const courses = (courseRows ?? []).map(mapCourse);
+
+  // Badge for universities that manage a complete profile themselves
+  const hasCompleteProfile =
+    uni.claimedStatus === "verified" &&
+    computeProfileCompleteness(uni).percent >= COMPLETE_PROFILE_MIN;
+
+  // The university's city costs (cities table)
+  const livingCostRows = [
+    { label: "Accommodation", value: uni.livingCosts?.accommodationMonthly ?? null },
+    { label: "Food & Groceries", value: uni.livingCosts?.foodMonthly ?? null },
+    { label: "Transport", value: uni.livingCosts?.transportMonthly ?? null },
+    { label: "Miscellaneous", value: uni.livingCosts?.miscMonthly ?? null },
+  ];
+
   const offersMbbs = uni.programs.some((p) => p.id === "mbbs");
 
   return (
@@ -228,6 +264,15 @@ export default async function UniversityDetailPage({ params }: Props) {
                         <NotProvided />
                       )}
                     </span>
+                    {hasCompleteProfile && (
+                      <span
+                        className="inline-flex items-center gap-1 rounded-md border border-emerald-600/25 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800"
+                        title="This university keeps its programs, admissions, costs and contact details up to date on AbroadRoute."
+                      >
+                        <BadgeCheck className="h-3.5 w-3.5" />
+                        Complete Profile
+                      </span>
+                    )}
                   </div>
                   <h1 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-[#103B47]">
                     {uni.name}
@@ -239,6 +284,7 @@ export default async function UniversityDetailPage({ params }: Props) {
                 </div>
               </div>
 
+              <UniversityViewTracker universityId={uni.id} />
               <UniversityActions
                 universityId={uni.id}
                 universitySlug={uni.slug}
@@ -282,6 +328,78 @@ export default async function UniversityDetailPage({ params }: Props) {
                 </FactTile>
               </div>
 
+              {/* About, as written by the university */}
+              {(uni.about ||
+                uni.establishedYear !== null ||
+                uni.totalStudents !== null ||
+                uni.internationalStudentsPct !== null) && (
+                <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
+                  <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                    <Building2 className="h-5 w-5 text-[#1D5A6C]" />
+                    About {uni.name}
+                  </h2>
+                  {uni.about && (
+                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                      {uni.about}
+                    </p>
+                  )}
+                  <dl className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-x-8 divide-y divide-[#D9CFB8]/40 sm:divide-y-0">
+                    <RequirementRow label="Founded">
+                      {uni.establishedYear ?? <NotProvided />}
+                    </RequirementRow>
+                    <RequirementRow label="Students">
+                      {uni.totalStudents !== null ? (
+                        uni.totalStudents.toLocaleString("en-IN")
+                      ) : (
+                        <NotProvided />
+                      )}
+                    </RequirementRow>
+                    <RequirementRow label="International Students">
+                      {uni.internationalStudentsPct !== null ? (
+                        `${uni.internationalStudentsPct}%`
+                      ) : (
+                        <NotProvided />
+                      )}
+                    </RequirementRow>
+                  </dl>
+                </div>
+              )}
+
+              {/* Campus & student life */}
+              <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
+                <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                  <Trees className="h-5 w-5 text-[#1D5A6C]" />
+                  Campus &amp; Student Life
+                </h2>
+                <dl className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-x-8 divide-y divide-[#D9CFB8]/40 sm:divide-y-0">
+                  <RequirementRow label="Hostel / Accommodation">
+                    {uni.accommodationAvailable === null ? (
+                      <NotProvided />
+                    ) : uni.accommodationAvailable ? (
+                      "Available"
+                    ) : (
+                      "Not available"
+                    )}
+                  </RequirementRow>
+                  <RequirementRow label="Campus Area">
+                    {uni.campusAreaAcres !== null ? (
+                      `${uni.campusAreaAcres.toLocaleString("en-IN")} acres`
+                    ) : (
+                      <NotProvided />
+                    )}
+                  </RequirementRow>
+                  <RequirementRow label="On-Campus Work">
+                    {uni.onCampusWorkPermitted === null ? (
+                      <NotProvided />
+                    ) : uni.onCampusWorkPermitted ? (
+                      "Permitted"
+                    ) : (
+                      "Not permitted"
+                    )}
+                  </RequirementRow>
+                </dl>
+              </div>
+
               {/* Programs Offered */}
               <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
                 <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
@@ -304,6 +422,11 @@ export default async function UniversityDetailPage({ params }: Props) {
                           <tr key={p.id}>
                             <td className="py-2.5 pr-3 font-bold text-[#103B47]">
                               {p.name}
+                              {p.disciplines.length > 0 && (
+                                <div className="mt-1 text-[11px] font-normal text-slate-500">
+                                  {p.disciplines.join(" · ")}
+                                </div>
+                              )}
                             </td>
                             <td className="py-2.5 pr-3 text-slate-700">
                               {p.level ?? <NotProvided />}
@@ -331,6 +454,73 @@ export default async function UniversityDetailPage({ params }: Props) {
                   </p>
                 )}
               </div>
+
+              {/* Courses added by the university and approved by admins */}
+              {courses.length > 0 && (
+                <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
+                  <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                    <BookOpen className="h-5 w-5 text-[#1D5A6C]" />
+                    Courses
+                  </h2>
+                  <ul className="mt-4 divide-y divide-[#D9CFB8]/40">
+                    {courses.map((c) => (
+                      <li key={c.id} className="py-3 text-xs first:pt-0">
+                        <p className="font-bold text-[#103B47] text-sm">
+                          {c.name}
+                        </p>
+                        <p className="mt-0.5 text-slate-500">
+                          {[
+                            c.programName,
+                            c.level,
+                            c.duration,
+                            c.yearlyTuitionINR !== null &&
+                              (c.yearlyTuitionINR === 0
+                                ? "₹0 (Tuition Free)"
+                                : `${formatCurrency(c.yearlyTuitionINR)} / yr`),
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </p>
+                        {c.disciplines.length > 0 && (
+                          <p className="mt-1 text-[11px] text-slate-500">
+                            {c.disciplines.join(" · ")}
+                          </p>
+                        )}
+                        {c.description && (
+                          <p className="mt-1.5 whitespace-pre-line text-slate-700">
+                            {c.description}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Monthly living costs of the university's city */}
+              {livingCostRows.some((r) => r.value !== null) && (
+                <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
+                  <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                    <Home className="h-5 w-5 text-[#1D5A6C]" />
+                    Living Costs
+                  </h2>
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    Typical monthly costs for students in{" "}
+                    {uni.livingCosts?.cityName ?? "the city"}.
+                  </p>
+                  <dl className="mt-3 divide-y divide-[#D9CFB8]/40">
+                    {livingCostRows.map((r) => (
+                      <RequirementRow key={r.label} label={r.label}>
+                        {r.value === null ? (
+                          <NotProvided />
+                        ) : (
+                          `${formatCurrency(r.value)} / month`
+                        )}
+                      </RequirementRow>
+                    ))}
+                  </dl>
+                </div>
+              )}
 
               {/* Admission Requirements */}
               <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
@@ -525,6 +715,61 @@ export default async function UniversityDetailPage({ params }: Props) {
                 countrySlug={uni.countryId ?? ""}
                 programs={uni.programs.map((p) => ({ id: p.id, name: p.name }))}
               />
+
+              {/* Official contact details, as provided by the university */}
+              {(uni.websiteUrl ||
+                uni.admissionsEmail ||
+                uni.admissionsPhone ||
+                uni.address) && (
+                <div className="mt-6 rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs text-sm">
+                  <h2 className="text-lg font-serif font-bold text-[#103B47]">
+                    Contact
+                  </h2>
+                  <ul className="mt-3 space-y-2.5 text-slate-700">
+                    {uni.websiteUrl && (
+                      <li className="flex items-start gap-2">
+                        <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#1D5A6C]" />
+                        <a
+                          href={uni.websiteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer nofollow"
+                          className="break-all font-semibold text-[#1D5A6C] hover:underline"
+                        >
+                          {uni.websiteUrl.replace(/^https?:\/\//i, "").replace(/\/$/, "")}
+                        </a>
+                      </li>
+                    )}
+                    {uni.admissionsEmail && (
+                      <li className="flex items-start gap-2">
+                        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#1D5A6C]" />
+                        <a
+                          href={`mailto:${uni.admissionsEmail}`}
+                          className="break-all hover:underline"
+                        >
+                          {uni.admissionsEmail}
+                        </a>
+                      </li>
+                    )}
+                    {uni.admissionsPhone && (
+                      <li className="flex items-start gap-2">
+                        <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#1D5A6C]" />
+                        <a
+                          href={`tel:${uni.admissionsPhone.replace(/[^\d+]/g, "")}`}
+                          className="hover:underline"
+                        >
+                          {uni.admissionsPhone}
+                        </a>
+                      </li>
+                    )}
+                    {uni.address && (
+                      <li className="flex items-start gap-2">
+                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1D5A6C]" />
+                        <span className="whitespace-pre-line">{uni.address}</span>
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
         </div>

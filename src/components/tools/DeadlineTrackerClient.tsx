@@ -10,6 +10,8 @@ import {
   Loader2,
 } from "lucide-react";
 import { useHomeModals } from "@/components/home/HomeClientContext";
+import { useAuth } from "@/lib/auth/AuthContext";
+import { normalizeIndianMobile } from "@/lib/auth/phoneAccount";
 import {
   ApplicationDeadline,
   Country,
@@ -88,8 +90,11 @@ export function DeadlineTrackerClient() {
   const [programFilter, setProgramFilter] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
   const [selectedId, setSelectedId] = useState("");
-  const [reminderEmail, setReminderEmail] = useState("");
+  const { user } = useAuth();
+  // Signed-in students get alerts on the WhatsApp number on their account
+  const accountPhone = normalizeIndianMobile(user?.user_metadata?.phone || "");
   const [reminderPhone, setReminderPhone] = useState("");
+  const [reminderError, setReminderError] = useState("");
   const [reminderScheduled, setReminderScheduled] = useState(false);
 
   useEffect(() => {
@@ -140,7 +145,13 @@ export function DeadlineTrackerClient() {
 
   const handleScheduleReminder = (e: React.FormEvent) => {
     e.preventDefault();
-    if (active && (reminderEmail || reminderPhone)) {
+    setReminderError("");
+    const phone = accountPhone || normalizeIndianMobile(reminderPhone);
+    if (!phone) {
+      setReminderError("Please enter a valid 10-digit WhatsApp number.");
+      return;
+    }
+    if (active) {
       setReminderScheduled(true);
       // Trigger context-aware lead tracking
       homeModals.openLeadModal(
@@ -439,8 +450,8 @@ export function DeadlineTrackerClient() {
                   Set Automated Deadline Reminders
                 </h3>
                 <p className="text-xs text-[#A8CDBD] mt-1.5 leading-relaxed">
-                  Receive proactive alert notifications via WhatsApp and Email
-                  at 90, 60, 30, 15, 7, and 1 days before {activeLabel} closes.
+                  Receive proactive alert notifications on WhatsApp at 90, 60,
+                  30, 15, 7, and 1 days before {activeLabel} closes.
                 </p>
 
                 {reminderScheduled ? (
@@ -459,32 +470,48 @@ export function DeadlineTrackerClient() {
                     onSubmit={handleScheduleReminder}
                     className="mt-6 space-y-3.5"
                   >
-                    <div>
-                      <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#A8CDBD] mb-1">
-                        Email Address
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={reminderEmail}
-                        onChange={(e) => setReminderEmail(e.target.value)}
-                        placeholder="student@gmail.com"
-                        className="min-h-[44px] w-full rounded-xl border border-[#1D5A6C] bg-[#0B2830]/80 px-3.5 py-2.5 text-xs text-white placeholder-[#A8CDBD]/60 focus:border-[#D89A3E] focus:outline-none"
-                      />
-                    </div>
+                    {accountPhone ? (
+                      <div className="rounded-xl border border-[#1D5A6C] bg-[#0B2830]/80 px-3.5 py-2.5">
+                        <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#A8CDBD]">
+                          Alerts will be sent on WhatsApp to
+                        </p>
+                        <p className="mt-0.5 text-sm font-semibold text-white font-mono">
+                          +91 {accountPhone}
+                        </p>
+                      </div>
+                    ) : (
+                      <div>
+                        <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#A8CDBD] mb-1">
+                          WhatsApp Number
+                        </label>
+                        <div className="flex min-h-[44px] w-full rounded-xl border border-[#1D5A6C] bg-[#0B2830]/80 focus-within:border-[#D89A3E]">
+                          <span className="flex items-center pl-3.5 pr-2 text-xs font-mono font-semibold text-[#A8CDBD] border-r border-[#1D5A6C]">
+                            +91
+                          </span>
+                          <input
+                            type="tel"
+                            inputMode="numeric"
+                            autoComplete="tel-national"
+                            maxLength={10}
+                            required
+                            value={reminderPhone}
+                            onChange={(e) =>
+                              setReminderPhone(
+                                e.target.value.replace(/\D/g, ""),
+                              )
+                            }
+                            placeholder="9876543210"
+                            className="w-full rounded-r-xl bg-transparent px-2.5 py-2.5 text-xs text-white placeholder-[#A8CDBD]/60 focus:outline-none"
+                          />
+                        </div>
+                      </div>
+                    )}
 
-                    <div>
-                      <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#A8CDBD] mb-1">
-                        WhatsApp Mobile Number
-                      </label>
-                      <input
-                        type="tel"
-                        value={reminderPhone}
-                        onChange={(e) => setReminderPhone(e.target.value)}
-                        placeholder="+91 98765 43210"
-                        className="min-h-[44px] w-full rounded-xl border border-[#1D5A6C] bg-[#0B2830]/80 px-3.5 py-2.5 text-xs text-white placeholder-[#A8CDBD]/60 focus:border-[#D89A3E] focus:outline-none"
-                      />
-                    </div>
+                    {reminderError && (
+                      <p className="text-[11px] font-medium text-rose-300">
+                        {reminderError}
+                      </p>
+                    )}
 
                     <button
                       type="submit"
