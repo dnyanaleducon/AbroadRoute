@@ -91,7 +91,7 @@ export default async function Home() {
               <div className="lg:col-span-6">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#7C6BAE]/40 bg-[#7C6BAE]/15 px-3.5 py-1 text-[11px] font-sans font-medium uppercase tracking-[0.28em] text-[#EBC783]">
                   <span className="text-[#D89A3E] font-bold">✦</span>
-                  Route AI Counsellor
+                  Study Abroad AI Counsellor
                 </div>
                 <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                   Ask anything. Get instant, personalized answers.

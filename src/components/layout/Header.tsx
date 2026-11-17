@@ -922,7 +922,7 @@ export function Header({
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-white font-serif">
-                          ✦ Route AI Counsellor
+                          ✦ Study Abroad AI Counsellor
                         </span>
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#D89A3E]/20 px-2 py-0.5 text-[9px] font-bold text-[#E5B56E] border border-[#D89A3E]/30">
                           <span className="h-1.5 w-1.5 rounded-full bg-[#D89A3E] animate-pulse" />

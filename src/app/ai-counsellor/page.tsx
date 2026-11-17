@@ -555,7 +555,7 @@ export default function AICounsellorFullPage() {
                 <div className="flex items-center gap-2.5 text-[#103B47]">
                   <Lock className="h-4 w-4 text-[#D89A3E] shrink-0" />
                   <span className="font-medium">
-                    Free account required to chat with Route AI Counsellor
+                    Free account required to chat with Study Abroad AI Counsellor
                   </span>
                 </div>
                 <Link

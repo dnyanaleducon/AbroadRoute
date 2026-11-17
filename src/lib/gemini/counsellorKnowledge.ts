@@ -1,5 +1,5 @@
 /**
- * Master Knowledge Base, Context Injector, and Guardrails for ✦ Route AI Counsellor
+ * Master Knowledge Base, Context Injector, and Guardrails for ✦ Study Abroad AI Counsellor
  * Powered by Google Gemini 3.8 Flash · AbroadRoute
  */
 
@@ -37,7 +37,7 @@ export interface AIPageContext {
  */
 export function getContextAwareGreeting(pathname?: string): string {
   const generic =
-    "Namaste! I am your ✦ Route AI Counsellor by AbroadRoute. What destination, degree, or budget are you exploring today?";
+    "Namaste! I am your ✦ Study Abroad AI Counsellor by AbroadRoute. What destination, degree, or budget are you exploring today?";
   if (!pathname || pathname === "/" || pathname === "/ai-counsellor") {
     return generic;
   }

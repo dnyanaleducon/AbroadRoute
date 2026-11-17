@@ -113,7 +113,7 @@ export async function Hero() {
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-white">
-                      ✦ Route AI Counsellor
+                      ✦ Study Abroad AI Counsellor
                     </h3>
                     <span className="text-[10px] text-emerald-400 font-medium flex items-center gap-1">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>{" "}

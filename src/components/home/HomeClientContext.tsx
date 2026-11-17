@@ -123,7 +123,7 @@ export function HomeModalProvider({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      {/* [FR-AI-001] Floating Route AI Counsellor Button: Bottom-Right (desktop only; mobile uses the sticky bar) */}
+      {/* [FR-AI-001] Floating Study Abroad AI Counsellor Button: Bottom-Right (desktop only; mobile uses the sticky bar) */}
       {!isStudioOrAdmin && !isDNDActive && (
         <div className="fixed bottom-[24px] right-[24px] z-40 hidden sm:block">
           <button
@@ -135,7 +135,7 @@ export function HomeModalProvider({ children }: { children: ReactNode }) {
               ✦
             </div>
             <span className="pr-1 text-[11px] font-sans font-medium uppercase tracking-[0.2em] hidden sm:inline-flex items-center gap-1.5 text-[#FDFCF7]">
-              Route AI Counsellor
+              Study Abroad AI Counsellor
               {!isLoggedIn && <Lock className="h-3 w-3 text-[#D89A3E]" />}
             </span>
             <span className="relative flex h-2.5 w-2.5 sm:hidden">

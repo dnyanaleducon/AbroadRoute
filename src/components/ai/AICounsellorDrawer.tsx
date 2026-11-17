@@ -305,7 +305,7 @@ export function AICounsellorDrawer({
             <div>
               <div className="flex items-center gap-1.5">
                 <h3 className="font-display font-semibold text-sm text-white">
-                  Route AI Counsellor
+                  Study Abroad AI Counsellor
                 </h3>
                 {isLoggedIn ? (
                   <span
@@ -365,7 +365,7 @@ export function AICounsellorDrawer({
                   Login Required to Chat
                 </h4>
                 <p className="mt-0.5 text-[11px] leading-relaxed text-[#6B6B6B]">
-                  ✦ Route AI Counsellor is available to logged-in students &
+                  ✦ Study Abroad AI Counsellor is available to logged-in students &
                   parents. Sign in or register to unlock personalized admissions
                   and visa guidance in ₹ Lakhs.
                 </p>

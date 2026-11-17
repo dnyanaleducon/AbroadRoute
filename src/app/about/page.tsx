@@ -356,7 +356,7 @@ export default async function AboutPage() {
                     </h3>
                     <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
                       Complex journeys translated into simple, student-first
-                      next steps. ✦ Route AI Counsellor makes this literal.
+                      next steps. ✦ Study Abroad AI Counsellor makes this literal.
                     </p>
                   </div>
                 </div>
