@@ -122,7 +122,7 @@ const SITE_TOOLS = [
     id: "tool-test-prep",
     title: "Test Prep & Exam Finder",
     subtitle:
-      "Explore IELTS, TOEFL, GRE, GMAT, PTE, NCLEX, and SAT syllabus, fees, and validity",
+      "Explore IELTS, TOEFL, GRE, GMAT, PTE, and SAT syllabus, fees, and validity",
     badge: "Exams Hub",
     url: "/test-prep",
     keywords: [

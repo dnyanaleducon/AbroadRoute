@@ -12,7 +12,6 @@ import {
   DollarSign,
   Calendar,
   Globe2,
-  Stethoscope,
   GraduationCap,
 } from "lucide-react";
 import { fetchTestPrepExams } from "@/lib/supabase/dataFetchers";
@@ -31,13 +30,13 @@ import { show } from "@/components/tools/NotProvided";
 
 export const metadata: Metadata = {
   title:
-    "Test Prep & Licensing Hub for Indian Students (2026-2027) | IELTS, GRE, GMAT, NCLEX, PLAB, OET",
+    "Test Prep Hub for Indian Students (2026-2027) | IELTS, TOEFL, PTE, GRE, GMAT",
   description:
-    "Compare exam fees in INR, scoring scales, cutoffs for top global universities, and get free 8-week study blueprints for IELTS, GRE, GMAT, NCLEX, and PLAB.",
+    "Compare exam fees in INR, scoring scales, cutoffs for top global universities, and get free 8-week study blueprints for IELTS, TOEFL, PTE, GRE, and GMAT.",
   openGraph: {
-    title: "International Test Prep & Licensing Hub | AbroadRoute",
+    title: "International Test Prep Hub | AbroadRoute",
     description:
-      "Compare exam fees in INR, scoring scales, cutoffs for top global universities, and get free 8-week study blueprints for IELTS, GRE, GMAT, NCLEX, and PLAB.",
+      "Compare exam fees in INR, scoring scales, cutoffs for top global universities, and get free 8-week study blueprints for IELTS, TOEFL, PTE, GRE, and GMAT.",
     url: "https://abroadroute.com/test-prep",
     type: "website",
   },
@@ -105,7 +104,7 @@ export default async function TestPrepHubPage() {
               </div>
 
               <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-medium text-white tracking-tight leading-tight">
-                Global Test Prep & Licensing Hub{" "}
+                Global Test Prep Hub{" "}
                 <br className="hidden sm:inline" />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-[#D89A3E]">
                   for Indian Students
@@ -127,7 +126,7 @@ export default async function TestPrepHubPage() {
                     {withCount(exams.length, "Tests")}
                   </p>
                   <p className="text-xs text-slate-300 font-sans">
-                    English, Graduate & Medical
+                    English & Graduate
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
@@ -175,7 +174,7 @@ export default async function TestPrepHubPage() {
                 </p>
               </div>
 
-              <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div className="rounded-2xl border border-[#D9CFB8]/70 bg-[#FDFCF7]/60 p-5 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-3">
@@ -246,84 +245,6 @@ export default async function TestPrepHubPage() {
                           className="text-[#103B47] hover:underline font-bold"
                         >
                           {examLabel("toefl")}
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-[#D9CFB8]/70 bg-[#FDFCF7]/60 p-5 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800">
-                        <Stethoscope className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-bold text-slate-900">
-                          Nursing Migration
-                        </h3>
-                        <p className="text-[11px] text-slate-500">
-                          USA, Canada, UK, Australia
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mt-4 space-y-2 text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-slate-800">
-                        <span className="text-slate-500">1. Clinical:</span>
-                        <Link
-                          href="/test-prep/nclex"
-                          className="text-[#D89A3E] hover:underline font-bold"
-                        >
-                          {examLabel("nclex")}
-                        </Link>
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-slate-800">
-                        <span className="text-slate-500">
-                          2. Healthcare Eng:
-                        </span>
-                        <Link
-                          href="/test-prep/oet"
-                          className="text-[#103B47] hover:underline font-bold"
-                        >
-                          {examLabel("oet")}
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-[#D9CFB8]/70 bg-[#FDFCF7]/60 p-5 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-800">
-                        <Stethoscope className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-bold text-slate-900">
-                          MBBS Doctor to UK
-                        </h3>
-                        <p className="text-[11px] text-slate-500">
-                          NHS Hospital Practice
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mt-4 space-y-2 text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-slate-800">
-                        <span className="text-slate-500">1. Licensing:</span>
-                        <Link
-                          href="/test-prep/plab"
-                          className="text-[#D89A3E] hover:underline font-bold"
-                        >
-                          {examLabel("plab")}
-                        </Link>
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-slate-800">
-                        <span className="text-slate-500">2. Language:</span>
-                        <Link
-                          href="/test-prep/oet"
-                          className="text-[#103B47] hover:underline font-bold"
-                        >
-                          {examLabel("oet")}
                         </Link>
                       </div>
                     </div>

@@ -41,15 +41,21 @@ const TEST_PREP_MENU_GROUPS: {
   color: string;
 }[] = [
   { category: "English Proficiency", label: "English", color: "text-[#1D5A6C]" },
-  { category: "Graduate Admissions", label: "Graduate & MBA", color: "text-[#D89A3E]" },
-  { category: "Medical & Healthcare Licensing", label: "Medical & Healthcare", color: "text-emerald-700" },
-];
+  { category: "Graduate Admissions", label: "Graduate & MBA", color: "text-[#D89A3E]" },];
 import { useAuth } from "@/lib/auth/AuthContext";
 import { useHomeModals } from "@/components/home/HomeClientContext";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { BrandLogo } from "@/components/ui/BrandSignatures";
 import { NotProvided, show } from "@/components/tools/NotProvided";
 
+
+function BetaBadge() {
+  return (
+    <span className="inline-flex items-center rounded-full border border-[#D89A3E]/40 bg-[#D89A3E]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#103B47] select-none">
+      Beta
+    </span>
+  );
+}
 
 interface HeaderProps {
   onOpenSearch?: () => void;
@@ -205,12 +211,15 @@ export function Header({
     >
       <div className="mx-auto flex max-w-7xl h-16 items-center justify-between px-4 sm:px-6 lg:px-8 gap-4">
         {/* Brand Logo */}
-        <BrandLogo
-          variant="wordmark"
-          theme="light"
-          size="md"
-          showTagline={false}
-        />
+        <div className="flex items-center gap-2 shrink-0">
+          <BrandLogo
+            variant="wordmark"
+            theme="light"
+            size="md"
+            showTagline={false}
+          />
+          <BetaBadge />
+        </div>
 
         {/* Desktop Global Navigation - Clean & Refined */}
         <nav className="hidden items-center gap-5 xl:gap-7 lg:flex shrink-0 whitespace-nowrap">
@@ -873,13 +882,17 @@ export function Header({
           <div className="fixed inset-0 z-[100] flex flex-col bg-[#FDFCF7] lg:hidden overflow-y-auto">
             {/* Mobile Drawer Top Header */}
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#D9CFB8]/60 bg-[#FDFCF7]/98 px-4 py-3 backdrop-blur-md shadow-xs">
-              <div onClick={() => setMobileMenuOpen(false)}>
+              <div
+                className="flex items-center gap-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
                 <BrandLogo
                   variant="wordmark"
                   theme="light"
                   size="sm"
                   showTagline={false}
                 />
+                <BetaBadge />
               </div>
               <button
                 onClick={() => setMobileMenuOpen(false)}

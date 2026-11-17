@@ -46,12 +46,6 @@ const TEST_PREP_SITEMAP_GROUPS: {
     color: "text-indigo-700",
     hover: "hover:bg-indigo-50/70",
   },
-  {
-    category: "Medical & Healthcare Licensing",
-    label: "Medical & Healthcare Licensing",
-    color: "text-emerald-800",
-    hover: "hover:bg-emerald-50/70",
-  },
 ];
 
 

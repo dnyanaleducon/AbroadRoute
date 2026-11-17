@@ -12,18 +12,13 @@ import {
   CheckCircle2,
   Layers,
   Globe2,
-  Stethoscope,
   GraduationCap,
 } from "lucide-react";
 import type { TestPrepExam } from "@/types";
 import { LeadTriggerButton } from "@/components/home/HomeClientContext";
 import { show } from "@/components/tools/NotProvided";
 
-type CategoryFilter =
-  | "ALL"
-  | "English Proficiency"
-  | "Graduate Admissions"
-  | "Medical & Healthcare Licensing";
+type CategoryFilter = "ALL" | "English Proficiency" | "Graduate Admissions";
 
 export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
   const [selectedCategory, setSelectedCategory] =
@@ -70,9 +65,6 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
       "Graduate Admissions": exams.filter(
         (e) => e.category === "Graduate Admissions",
       ).length,
-      "Medical & Healthcare Licensing": exams.filter(
-        (e) => e.category === "Medical & Healthcare Licensing",
-      ).length,
     };
   }, [exams]);
 
@@ -88,7 +80,7 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by exam (IELTS, GRE, NCLEX), degree, or destination..."
+              placeholder="Search by exam (IELTS, GRE, TOEFL), degree, or destination..."
               className="w-full min-h-[44px] rounded-2xl border border-[#D9CFB8] bg-[#FDFCF7]/60 py-3 pl-10 pr-4 text-xs sm:text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#103B47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#103B47]/10"
             />
             {searchQuery && (
@@ -179,25 +171,6 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
               {categoryCounts["Graduate Admissions"]}
             </span>
           </button>
-
-          <button
-            onClick={() =>
-              setSelectedCategory("Medical & Healthcare Licensing")
-            }
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
-              selectedCategory === "Medical & Healthcare Licensing"
-                ? "bg-[#103B47] text-white shadow-2xs"
-                : "bg-[#FDFCF7] border border-[#D9CFB8] text-slate-700 hover:bg-white hover:border-slate-300"
-            }`}
-          >
-            <Stethoscope className="h-3.5 w-3.5 text-emerald-400" />
-            <span>Medical & Healthcare</span>
-            <span
-              className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${selectedCategory === "Medical & Healthcare Licensing" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"}`}
-            >
-              {categoryCounts["Medical & Healthcare Licensing"]}
-            </span>
-          </button>
         </div>
       </div>
 
@@ -208,7 +181,7 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
           <span className="font-bold text-[#103B47] font-mono">
             {filteredExams.length}
           </span>{" "}
-          standardized tests & licensing exams
+          standardized tests
         </p>
         {(searchQuery ||
           selectedCategory !== "ALL" ||
@@ -259,12 +232,11 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
 }
 
 function ExamCard({ exam }: { exam: TestPrepExam }) {
-  const categoryBadgeColor = {
+  const badgeColors: Record<string, string> = {
     "English Proficiency": "bg-sky-50 text-sky-800 border-sky-200",
     "Graduate Admissions": "bg-[#D89A3E]/15 text-[#D89A3E] border-[#D89A3E]/30",
-    "Medical & Healthcare Licensing":
-      "bg-emerald-50 text-emerald-800 border-emerald-200",
-  }[exam.category];
+  };
+  const categoryBadgeColor = badgeColors[exam.category];
 
   return (
     <div className="group flex flex-col justify-between rounded-3xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs transition duration-200 hover:-translate-y-1 hover:border-[#103B47]/30 hover:shadow-md">

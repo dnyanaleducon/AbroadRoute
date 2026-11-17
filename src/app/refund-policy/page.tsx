@@ -110,7 +110,7 @@ export default function RefundPolicyPage() {
                   Payments made by students directly to foreign universities
                   (e.g., application evaluation fees, tuition deposit,
                   Uni-Assist processing fees) or standardized testing bodies
-                  (IDP IELTS, ETS TOEFL/GRE, GMAC GMAT, Pearson VUE NCLEX/PTE)
+                  (IDP IELTS, ETS TOEFL/GRE, GMAC GMAT, Pearson PTE)
                   are strictly governed by the refund policies of those
                   individual institutions and examination authorities.
                   AbroadRoute does not collect or hold foreign university
