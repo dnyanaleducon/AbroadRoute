@@ -15,7 +15,7 @@ import {
 
 export function Footer() {
   return (
-    <footer className="cv-auto border-t border-[#1D5A6C]/40 bg-[#103B47] text-[#FDFCF7]/80">
+    <footer className="site-footer cv-auto border-t border-[#1D5A6C]/40 bg-[#103B47] text-[#FDFCF7]/80">
       {/* Trust and compliance strip (admin: Site Content) */}
       <FooterTrustStrip />
 
@@ -309,7 +309,7 @@ export function Footer() {
               </a>
             </p>
           </div>
-          <div className="mt-4 flex gap-6 sm:mt-0">
+          <div className="footer-legal-links mt-4 flex gap-6 sm:mt-0">
             <Link
               href="/privacy-policy"
               className="hover:text-slate-300 transition"

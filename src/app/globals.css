@@ -54,6 +54,56 @@ body {
   contain-intrinsic-size: 1px 600px;
 }
 
+/* ─── Mobile usability (phones, < 640px) ─────────────────────────────── */
+.mobile-cta-bar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 639px) {
+  /* Safety net: never let one over-wide element make the whole page scroll
+     sideways (that also stretches the fixed CTA bar past the screen edge).
+     `clip` (not `hidden`) keeps the sticky header working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* Reserve space for the fixed CTA bar so it never hides the footer */
+  body:has(.mobile-cta-bar) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  /* iOS Safari zooms the page when a focused field is under 16px */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Legibility floor: lift 9–11px arbitrary sizes to 12px on phones.
+     Larger breakpoints keep their sm:/md: sizes since those live in min-width queries. */
+  .text-\[9px\],
+  .text-\[9\.5px\],
+  .text-\[10px\],
+  .text-\[10\.5px\],
+  .text-\[11px\],
+  .tier-badge,
+  .country-tier-badge {
+    font-size: 12px;
+  }
+
+  /* Comfortable tap targets for the dense footer link columns */
+  .site-footer li > a,
+  .footer-legal-links > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+  .site-footer ul > li + li {
+    margin-top: 0 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

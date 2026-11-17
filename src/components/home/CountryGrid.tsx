@@ -141,7 +141,7 @@ async function CountryCards() {
                 </span>
                 <LeadTriggerButton
                   country={country.name}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D5A6C] transition hover:text-[#D89A3E]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-[#1D5A6C] transition hover:text-[#D89A3E] sm:min-h-0"
                 >
                   Apply / Inquire
                   <ArrowRight className="h-3.5 w-3.5 text-[#D89A3E]" />

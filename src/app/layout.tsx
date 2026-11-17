@@ -70,7 +70,7 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-[#FDFCF7] text-[#103B47] pb-16 sm:pb-0">
+      <body className="min-h-full flex flex-col font-sans bg-[#FDFCF7] text-[#103B47]">
         <AuthProvider>
           <HomeModalProvider>{children}</HomeModalProvider>
         </AuthProvider>

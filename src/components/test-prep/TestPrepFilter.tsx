@@ -102,14 +102,14 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
           </div>
 
           {/* Country Dropdown Filter */}
-          <div className="flex items-center gap-2">
+          <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
             <span className="text-xs font-semibold text-slate-500 whitespace-nowrap">
               Destination:
             </span>
             <select
               value={selectedCountry}
               onChange={(e) => setSelectedCountry(e.target.value)}
-              className="min-h-[44px] rounded-2xl border border-[#D9CFB8] bg-[#FDFCF7]/60 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition focus:border-[#103B47] focus:bg-white focus:outline-none cursor-pointer"
+              className="min-w-0 flex-1 sm:flex-none min-h-[44px] rounded-2xl border border-[#D9CFB8] bg-[#FDFCF7]/60 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition focus:border-[#103B47] focus:bg-white focus:outline-none cursor-pointer"
             >
               <option value="ALL">
                 All Destinations ({allCountries.length})

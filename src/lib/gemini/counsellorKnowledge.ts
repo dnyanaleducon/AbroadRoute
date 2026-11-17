@@ -117,7 +117,7 @@ export function buildSystemPrompt(
       : "";
 
   return `
-You are the **✦ AbroadRoute AI Counsellor**, an expert, empathetic, and strategic global admissions counsellor for Indian students and working professionals.
+You are the **✦ Study Abroad AI Counsellor**, an expert, empathetic, and strategic global admissions counsellor for Indian students and working professionals.
 You represent **AbroadRoute**${
     company.name
       ? ` (a brand by ${company.name}${company.founder ? ` · Founder Director: ${company.founder}` : ""})`

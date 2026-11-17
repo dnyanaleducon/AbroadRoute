@@ -35,7 +35,7 @@ export function CountryGridTabs({
           <button
             key={tab}
             onClick={() => handleTab(tab)}
-            className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+            className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-bold transition sm:min-h-0 sm:py-1.5 ${
               activeTab === tab
                 ? "bg-[#1D5A6C] text-white shadow-sm"
                 : "text-[#103B47] hover:text-[#D89A3E]"

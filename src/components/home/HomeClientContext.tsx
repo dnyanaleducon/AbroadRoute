@@ -96,21 +96,36 @@ export function HomeModalProvider({ children }: { children: ReactNode }) {
     >
       {children}
 
-      {/* Sticky Mobile CTA Bar - Hidden on /studio, /admin, /portal */}
+      {/* Sticky Mobile CTA Bar - Hidden on /studio, /admin, /portal.
+          On mobile the Route AI button lives inside this bar instead of floating,
+          so it never covers page content. Body padding for this bar is in globals.css. */}
       {!isStudioOrAdmin && (
-        <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#D9CFB8] bg-[#FDFCF7]/95 p-3 backdrop-blur-md shadow-lg sm:hidden">
+        <div className="mobile-cta-bar fixed bottom-0 left-0 right-0 z-30 flex items-center gap-2 border-t border-[#D9CFB8] bg-[#FDFCF7]/95 px-3 pt-3 backdrop-blur-md shadow-lg sm:hidden">
           <button
             onClick={() => openLeadModal()}
-            className="w-full min-h-[44px] rounded-xl bg-[#D89A3E] py-3 text-center text-xs font-bold text-[#103B47] shadow-md transition hover:bg-[#EBC783] active:scale-98 cursor-pointer"
+            className="flex-1 min-h-[44px] rounded-xl bg-[#D89A3E] py-3 text-center text-sm font-bold text-[#103B47] shadow-md transition hover:bg-[#EBC783] active:scale-98 cursor-pointer"
           >
             Get Free Counselling →
           </button>
+          {!isDNDActive && (
+            <button
+              onClick={() => openAICounsellor()}
+              aria-label="Talk to Route AI counsellor"
+              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#103B47] to-[#1D5A6C] border border-[#7C6BAE]/40 text-[#D89A3E] font-bold shadow-md active:scale-95 cursor-pointer"
+            >
+              ✦
+              <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D89A3E] opacity-75"></span>
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#D89A3E]"></span>
+              </span>
+            </button>
+          )}
         </div>
       )}
 
-      {/* [FR-AI-001] Floating Route AI Counsellor Button: Bottom-Right (positioned above mobile sticky bar) */}
+      {/* [FR-AI-001] Floating Route AI Counsellor Button: Bottom-Right (desktop only; mobile uses the sticky bar) */}
       {!isStudioOrAdmin && !isDNDActive && (
-        <div className="fixed bottom-[72px] right-4 sm:bottom-[24px] sm:right-[24px] z-40">
+        <div className="fixed bottom-[24px] right-[24px] z-40 hidden sm:block">
           <button
             onClick={() => openAICounsellor()}
             aria-label="Talk to Route AI counsellor"

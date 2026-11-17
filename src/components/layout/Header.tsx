@@ -676,7 +676,7 @@ export function Header({
           <button
             onClick={handleSearch}
             aria-label="Search"
-            className="flex items-center gap-1.5 rounded-full border border-[#D9CFB8] bg-[#FDFCF7] px-3.5 py-1.5 text-xs text-slate-600 hover:border-[#1D5A6C] hover:text-[#103B47] transition cursor-pointer shrink-0 shadow-2xs"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[#D9CFB8] bg-[#FDFCF7] px-3.5 py-1.5 text-xs sm:min-h-0 sm:min-w-0 text-slate-600 hover:border-[#1D5A6C] hover:text-[#103B47] transition cursor-pointer shrink-0 shadow-2xs"
             title="Search universities, courses, programs"
           >
             <Search className="h-3.5 w-3.5 text-[#1D5A6C] shrink-0" />
