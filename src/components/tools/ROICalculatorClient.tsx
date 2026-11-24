@@ -8,7 +8,6 @@ import {
   Briefcase,
   Award,
   ArrowRight,
-  Sparkles,
   Calculator,
   CheckCircle2,
   Calendar,
@@ -16,6 +15,7 @@ import {
   Clock,
   Layers,
 } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import { formatCurrency } from "@/lib/utils";
 import { useHomeModals } from "@/components/home/HomeClientContext";
 
@@ -83,10 +83,10 @@ export function ROICalculatorClient() {
         {/* Header Breadcrumb & Hero */}
         <div className="mb-8 text-center sm:text-left">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D9CFB8] bg-[#F5EFE0] px-3.5 py-1 text-xs font-semibold text-[#1D5A6C]">
-            <Sparkles className="h-3.5 w-3.5 text-[#D89A3E]" />
+            <AIStar className="h-3.5 w-3.5 text-[#D89A3E]" />
             <span>Executive Career Analytics</span>
           </div>
-          <h1 className="font-serif text-3xl font-black text-[#103B47] sm:text-4xl lg:text-5xl">
+          <h1 className="font-display text-3xl font-black text-[#103B47] sm:text-4xl lg:text-5xl">
             Executive MBA (EMBA) ROI & Career Gain Calculator
           </h1>
           <p className="mt-3 max-w-3xl text-xs sm:text-sm md:text-base leading-relaxed text-[#6B6B6B]">
@@ -104,7 +104,7 @@ export function ROICalculatorClient() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column: Interactive Inputs */}
           <div className="rounded-2xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-xs lg:col-span-6 space-y-6">
-            <h2 className="text-base font-serif font-bold text-[#103B47] flex items-center gap-2">
+            <h2 className="text-base font-display font-bold text-[#103B47] flex items-center gap-2">
               <Briefcase className="h-4 w-4 text-[#D89A3E]" />
               <span>1. Your Current & Target Executive Profile</span>
             </h2>
@@ -163,7 +163,7 @@ export function ROICalculatorClient() {
 
             {/* Program Cost Slider */}
             <div className="border-t border-[#D9CFB8]/60 pt-5">
-              <h2 className="text-base font-serif font-bold text-[#103B47] flex items-center gap-2 mb-4">
+              <h2 className="text-base font-display font-bold text-[#103B47] flex items-center gap-2 mb-4">
                 <Award className="h-4 w-4 text-[#D89A3E]" />
                 <span>2. EMBA Program Investment & Format</span>
               </h2>
@@ -266,7 +266,7 @@ export function ROICalculatorClient() {
               </div>
 
               {/* 10-Year Cumulative Gain */}
-              <div className="rounded-2xl border border-[#1D5A6C] bg-gradient-to-br from-[#103B47] via-[#103B47] to-[#0B2830] p-6 text-[#FDFCF7] shadow-xl">
+              <div className="rounded-2xl border border-[#1D5A6C] bg-gradient-to-br from-[#103B47] via-[#103B47] to-[#103B47] p-6 text-[#FDFCF7] shadow-xl">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#A8CDBD]">
                     10-Yr Net Cumulative Gain
@@ -286,7 +286,7 @@ export function ROICalculatorClient() {
 
             {/* Trajectory Breakdown Table */}
             <div className="rounded-2xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-xs overflow-hidden">
-              <h3 className="text-base font-serif font-bold text-[#103B47] mb-4 flex items-center justify-between">
+              <h3 className="text-base font-display font-bold text-[#103B47] mb-4 flex items-center justify-between">
                 <span>10-Year Earnings Trajectory Comparison</span>
                 <span className="text-xs font-mono text-[#6B6B6B] font-normal">
                   INR Lakhs
@@ -344,9 +344,9 @@ export function ROICalculatorClient() {
                       `EMBA ROI Report - BreakEven: ${breakEvenYears} Yrs, 10Y Gain: ${formatCurrency(tenYearCumulativeGainINR)}`,
                     )
                   }
-                  className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3.5 px-6 text-xs sm:text-sm font-bold text-[#103B47] shadow-md hover:bg-[#c4872d] transition cursor-pointer"
+                  className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3.5 px-6 text-xs sm:text-sm font-bold text-[#103B47] shadow-md hover:bg-[#EBC783] transition cursor-pointer"
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <AIStar className="h-4 w-4" />
                   <span>
                     Download Detailed Executive B-School ROI Dossier →
                   </span>

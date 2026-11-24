@@ -11,7 +11,6 @@ import {
   Calendar,
   ArrowLeft,
   ArrowRight,
-  Bot,
   ShieldCheck,
   CheckCircle2,
   ChevronRight,
@@ -63,21 +62,21 @@ export default async function ArticlePage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col justify-between">
+    <div className="min-h-screen bg-white text-ink-900 flex flex-col justify-between">
       <Header />
 
       {/* Breadcrumb navigation */}
-      <div className="border-b border-slate-200/80 bg-white py-2.5">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-slate-500">
-          <Link href="/" className="hover:text-[#102C57]">
+      <div className="border-b border-ink-200/80 bg-white py-2.5">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-ink-500">
+          <Link href="/" className="hover:text-[#1D5A6C]">
             Home
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <Link href="/articles" className="hover:text-[#102C57]">
+          <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
+          <Link href="/articles" className="hover:text-[#1D5A6C]">
             Guides & Updates
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <span className="text-[#EA5C2B] font-bold truncate max-w-xs">
+          <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
+          <span className="text-[#D89A3E] font-bold truncate max-w-xs">
             {article.tag}
           </span>
         </div>
@@ -88,34 +87,34 @@ export default async function ArticlePage({ params }: PageProps) {
         <div className="mt-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#102C57] transition"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-600 hover:text-[#1D5A6C] transition"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Home
           </Link>
         </div>
 
         {/* Header Header */}
-        <header className="mt-6 border-b border-slate-200 pb-8">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#EA5C2B]/10 px-3 py-1 text-xs font-bold text-[#EA5C2B]">
+        <header className="mt-6 border-b border-ink-200 pb-8">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#D89A3E]/10 px-3 py-1 text-xs font-bold text-[#D89A3E]">
             {article.tag}
           </div>
 
-          <h1 className="mt-4 font-serif text-3xl font-extrabold tracking-tight text-[#102C57] sm:text-4xl lg:text-5xl leading-tight">
+          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#1D5A6C] sm:text-4xl lg:text-5xl leading-tight">
             {article.title}
           </h1>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-slate-500">
+          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-ink-500">
             <div className="flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-slate-400" />
+              <Calendar className="h-4 w-4 text-ink-400" />
               <span>{show(article.date)}</span>
             </div>
             <span>•</span>
             <div className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-slate-400" />
+              <Clock className="h-4 w-4 text-ink-400" />
               <span>{show(article.readTime)}</span>
             </div>
             <span>•</span>
-            <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
+            <div className="flex items-center gap-1.5 text-sage-700 font-semibold">
               <CheckCircle2 className="h-4 w-4" />
               <span>Verified Admissions Research</span>
             </div>
@@ -124,16 +123,16 @@ export default async function ArticlePage({ params }: PageProps) {
 
         {/* Article Body */}
         <article className="prose prose-slate mt-8 max-w-none">
-          <p className="text-lg font-medium leading-relaxed text-slate-700">
+          <p className="text-lg font-medium leading-relaxed text-ink-700">
             {article.excerpt}
           </p>
 
-          <div className="my-8 rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
-            <h3 className="font-bold text-sm text-[#102C57] flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#EA5C2B]" />
+          <div className="my-8 rounded-2xl border border-ink-200 bg-ink-50/70 p-6">
+            <h3 className="font-bold text-sm text-[#1D5A6C] flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-[#D89A3E]" />
               Official Admissions & Regulatory Context
             </h3>
-            <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+            <p className="mt-2 text-xs text-ink-600 leading-relaxed">
               This guide has been verified against official admissions portals,
               embassy guidelines, and university catalogs by the international
               education team at Dnyanal Educon Pvt. Ltd.
@@ -143,31 +142,31 @@ export default async function ArticlePage({ params }: PageProps) {
           {article.body &&
           Array.isArray(article.body) &&
           article.body.length > 0 ? (
-            <div className="space-y-6 text-sm leading-relaxed text-slate-700">
+            <div className="space-y-6 text-sm leading-relaxed text-ink-700">
               <PortableText value={article.body as any} />
             </div>
           ) : (
-            <p className="text-sm text-slate-500">{show(null)}</p>
+            <p className="text-sm text-ink-500">{show(null)}</p>
           )}
 
           {/* Author Card if present */}
           {article.author && (
-            <div className="mt-10 flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-5 not-prose">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#102C57] text-white font-bold text-sm">
+            <div className="mt-10 flex items-center gap-4 rounded-2xl border border-ink-200 bg-ink-50/80 p-5 not-prose">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1D5A6C] text-white font-bold text-sm">
                 {article.author.name.charAt(0)}
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#EA5C2B]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#D89A3E]">
                   Article Author & Strategist
                 </span>
-                <h4 className="text-sm font-bold text-[#102C57]">
+                <h4 className="text-sm font-bold text-[#1D5A6C]">
                   {article.author.name}
                 </h4>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink-500">
                   {show(article.author.role)}
                 </p>
                 {article.author.bio && (
-                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                  <p className="mt-1 text-xs text-ink-600 leading-relaxed">
                     {article.author.bio}
                   </p>
                 )}
@@ -177,23 +176,23 @@ export default async function ArticlePage({ params }: PageProps) {
         </article>
 
         {/* Lead Capture Callout */}
-        <div className="mt-12 rounded-3xl bg-gradient-to-r from-[#102C57] via-[#1a3d73] to-[#091A36] p-8 text-white shadow-xl">
+        <div className="mt-12 rounded-3xl bg-gradient-to-r from-[#1D5A6C] via-[#1D5A6C] to-[#103B47] p-8 text-white shadow-xl">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#D89A3E]">
                 Free Admissions Assistance
               </span>
               <h3 className="mt-2 text-xl font-bold">
                 Need Help Shortlisting Universities for This Program?
               </h3>
-              <p className="mt-1 text-xs text-slate-300">
+              <p className="mt-1 text-xs text-ink-300">
                 Get a personalized list of 5 accredited universities matching
                 your academic profile and budget in ₹ Lakhs.
               </p>
             </div>
             <Link
               href="/#destinations-grid"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#EA5C2B] px-6 py-3.5 text-xs font-bold text-white shadow-lg hover:bg-[#ff7240] transition shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] px-6 py-3.5 text-xs font-bold text-[#103B47] shadow-lg hover:bg-[#EBC783] transition shrink-0"
             >
               Explore Universities <ArrowRight className="h-4 w-4" />
             </Link>

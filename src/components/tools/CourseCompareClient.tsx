@@ -12,13 +12,13 @@ import {
   BookOpen,
   ShieldCheck,
   ArrowRight,
-  Sparkles,
   Search,
   Calendar,
   Layers,
   Building2,
   SlidersHorizontal,
 } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import type { CompareCourse } from "@/lib/compareTypes";
 import { formatDateOnly } from "@/lib/deadlines";
 import { formatCurrency } from "@/lib/utils";
@@ -167,16 +167,16 @@ export function CourseCompareClient() {
         {/* Header Hero */}
         <div className="mb-8 text-center sm:text-left">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D89A3E]/30 bg-[#D89A3E]/10 px-3.5 py-1 text-xs font-bold text-[#103B47]">
-            <Sparkles className="h-3.5 w-3.5 text-[#D89A3E]" />
+            <AIStar className="h-3.5 w-3.5 text-[#D89A3E]" />
             <span>
               Interactive Utility • Compare Up to 5 Academic Courses & Degrees
               Side-by-Side
             </span>
           </div>
-          <h1 className="font-serif text-3xl font-black text-[#103B47] sm:text-4xl lg:text-5xl">
+          <h1 className="font-display text-3xl font-black text-[#103B47] sm:text-4xl lg:text-5xl">
             Course & Program Comparison Matrix
           </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base font-normal">
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600 sm:text-base font-normal">
             Compare course specializations, tuition fees in INR, minimum IELTS
             cutoffs, GRE/GMAT waiver rules, application deadlines, and STEM
             post-study work authorization across top international degree
@@ -191,17 +191,17 @@ export function CourseCompareClient() {
               <span className="inline-block rounded-md bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#103B47]">
                 Step 1
               </span>
-              <h2 className="mt-2 font-serif text-xl font-bold text-[#103B47] sm:text-2xl">
+              <h2 className="mt-2 font-display text-xl font-bold text-[#103B47] sm:text-2xl">
                 Select a course to compare
               </h2>
-              <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+              <p className="mt-1 text-xs text-ink-500 sm:text-sm">
                 Pick the course you are interested in and we&apos;ll line up the
                 universities offering it side-by-side.
               </p>
             </div>
 
             <div className="relative">
-              <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-ink-400" />
               <input
                 type="text"
                 placeholder="Search course e.g. MS, MBA, MBBS..."
@@ -213,7 +213,7 @@ export function CourseCompareClient() {
 
             <div className="mt-4 grid max-h-[28rem] gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
               {courseOptions.length === 0 ? (
-                <p className="py-6 text-center text-xs text-slate-400 sm:col-span-2">
+                <p className="py-6 text-center text-xs text-ink-400 sm:col-span-2">
                   {isLoading
                     ? "Loading courses..."
                     : loadError
@@ -231,7 +231,7 @@ export function CourseCompareClient() {
                   >
                     <div>
                       <p className="font-bold text-[#103B47]">{o.name}</p>
-                      <p className="mt-0.5 text-[11px] text-slate-500">
+                      <p className="mt-0.5 text-[11px] text-ink-500">
                         {o.level && `${o.level} • `}Offered by{" "}
                         {o.offerings.length}{" "}
                         {o.offerings.length === 1
@@ -280,7 +280,7 @@ export function CourseCompareClient() {
                   className={`flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 transition cursor-pointer ${
                     highlightDifferences
                       ? "border-[#D89A3E] bg-[#D89A3E]/15 text-[#103B47] font-bold"
-                      : "border-[#D9CFB8] bg-[#FDFCF7] text-slate-700 hover:bg-white"
+                      : "border-[#D9CFB8] bg-[#FDFCF7] text-ink-700 hover:bg-white"
                   }`}
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5 text-[#D89A3E]" />
@@ -306,7 +306,7 @@ export function CourseCompareClient() {
                 )}
                 <Link
                   href="/eligibility-checker"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#D89A3E] px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#c4872f] cursor-pointer active:scale-98"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#D89A3E] px-4 py-2 text-xs font-bold text-ink-950 transition hover:bg-[#EBC783] cursor-pointer active:scale-98"
                 >
                   <span>Get Course Eligibility Review</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -316,11 +316,11 @@ export function CourseCompareClient() {
 
             {/* Modal Overlay to Add Course */}
             {isSelectorOpen && (
-              <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs">
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/70 p-4 backdrop-blur-xs">
                 <div className="relative w-full max-w-lg rounded-3xl border border-[#D9CFB8] bg-[#FDFCF7] p-6 shadow-2xl animate-in fade-in zoom-in-95">
                   <div className="flex items-center justify-between border-b border-[#D9CFB8]/60 pb-4">
                     <div>
-                      <h3 className="text-base font-serif font-bold text-[#103B47]">
+                      <h3 className="text-base font-display font-bold text-[#103B47]">
                         Select Course / Program to Compare
                       </h3>
                       <p className="text-[11px] text-[#1D5A6C] font-medium mt-0.5">
@@ -329,14 +329,14 @@ export function CourseCompareClient() {
                     </div>
                     <button
                       onClick={() => setIsSelectorOpen(false)}
-                      className="rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+                      className="rounded-full p-2 text-ink-400 hover:bg-ink-100 hover:text-ink-700 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
                     >
                       <X className="h-5 w-5" />
                     </button>
                   </div>
 
                   <div className="mt-4 relative">
-                    <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
+                    <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-ink-400" />
                     <input
                       type="text"
                       placeholder="Search course title or university..."
@@ -348,7 +348,7 @@ export function CourseCompareClient() {
 
                   <div className="mt-4 max-h-72 space-y-1.5 overflow-y-auto pr-1 text-xs">
                     {availableCourses.length === 0 ? (
-                      <p className="py-6 text-center text-xs text-slate-400">
+                      <p className="py-6 text-center text-xs text-ink-400">
                         No more matching courses available.
                       </p>
                     ) : (
@@ -360,17 +360,17 @@ export function CourseCompareClient() {
                         >
                           <div>
                             <p className="font-bold text-[#103B47]">{c.name}</p>
-                            <p className="text-[11px] text-slate-500">
+                            <p className="text-[11px] text-ink-500">
                               {c.universityName}
                               {c.countryName && ` • ${c.countryName}`}
                             </p>
                             {isSameCourse(c) && (
-                              <span className="mt-1 inline-block rounded bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                              <span className="mt-1 inline-block rounded bg-sage-50 border border-sage-200 px-1.5 py-0.5 text-[10px] font-bold text-sage-700">
                                 Same course
                               </span>
                             )}
                           </div>
-                          <span className="rounded-lg bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-2.5 py-1 text-[11px] font-bold text-[#103B47] hover:bg-[#D89A3E] hover:text-slate-950 transition">
+                          <span className="rounded-lg bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-2.5 py-1 text-[11px] font-bold text-[#103B47] hover:bg-[#D89A3E] hover:text-ink-950 transition">
                             + Add
                           </span>
                         </button>
@@ -386,7 +386,7 @@ export function CourseCompareClient() {
               <table className="w-full min-w-[760px] border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#D9CFB8]/70 bg-[#FDFCF7]">
-                    <th className="w-48 p-4 font-bold uppercase tracking-wider text-slate-400">
+                    <th className="w-48 p-4 font-bold uppercase tracking-wider text-ink-400">
                       Course Parameters
                     </th>
                     {activeCourses.map((course) => (
@@ -398,10 +398,10 @@ export function CourseCompareClient() {
                                 {course.level}
                               </span>
                             )}
-                            <h4 className="font-serif font-bold text-[#103B47] text-xs leading-snug">
+                            <h4 className="font-display font-bold text-[#103B47] text-xs leading-snug">
                               {course.name}
                             </h4>
-                            <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-500 font-normal">
+                            <p className="mt-1 flex items-center gap-1 text-[11px] text-ink-500 font-normal">
                               {course.countryId && (
                                 <CountryFlag
                                   code={course.countryId}
@@ -415,7 +415,7 @@ export function CourseCompareClient() {
                           {activeCourses.length > 1 && (
                             <button
                               onClick={() => removeCourse(course.id)}
-                              className="rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition shrink-0 cursor-pointer"
+                              className="rounded-lg p-1 text-ink-400 hover:bg-copper-50 hover:text-copper-600 transition shrink-0 cursor-pointer"
                               title="Remove course from comparison"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -426,7 +426,7 @@ export function CourseCompareClient() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D9CFB8]/40 text-slate-700">
+                <tbody className="divide-y divide-[#D9CFB8]/40 text-ink-700">
                   {/* Row 1: University & Country */}
                   <tr>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
@@ -438,7 +438,7 @@ export function CourseCompareClient() {
                     {activeCourses.map((c) => (
                       <td
                         key={c.id}
-                        className="p-4 font-semibold text-slate-900"
+                        className="p-4 font-semibold text-ink-900"
                       >
                         <Link
                           href={`/universities/${c.universitySlug}`}
@@ -446,7 +446,7 @@ export function CourseCompareClient() {
                         >
                           {c.universityName}
                         </Link>
-                        <span className="block text-[11px] text-slate-500 font-normal mt-0.5">
+                        <span className="block text-[11px] text-ink-500 font-normal mt-0.5">
                           {locationOf(c) || <NotProvided />}
                         </span>
                       </td>
@@ -457,14 +457,14 @@ export function CourseCompareClient() {
                   <tr className={highlightDifferences ? "bg-[#D89A3E]/10" : ""}>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
                       <div className="flex items-center gap-1.5">
-                        <Layers className="h-4 w-4 text-slate-500" />
+                        <Layers className="h-4 w-4 text-ink-500" />
                         <span>Duration</span>
                       </div>
                     </td>
                     {activeCourses.map((c) => (
                       <td
                         key={c.id}
-                        className="p-4 font-bold text-slate-800 font-mono"
+                        className="p-4 font-bold text-ink-800 font-mono"
                       >
                         {c.duration ?? <NotProvided />}
                       </td>
@@ -475,7 +475,7 @@ export function CourseCompareClient() {
                   <tr className={highlightDifferences ? "bg-[#D89A3E]/10" : ""}>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
                       <div className="flex items-center gap-1.5">
-                        <DollarSign className="h-4 w-4 text-emerald-600" />
+                        <DollarSign className="h-4 w-4 text-sage-600" />
                         <span>Tuition Fee (INR / yr)</span>
                       </div>
                     </td>
@@ -501,14 +501,14 @@ export function CourseCompareClient() {
                   <tr className={highlightDifferences ? "bg-[#D89A3E]/10" : ""}>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
                       <div className="flex items-center gap-1.5">
-                        <BookOpen className="h-4 w-4 text-sky-600" />
+                        <BookOpen className="h-4 w-4 text-peacock-600" />
                         <span>Min. IELTS Band</span>
                       </div>
                     </td>
                     {activeCourses.map((c) => (
                       <td key={c.id} className="p-4 font-semibold">
                         {c.ieltsMinScore !== null ? (
-                          <span className="rounded-md bg-sky-50 border border-sky-200 px-2 py-0.5 text-sky-900 font-bold font-mono">
+                          <span className="rounded-md bg-peacock-50 border border-peacock-200 px-2 py-0.5 text-peacock-900 font-bold font-mono">
                             {c.ieltsMinScore} Overall
                           </span>
                         ) : (
@@ -531,12 +531,12 @@ export function CourseCompareClient() {
                         {c.greGmatRequired === null ? (
                           <NotProvided />
                         ) : c.greGmatRequired ? (
-                          <span className="inline-flex items-center gap-1 text-amber-800 font-bold bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-2 py-0.5 rounded">
+                          <span className="inline-flex items-center gap-1 text-gold-800 font-bold bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-2 py-0.5 rounded">
                             <Check className="h-3.5 w-3.5" /> Required
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                            <Check className="h-3.5 w-3.5 text-emerald-600" />{" "}
+                          <span className="inline-flex items-center gap-1 text-sage-700 font-bold bg-sage-50 border border-sage-200 px-2 py-0.5 rounded">
+                            <Check className="h-3.5 w-3.5 text-sage-600" />{" "}
                             Waived / Optional
                           </span>
                         )}
@@ -577,14 +577,14 @@ export function CourseCompareClient() {
                     {activeCourses.map((c) => (
                       <td
                         key={c.id}
-                        className="p-4 font-semibold text-slate-800"
+                        className="p-4 font-semibold text-ink-800"
                       >
                         {c.nextDeadline ? (
                           <>
                             {c.nextDeadline.isRolling
                               ? "Rolling"
                               : formatDateOnly(c.nextDeadline.deadlineDate)}
-                            <span className="block text-[11px] font-normal text-slate-500 mt-0.5">
+                            <span className="block text-[11px] font-normal text-ink-500 mt-0.5">
                               {c.nextDeadline.intakeTerm}{" "}
                               {c.nextDeadline.intakeYear} Intake
                               {c.nextDeadline.roundName &&
@@ -643,7 +643,7 @@ export function CourseCompareClient() {
                                 c.countryName ?? undefined,
                               )
                             }
-                            className="block w-full min-h-[40px] rounded-xl bg-[#D89A3E] text-center text-xs font-bold text-slate-950 hover:bg-[#c4872f] transition shadow-2xs cursor-pointer active:scale-98"
+                            className="block w-full min-h-[40px] rounded-xl bg-[#D89A3E] text-center text-xs font-bold text-ink-950 hover:bg-[#EBC783] transition shadow-2xs cursor-pointer active:scale-98"
                           >
                             Review Eligibility
                           </button>

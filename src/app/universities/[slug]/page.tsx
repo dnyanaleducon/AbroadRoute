@@ -103,7 +103,7 @@ function FactTile({
 }) {
   return (
     <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-4 shadow-2xs">
-      <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">
+      <span className="text-ink-400 block text-[10px] uppercase font-bold tracking-wider">
         {label}
       </span>
       <span
@@ -126,7 +126,7 @@ function RequirementRow({
 }) {
   return (
     <div className="flex items-center justify-between gap-4 py-2.5">
-      <dt className="text-xs text-slate-600">{label}</dt>
+      <dt className="text-xs text-ink-600">{label}</dt>
       <dd className="text-xs font-bold text-[#103B47] text-right">
         {children}
       </dd>
@@ -174,11 +174,11 @@ export default async function UniversityDetailPage({ params }: Props) {
       <main className="flex-1 pb-16">
         {/* Breadcrumb */}
         <div className="border-b border-[#D9CFB8]/60 bg-white/70 backdrop-blur-xs py-2.5">
-          <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-slate-500">
+          <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-ink-500">
             <Link href="/" className="hover:text-[#103B47] transition">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
             {uni.countryId ? (
               <Link
                 href={`/destinations/${uni.countryId}`}
@@ -194,7 +194,7 @@ export default async function UniversityDetailPage({ params }: Props) {
                 Universities
               </Link>
             )}
-            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
             <span className="text-[#103B47] font-bold truncate max-w-[200px] sm:max-w-none">
               {uni.name}
             </span>
@@ -266,7 +266,7 @@ export default async function UniversityDetailPage({ params }: Props) {
                     </span>
                     {hasCompleteProfile && (
                       <span
-                        className="inline-flex items-center gap-1 rounded-md border border-emerald-600/25 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800"
+                        className="inline-flex items-center gap-1 rounded-md border border-sage-600/25 bg-sage-50 px-2.5 py-0.5 text-xs font-bold text-sage-800"
                         title="This university keeps its programs, admissions, costs and contact details up to date on AbroadRoute."
                       >
                         <BadgeCheck className="h-3.5 w-3.5" />
@@ -274,10 +274,10 @@ export default async function UniversityDetailPage({ params }: Props) {
                       </span>
                     )}
                   </div>
-                  <h1 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-[#103B47]">
+                  <h1 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-display font-black text-[#103B47]">
                     {uni.name}
                   </h1>
-                  <p className="mt-1 text-xs sm:text-sm text-slate-600 flex items-center gap-1.5 font-medium">
+                  <p className="mt-1 text-xs sm:text-sm text-ink-600 flex items-center gap-1.5 font-medium">
                     <MapPin className="h-4 w-4 text-[#D89A3E]" />
                     {locationOf(uni) || <NotProvided />}
                   </p>
@@ -334,12 +334,12 @@ export default async function UniversityDetailPage({ params }: Props) {
                 uni.totalStudents !== null ||
                 uni.internationalStudentsPct !== null) && (
                 <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
-                  <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                  <h2 className="flex items-center gap-2 text-lg font-display font-bold text-[#103B47]">
                     <Building2 className="h-5 w-5 text-[#1D5A6C]" />
                     About {uni.name}
                   </h2>
                   {uni.about && (
-                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-700">
                       {uni.about}
                     </p>
                   )}
@@ -367,7 +367,7 @@ export default async function UniversityDetailPage({ params }: Props) {
 
               {/* Campus & student life */}
               <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
-                <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                <h2 className="flex items-center gap-2 text-lg font-display font-bold text-[#103B47]">
                   <Trees className="h-5 w-5 text-[#1D5A6C]" />
                   Campus &amp; Student Life
                 </h2>
@@ -402,7 +402,7 @@ export default async function UniversityDetailPage({ params }: Props) {
 
               {/* Programs Offered */}
               <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
-                <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                <h2 className="flex items-center gap-2 text-lg font-display font-bold text-[#103B47]">
                   <Layers className="h-5 w-5 text-[#1D5A6C]" />
                   Programs Offered
                 </h2>
@@ -410,7 +410,7 @@ export default async function UniversityDetailPage({ params }: Props) {
                   <div className="mt-4 overflow-x-auto">
                     <table className="w-full min-w-[480px] text-left text-xs">
                       <thead>
-                        <tr className="border-b border-[#D9CFB8]/70 text-[10px] uppercase tracking-wider text-slate-400">
+                        <tr className="border-b border-[#D9CFB8]/70 text-[10px] uppercase tracking-wider text-ink-400">
                           <th className="py-2 pr-3 font-bold">Program</th>
                           <th className="py-2 pr-3 font-bold">Level</th>
                           <th className="py-2 pr-3 font-bold">Duration</th>
@@ -423,15 +423,15 @@ export default async function UniversityDetailPage({ params }: Props) {
                             <td className="py-2.5 pr-3 font-bold text-[#103B47]">
                               {p.name}
                               {p.disciplines.length > 0 && (
-                                <div className="mt-1 text-[11px] font-normal text-slate-500">
+                                <div className="mt-1 text-[11px] font-normal text-ink-500">
                                   {p.disciplines.join(" · ")}
                                 </div>
                               )}
                             </td>
-                            <td className="py-2.5 pr-3 text-slate-700">
+                            <td className="py-2.5 pr-3 text-ink-700">
                               {p.level ?? <NotProvided />}
                             </td>
-                            <td className="py-2.5 pr-3 text-slate-700">
+                            <td className="py-2.5 pr-3 text-ink-700">
                               {p.duration ?? <NotProvided />}
                             </td>
                             <td className="py-2.5 font-mono font-bold text-[#103B47]">
@@ -458,7 +458,7 @@ export default async function UniversityDetailPage({ params }: Props) {
               {/* Courses added by the university and approved by admins */}
               {courses.length > 0 && (
                 <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
-                  <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                  <h2 className="flex items-center gap-2 text-lg font-display font-bold text-[#103B47]">
                     <BookOpen className="h-5 w-5 text-[#1D5A6C]" />
                     Courses
                   </h2>
@@ -468,7 +468,7 @@ export default async function UniversityDetailPage({ params }: Props) {
                         <p className="font-bold text-[#103B47] text-sm">
                           {c.name}
                         </p>
-                        <p className="mt-0.5 text-slate-500">
+                        <p className="mt-0.5 text-ink-500">
                           {[
                             c.programName,
                             c.level,
@@ -482,12 +482,12 @@ export default async function UniversityDetailPage({ params }: Props) {
                             .join(" · ")}
                         </p>
                         {c.disciplines.length > 0 && (
-                          <p className="mt-1 text-[11px] text-slate-500">
+                          <p className="mt-1 text-[11px] text-ink-500">
                             {c.disciplines.join(" · ")}
                           </p>
                         )}
                         {c.description && (
-                          <p className="mt-1.5 whitespace-pre-line text-slate-700">
+                          <p className="mt-1.5 whitespace-pre-line text-ink-700">
                             {c.description}
                           </p>
                         )}
@@ -500,11 +500,11 @@ export default async function UniversityDetailPage({ params }: Props) {
               {/* Monthly living costs of the university's city */}
               {livingCostRows.some((r) => r.value !== null) && (
                 <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
-                  <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                  <h2 className="flex items-center gap-2 text-lg font-display font-bold text-[#103B47]">
                     <Home className="h-5 w-5 text-[#1D5A6C]" />
                     Living Costs
                   </h2>
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-[11px] text-ink-500">
                     Typical monthly costs for students in{" "}
                     {uni.livingCosts?.cityName ?? "the city"}.
                   </p>
@@ -524,8 +524,8 @@ export default async function UniversityDetailPage({ params }: Props) {
 
               {/* Admission Requirements */}
               <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
-                <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
-                  <BookOpen className="h-5 w-5 text-sky-600" />
+                <h2 className="flex items-center gap-2 text-lg font-display font-bold text-[#103B47]">
+                  <BookOpen className="h-5 w-5 text-peacock-600" />
                   Admission Requirements
                 </h2>
                 <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8 divide-y divide-[#D9CFB8]/40 sm:divide-y-0">
@@ -573,7 +573,7 @@ export default async function UniversityDetailPage({ params }: Props) {
                   )}
                 </dl>
                 {(uni.requirementsSourceUrl || uni.requirementsVerifiedOn) && (
-                  <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+                  <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-500">
                     {uni.requirementsVerifiedOn && (
                       <span>
                         Verified on {formatDateOnly(uni.requirementsVerifiedOn)}
@@ -595,7 +595,7 @@ export default async function UniversityDetailPage({ params }: Props) {
 
               {/* Admissions & Intakes */}
               <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
-                <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                <h2 className="flex items-center gap-2 text-lg font-display font-bold text-[#103B47]">
                   <Calendar className="h-5 w-5 text-[#1D5A6C]" />
                   Upcoming Intakes & Application Windows
                 </h2>
@@ -610,13 +610,13 @@ export default async function UniversityDetailPage({ params }: Props) {
                       </span>
                     ))
                   ) : (
-                    <span className="text-xs text-slate-600">
+                    <span className="text-xs text-ink-600">
                       Intakes: <NotProvided />
                     </span>
                   )}
                 </div>
 
-                <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-ink-400">
                   Application Deadlines
                 </h3>
                 {uni.deadlines.length > 0 ? (
@@ -635,7 +635,7 @@ export default async function UniversityDetailPage({ params }: Props) {
                             {d.intakeTerm} {d.intakeYear}
                             {d.roundName && ` • ${d.roundName}`}
                             {programName && (
-                              <span className="ml-1.5 font-normal text-slate-500">
+                              <span className="ml-1.5 font-normal text-ink-500">
                                 ({programName})
                               </span>
                             )}
@@ -655,7 +655,7 @@ export default async function UniversityDetailPage({ params }: Props) {
                   </p>
                 )}
 
-                <p className="mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                <p className="mt-4 text-xs sm:text-sm text-ink-600 leading-relaxed font-normal">
                   {`Indian applicants are strongly advised to apply 4–6 months prior to intake deadlines to ensure adequate time for document verification${
                     uni.apsRequired ? ", APS certification" : ""
                   }, scholarship consideration, and student visa processing.`}
@@ -664,7 +664,7 @@ export default async function UniversityDetailPage({ params }: Props) {
 
               {/* Scholarships */}
               <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs">
-                <h2 className="flex items-center gap-2 text-lg font-serif font-bold text-[#103B47]">
+                <h2 className="flex items-center gap-2 text-lg font-display font-bold text-[#103B47]">
                   <Award className="h-5 w-5 text-[#D89A3E]" />
                   Scholarships & Grants
                 </h2>
@@ -680,13 +680,13 @@ export default async function UniversityDetailPage({ params }: Props) {
                             {s.name}
                           </span>
                           {s.universitySpecific && (
-                            <span className="rounded bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                            <span className="rounded bg-sage-50 border border-sage-200 px-1.5 py-0.5 text-[10px] font-bold text-sage-700">
                               University scholarship
                             </span>
                           )}
                         </div>
                         {s.awardSummary && (
-                          <p className="mt-1 text-[11px] text-slate-600">
+                          <p className="mt-1 text-[11px] text-ink-600">
                             {s.awardSummary}
                           </p>
                         )}
@@ -722,10 +722,10 @@ export default async function UniversityDetailPage({ params }: Props) {
                 uni.admissionsPhone ||
                 uni.address) && (
                 <div className="mt-6 rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-2xs text-sm">
-                  <h2 className="text-lg font-serif font-bold text-[#103B47]">
+                  <h2 className="text-lg font-display font-bold text-[#103B47]">
                     Contact
                   </h2>
-                  <ul className="mt-3 space-y-2.5 text-slate-700">
+                  <ul className="mt-3 space-y-2.5 text-ink-700">
                     {uni.websiteUrl && (
                       <li className="flex items-start gap-2">
                         <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#1D5A6C]" />

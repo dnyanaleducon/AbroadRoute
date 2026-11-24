@@ -13,9 +13,9 @@ import {
 } from "@/lib/universityChangeRequests";
 
 const STATUS_STYLES: Record<ChangeRequestStatus, string> = {
-  pending: "bg-amber-100 text-amber-800",
-  approved: "bg-emerald-100 text-emerald-800",
-  rejected: "bg-rose-100 text-rose-700",
+  pending: "bg-gold-100 text-gold-800",
+  approved: "bg-sage-100 text-sage-800",
+  rejected: "bg-copper-100 text-copper-700",
 };
 
 interface Props {
@@ -106,14 +106,14 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs text-xs">
-      <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs text-xs">
+      <div className="flex items-center justify-between gap-3 border-b border-ink-100 pb-4">
         <div>
-          <h3 className="text-base font-black text-[#102C57] flex items-center gap-2">
-            <FilePenLine className="h-4 w-4 text-[#EA5C2B]" />
+          <h3 className="text-base font-black text-[#1D5A6C] flex items-center gap-2">
+            <FilePenLine className="h-4 w-4 text-[#D89A3E]" />
             Change Requests
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-ink-500 mt-0.5">
             Your name, city and country are locked. Ask our team to change
             them here.
           </p>
@@ -121,7 +121,7 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
         {!formOpen && (
           <button
             onClick={() => setFormOpen(true)}
-            className="text-xs font-bold text-indigo-700 hover:underline cursor-pointer shrink-0"
+            className="text-xs font-bold text-amethyst-700 hover:underline cursor-pointer shrink-0"
           >
             Request a Change →
           </button>
@@ -129,7 +129,7 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
       </div>
 
       {error && (
-        <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 font-semibold text-rose-700">
+        <p className="mt-4 rounded-xl border border-copper-200 bg-copper-50 px-3 py-2 font-semibold text-copper-700">
           {error}
         </p>
       )}
@@ -137,17 +137,17 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
       {formOpen && (
         <form
           onSubmit={submit}
-          className="mt-4 space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4"
+          className="mt-4 space-y-3 rounded-2xl border border-ink-200 bg-ink-50 p-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 What to Change
               </label>
               <select
                 value={field}
                 onChange={(e) => setField(e.target.value as ChangeRequestField)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 font-semibold focus:border-[#102C57] focus:outline-none"
+                className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-ink-900 font-semibold focus:border-[#1D5A6C] focus:outline-none"
               >
                 {CHANGE_REQUEST_FIELDS.map((f) => (
                   <option key={f.value} value={f.value}>
@@ -157,7 +157,7 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
               </select>
             </div>
             <div className="sm:col-span-2">
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 {field === "other" ? "What Should Change" : "New Value"}
               </label>
               <input
@@ -175,12 +175,12 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
                         ? "Country"
                         : "Describe the change"
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 font-semibold focus:border-[#102C57] focus:outline-none"
+                className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-ink-900 font-semibold focus:border-[#1D5A6C] focus:outline-none"
               />
             </div>
           </div>
           <div>
-            <label className="block font-bold text-slate-700 mb-1">
+            <label className="block font-bold text-ink-700 mb-1">
               Reason (optional)
             </label>
             <textarea
@@ -189,26 +189,26 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="e.g. The university was renamed in 2025; see our official website."
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:border-[#102C57] focus:outline-none"
+              className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-ink-900 focus:border-[#1D5A6C] focus:outline-none"
             />
           </div>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2 font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
+              className="rounded-xl border border-ink-200 bg-white px-4 py-2 font-bold text-ink-600 hover:bg-ink-50 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={busy}
-              className="flex items-center gap-1.5 rounded-xl bg-[#102C57] px-4 py-2 font-bold text-white hover:bg-[#0c2242] disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2 font-bold text-white hover:bg-[#103B47] disabled:opacity-50 cursor-pointer"
             >
               {busy ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#EA5C2B]" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D89A3E]" />
               ) : (
-                <Send className="h-3.5 w-3.5 text-[#EA5C2B]" />
+                <Send className="h-3.5 w-3.5 text-[#D89A3E]" />
               )}
               Send Request
             </button>
@@ -218,13 +218,13 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
 
       <div className="mt-4">
         {loading ? (
-          <p className="flex items-center gap-2 text-slate-500">
+          <p className="flex items-center gap-2 text-ink-500">
             <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
           </p>
         ) : requests.length === 0 ? (
-          <p className="text-slate-500">No change requests yet.</p>
+          <p className="text-ink-500">No change requests yet.</p>
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-ink-100">
             {requests.map((r) => (
               <li
                 key={r.id}
@@ -232,7 +232,7 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold text-slate-900">
+                    <span className="font-bold text-ink-900">
                       {CHANGE_REQUEST_FIELD_LABELS[r.field]}
                     </span>
                     <span
@@ -241,10 +241,10 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
                       {CHANGE_REQUEST_STATUS_LABELS[r.status]}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-slate-600 break-words">
+                  <p className="mt-0.5 text-ink-600 break-words">
                     {r.currentValue && (
                       <>
-                        <span className="line-through text-slate-400">
+                        <span className="line-through text-ink-400">
                           {r.currentValue}
                         </span>{" "}
                         →{" "}
@@ -253,18 +253,18 @@ export function UniversityChangeRequestsSection({ onChanged }: Props) {
                     <span className="font-semibold">{r.requestedValue}</span>
                   </p>
                   {r.adminNote && (
-                    <p className="mt-1 text-[11px] text-slate-500 whitespace-pre-line">
+                    <p className="mt-1 text-[11px] text-ink-500 whitespace-pre-line">
                       <strong>Note from our team:</strong> {r.adminNote}
                     </p>
                   )}
-                  <p className="mt-0.5 text-[11px] text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-ink-400">
                     Sent {new Date(r.createdAt).toLocaleDateString()}
                   </p>
                 </div>
                 {r.status === "pending" && (
                   <button
                     onClick={() => cancel(r)}
-                    className="flex items-center gap-1 self-start rounded-lg border border-slate-200 px-2.5 py-1 font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="flex items-center gap-1 self-start rounded-lg border border-ink-200 px-2.5 py-1 font-bold text-ink-600 hover:bg-ink-50 cursor-pointer"
                   >
                     <X className="h-3 w-3" /> Cancel
                   </button>

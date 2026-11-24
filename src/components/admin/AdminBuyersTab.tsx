@@ -48,10 +48,10 @@ const formatDate = (iso: string | null) =>
     : "—";
 
 const STATUS_STYLES: Record<string, string> = {
-  pending: "bg-amber-50 text-amber-700 border-amber-200",
-  under_review: "bg-amber-50 text-amber-700 border-amber-200",
-  approved: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  rejected: "bg-rose-50 text-rose-700 border-rose-200",
+  pending: "bg-gold-50 text-gold-700 border-gold-200",
+  under_review: "bg-gold-50 text-gold-700 border-gold-200",
+  approved: "bg-sage-50 text-sage-700 border-sage-200",
+  rejected: "bg-copper-50 text-copper-700 border-copper-200",
 };
 
 /**
@@ -130,7 +130,7 @@ export function AdminBuyersTab() {
   if (loading) {
     return (
       <div className="flex justify-center py-16">
-        <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+        <Loader2 className="h-6 w-6 animate-spin text-ink-400" />
       </div>
     );
   }
@@ -138,30 +138,30 @@ export function AdminBuyersTab() {
   return (
     <div className="space-y-5">
       {error && (
-        <p className="flex items-center gap-2 rounded-xl bg-rose-50 p-3 text-xs font-semibold text-rose-700">
+        <p className="flex items-center gap-2 rounded-xl bg-copper-50 p-3 text-xs font-semibold text-copper-700">
           <AlertCircle className="h-4 w-4 shrink-0" /> {error}
         </p>
       )}
 
       {/* Pending top-ups */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <h3 className="text-sm font-extrabold text-[#102C57]">
+      <section className="rounded-2xl border border-ink-200 bg-white p-5 shadow-xs">
+        <h3 className="text-sm font-extrabold text-[#1D5A6C]">
           Wallet Top-up Requests ({pendingTopups.length} pending)
         </h3>
-        <p className="text-[11px] text-slate-500">
+        <p className="text-[11px] text-ink-500">
           Approve only after the payment has reached the company account.
         </p>
         {topups.length === 0 ? (
-          <p className="py-6 text-center text-xs text-slate-400">No requests yet.</p>
+          <p className="py-6 text-center text-xs text-ink-400">No requests yet.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-slate-100">
+          <ul className="mt-3 divide-y divide-ink-100">
             {topups.map((t) => (
               <li key={t.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-xs">
                 <div>
-                  <p className="font-bold text-slate-900">
+                  <p className="font-bold text-ink-900">
                     {t.companyName ?? "—"} · {formatCurrency(t.amountINR)}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-ink-500">
                     Ref: {t.paymentReference ?? "not given"} · {formatDate(t.createdAt)}
                     {t.adminNote && ` · Note: ${t.adminNote}`}
                   </p>
@@ -171,14 +171,14 @@ export function AdminBuyersTab() {
                     <button
                       disabled={busyId === t.id}
                       onClick={() => review("topups", t.id, "approve")}
-                      className="flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+                      className="flex items-center gap-1 rounded-lg bg-sage-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-sage-700 disabled:opacity-50"
                     >
                       <Check className="h-3.5 w-3.5" /> Credit wallet
                     </button>
                     <button
                       disabled={busyId === t.id}
                       onClick={() => review("topups", t.id, "reject")}
-                      className="flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-1.5 text-[11px] font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                      className="flex items-center gap-1 rounded-lg border border-copper-200 px-3 py-1.5 text-[11px] font-bold text-copper-700 hover:bg-copper-50 disabled:opacity-50"
                     >
                       <X className="h-3.5 w-3.5" /> Reject
                     </button>
@@ -195,25 +195,25 @@ export function AdminBuyersTab() {
       </section>
 
       {/* Disputes */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <h3 className="text-sm font-extrabold text-[#102C57]">
+      <section className="rounded-2xl border border-ink-200 bg-white p-5 shadow-xs">
+        <h3 className="text-sm font-extrabold text-[#1D5A6C]">
           Lead Disputes ({openDisputes.length} under review)
         </h3>
-        <p className="text-[11px] text-slate-500">
+        <p className="text-[11px] text-ink-500">
           Approving refunds the price the buyer paid for the lead to their wallet.
         </p>
         {disputes.length === 0 ? (
-          <p className="py-6 text-center text-xs text-slate-400">No disputes.</p>
+          <p className="py-6 text-center text-xs text-ink-400">No disputes.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-slate-100">
+          <ul className="mt-3 divide-y divide-ink-100">
             {disputes.map((d) => (
               <li key={d.id} className="flex flex-wrap items-start justify-between gap-3 py-3 text-xs">
                 <div className="min-w-0">
-                  <p className="font-bold text-slate-900">
+                  <p className="font-bold text-ink-900">
                     {d.companyName ?? "—"} · {d.leadName ?? "—"} ({d.leadPhone ?? "—"}) ·{" "}
                     {formatCurrency(d.priceINR)}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-ink-500">
                     {d.reason ?? "No reason given"} · {formatDate(d.disputedAt)}
                   </p>
                 </div>
@@ -222,14 +222,14 @@ export function AdminBuyersTab() {
                     <button
                       disabled={busyId === d.id}
                       onClick={() => review("disputes", d.id, "approve")}
-                      className="flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+                      className="flex items-center gap-1 rounded-lg bg-sage-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-sage-700 disabled:opacity-50"
                     >
                       <Check className="h-3.5 w-3.5" /> Refund
                     </button>
                     <button
                       disabled={busyId === d.id}
                       onClick={() => review("disputes", d.id, "reject")}
-                      className="flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-1.5 text-[11px] font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                      className="flex items-center gap-1 rounded-lg border border-copper-200 px-3 py-1.5 text-[11px] font-bold text-copper-700 hover:bg-copper-50 disabled:opacity-50"
                     >
                       <X className="h-3.5 w-3.5" /> Reject
                     </button>
@@ -246,32 +246,32 @@ export function AdminBuyersTab() {
       </section>
 
       {/* Buyers */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <h3 className="flex items-center gap-2 text-sm font-extrabold text-[#102C57]">
-          <Briefcase className="h-4 w-4 text-[#EA5C2B]" /> Partner Buyers ({buyers.length})
+      <section className="rounded-2xl border border-ink-200 bg-white p-5 shadow-xs">
+        <h3 className="flex items-center gap-2 text-sm font-extrabold text-[#1D5A6C]">
+          <Briefcase className="h-4 w-4 text-[#D89A3E]" /> Partner Buyers ({buyers.length})
         </h3>
         {buyers.length === 0 ? (
-          <p className="py-6 text-center text-xs text-slate-400">No buyers yet.</p>
+          <p className="py-6 text-center text-xs text-ink-400">No buyers yet.</p>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-100 text-[10px] uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-ink-100 text-[10px] uppercase tracking-wider text-ink-400">
                   <th className="py-2 pr-3">Company</th>
                   <th className="py-2 pr-3">Contact</th>
                   <th className="py-2 pr-3">Joined</th>
                   <th className="py-2 text-right">Wallet</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
+              <tbody className="divide-y divide-ink-50">
                 {buyers.map((b) => (
                   <tr key={b.id}>
-                    <td className="py-2.5 pr-3 font-bold text-slate-900">{b.companyName}</td>
-                    <td className="py-2.5 pr-3 text-slate-600">
+                    <td className="py-2.5 pr-3 font-bold text-ink-900">{b.companyName}</td>
+                    <td className="py-2.5 pr-3 text-ink-600">
                       {b.contactPerson} · {b.email} · {b.phone}
                     </td>
-                    <td className="py-2.5 pr-3 text-slate-500">{formatDate(b.createdAt)}</td>
-                    <td className="py-2.5 text-right font-mono font-bold text-[#102C57]">
+                    <td className="py-2.5 pr-3 text-ink-500">{formatDate(b.createdAt)}</td>
+                    <td className="py-2.5 text-right font-mono font-bold text-[#1D5A6C]">
                       {formatCurrency(b.balanceINR)}
                     </td>
                   </tr>

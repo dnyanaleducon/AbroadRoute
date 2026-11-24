@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase/client";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { Country, University } from "@/types";
+import { sortCountriesForDisplay } from "@/lib/data/countryOrder";
 import {
   mapSupabaseCountry,
   mapSupabaseUniversity,
@@ -35,8 +36,9 @@ export async function fetchCountriesFromBackend(): Promise<Country[]> {
     .map(mapSupabaseCountry)
     .filter((c: Country) => c.slug);
 
-  // Live exchange rates; the stored rate stays as the fallback
-  return withLiveExchangeRates(countries);
+  // Live exchange rates; the stored rate stays as the fallback.
+  // Anchor Six first (Brand Guidelines §10).
+  return sortCountriesForDisplay(await withLiveExchangeRates(countries));
 }
 
 export async function fetchUniversitiesFromBackend(): Promise<University[]> {

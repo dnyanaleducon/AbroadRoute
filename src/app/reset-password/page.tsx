@@ -107,24 +107,24 @@ function ResetPasswordForm() {
 
   if (linkState !== "ready" && !success) {
     return (
-      <div className="w-full max-w-sm rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+      <div className="w-full max-w-sm rounded-2xl border border-ink-200/80 bg-white p-6 sm:p-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
         {linkState === "checking" ? (
-          <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#102C57]" />
+          <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#1D5A6C]" />
         ) : (
           <>
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 border border-rose-200/60 text-rose-600">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-copper-50 border border-copper-200/60 text-copper-600">
               <AlertCircle className="h-6 w-6" />
             </div>
-            <h1 className="mt-3 text-xl font-bold text-slate-900">
+            <h1 className="mt-3 text-xl font-bold text-ink-900">
               Reset link invalid or expired
             </h1>
-            <p className="mt-1.5 text-xs text-slate-500 leading-relaxed">
+            <p className="mt-1.5 text-xs text-ink-500 leading-relaxed">
               Open the most recent link from your password reset email, or
               request a new one.
             </p>
             <Link
               href="/forgot-password"
-              className="mt-5 inline-block w-full rounded-xl bg-[#102C57] py-2.5 text-xs font-bold text-white hover:bg-[#0c2242] transition"
+              className="mt-5 inline-block w-full rounded-xl bg-[#1D5A6C] py-2.5 text-xs font-bold text-white hover:bg-[#103B47] transition"
             >
               Request a new link
             </Link>
@@ -135,26 +135,26 @@ function ResetPasswordForm() {
   }
 
   return (
-    <div className="w-full max-w-sm rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+    <div className="w-full max-w-sm rounded-2xl border border-ink-200/80 bg-white p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
       {!success ? (
         <>
           {/* Header */}
           <div className="text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-200/60 text-emerald-600">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-50 border border-sage-200/60 text-sage-600">
               <Lock className="h-6 w-6" />
             </div>
-            <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="mt-3 text-2xl font-bold tracking-tight text-ink-900">
               Set New Password
             </h1>
-            <p className="mt-1.5 text-xs text-slate-500 leading-relaxed">
+            <p className="mt-1.5 text-xs text-ink-500 leading-relaxed">
               Create a new secure password for your account.
             </p>
           </div>
 
           {/* Error Alert */}
           {error && (
-            <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-700 flex items-start gap-2">
-              <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+            <div className="mt-4 rounded-xl border border-copper-200 bg-copper-50 p-3 text-xs font-medium text-copper-700 flex items-start gap-2">
+              <AlertCircle className="h-4 w-4 text-copper-600 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
@@ -162,22 +162,22 @@ function ResetPasswordForm() {
           {/* Form */}
           <form onSubmit={handleReset} className="mt-5 space-y-4">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+              <label className="block text-[11px] font-semibold text-ink-700 mb-1">
                 New Password (min. 8 characters)
               </label>
-              <div className="relative rounded-lg border border-slate-200 bg-white transition focus-within:border-[#102C57] focus-within:ring-2 focus-within:ring-[#102C57]/10 flex items-center">
+              <div className="relative rounded-lg border border-ink-200 bg-white transition focus-within:border-[#1D5A6C] focus-within:ring-2 focus-within:ring-[#1D5A6C]/10 flex items-center">
                 <input
                   type={showPassword ? "text" : "password"}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full rounded-lg py-2 px-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none"
+                  className="w-full rounded-lg py-2 px-3 text-xs text-ink-800 placeholder-ink-400 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="pr-3 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer"
+                  className="pr-3 text-ink-400 hover:text-ink-600 focus:outline-none cursor-pointer"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -189,17 +189,17 @@ function ResetPasswordForm() {
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+              <label className="block text-[11px] font-semibold text-ink-700 mb-1">
                 Confirm New Password
               </label>
-              <div className="relative rounded-lg border border-slate-200 bg-white transition focus-within:border-[#102C57] focus-within:ring-2 focus-within:ring-[#102C57]/10">
+              <div className="relative rounded-lg border border-ink-200 bg-white transition focus-within:border-[#1D5A6C] focus-within:ring-2 focus-within:ring-[#1D5A6C]/10">
                 <input
                   type={showPassword ? "text" : "password"}
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full rounded-lg py-2 px-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none"
+                  className="w-full rounded-lg py-2 px-3 text-xs text-ink-800 placeholder-ink-400 focus:outline-none"
                 />
               </div>
             </div>
@@ -207,7 +207,7 @@ function ResetPasswordForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#102C57] py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#0c2242] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full rounded-xl bg-[#1D5A6C] py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#103B47] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? (
                 <>
@@ -226,14 +226,14 @@ function ResetPasswordForm() {
       ) : (
         /* Success View */
         <div className="text-center py-2">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-600">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-sage-50 border border-sage-200/80 text-sage-600">
             <CheckCircle2 className="h-7 w-7" />
           </div>
 
-          <h2 className="mt-4 text-xl font-black text-slate-900">
+          <h2 className="mt-4 text-xl font-black text-ink-900">
             Password Updated!
           </h2>
-          <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+          <p className="mt-2 text-xs text-ink-600 leading-relaxed">
             Your password has been successfully reset. You can now log in to
             your account with your new password.
           </p>
@@ -241,7 +241,7 @@ function ResetPasswordForm() {
           <div className="mt-6">
             <Link
               href="/login"
-              className="w-full inline-block rounded-xl bg-[#102C57] py-2.5 text-xs font-bold text-white hover:bg-[#0c2242] transition shadow-md"
+              className="w-full inline-block rounded-xl bg-[#1D5A6C] py-2.5 text-xs font-bold text-white hover:bg-[#103B47] transition shadow-md"
             >
               Sign In Now →
             </Link>
@@ -261,7 +261,7 @@ export default function ResetPasswordPage() {
           <BrandLogo variant="wordmark" theme="light" size="md" />
           <Link
             href="/login"
-            className="text-xs font-semibold text-slate-500 hover:text-[#1D5A6C] transition"
+            className="text-xs font-semibold text-ink-500 hover:text-[#1D5A6C] transition"
           >
             ← Back to Sign In
           </Link>
@@ -273,7 +273,7 @@ export default function ResetPasswordPage() {
         <Suspense
           fallback={
             <div className="flex items-center justify-center p-8">
-              <Loader2 className="h-6 w-6 animate-spin text-[#102C57]" />
+              <Loader2 className="h-6 w-6 animate-spin text-[#1D5A6C]" />
             </div>
           }
         >
@@ -282,8 +282,8 @@ export default function ResetPasswordPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200/80 bg-white py-3 text-center text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
-        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+      <footer className="border-t border-ink-200/80 bg-white py-3 text-center text-[11px] text-ink-400 flex items-center justify-center gap-1.5">
+        <ShieldCheck className="h-3.5 w-3.5 text-sage-600" />
         <span>
           Secured via Supabase Auth & DPDP Act 2023 End-to-End Encryption
         </span>

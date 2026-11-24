@@ -4,12 +4,10 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Compass,
-  Bot,
   ArrowLeft,
   MessageSquare,
   Trash2,
   Calendar,
-  Sparkles,
   ExternalLink,
   Search,
   User,
@@ -20,7 +18,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { AIChatMessage } from "@/types";
-import { BrandLogo } from "@/components/ui/BrandSignatures";
+import { BrandLogo, AIStar } from "@/components/ui/BrandSignatures";
 import { getAuthHeaders } from "@/lib/supabase/client";
 
 interface SavedConversation {
@@ -110,7 +108,7 @@ export default function CounsellorChatsDashboardPage() {
           <div className="flex items-center gap-3">
             <BrandLogo variant="wordmark" theme="light" size="md" />
             <span className="rounded-full bg-[#1D5A6C]/10 border border-[#1D5A6C]/20 px-3 py-1 text-[11px] font-bold text-[#1D5A6C]">
-              ✦ Route AI Chats
+              ✦ Study Abroad AI Counsellor Chats
             </span>
           </div>
 
@@ -145,12 +143,12 @@ export default function CounsellorChatsDashboardPage() {
                 Counsellor Chats
               </span>
             </div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#103B47]">
-              Saved AI Counsellor Transcripts
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#103B47]">
+              Saved Study Abroad AI Counsellor Transcripts
             </h1>
             <p className="text-xs text-[#103B47]/70 mt-0.5">
               Review and continue your personalized study abroad guidance
-              sessions powered by Route AI.
+              sessions with the Study Abroad AI Counsellor.
             </p>
           </div>
 
@@ -178,13 +176,13 @@ export default function CounsellorChatsDashboardPage() {
         ) : conversations.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center rounded-3xl border border-dashed border-[#D9CFB8] bg-white p-12 text-center shadow-xs">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F5EFE0] text-[#103B47] mb-4 border border-[#D9CFB8]/60">
-              <Bot className="h-8 w-8 text-[#D89A3E]" />
+              <AIStar className="h-8 w-8 text-[#D89A3E]" />
             </div>
-            <h3 className="font-serif text-base sm:text-lg font-bold text-[#103B47]">
+            <h3 className="font-display text-base sm:text-lg font-bold text-[#103B47]">
               No Saved Conversations Yet
             </h3>
             <p className="text-xs text-[#103B47]/70 max-w-md mt-1 mb-6 leading-relaxed">
-              Ask our AI Counsellor about universities, €0 tuition in Germany,
+              Ask the Study Abroad AI Counsellor about universities, €0 tuition in Germany,
               NMC-compliant MBBS, or work visas. All your conversations will be
               auto-saved here.
             </p>
@@ -229,7 +227,7 @@ export default function CounsellorChatsDashboardPage() {
                           <MessageSquare className="h-4 w-4 text-[#D89A3E]" />
                         </div>
                         <div>
-                          <h4 className="font-serif font-bold text-xs sm:text-sm text-[#103B47] line-clamp-1">
+                          <h4 className="font-display font-bold text-xs sm:text-sm text-[#103B47] line-clamp-1">
                             {c.title || "Study Abroad Session"}
                           </h4>
                           <span className="text-[10px] font-mono text-[#103B47]/60 flex items-center gap-1 mt-0.5">
@@ -241,7 +239,7 @@ export default function CounsellorChatsDashboardPage() {
                       <button
                         onClick={(e) => handleDelete(c.session_id, e)}
                         title="Delete chat"
-                        className="text-[#103B47]/40 hover:text-rose-600 transition p-1.5 rounded-lg hover:bg-rose-50 cursor-pointer"
+                        className="text-[#103B47]/40 hover:text-copper-600 transition p-1.5 rounded-lg hover:bg-copper-50 cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -269,7 +267,7 @@ export default function CounsellorChatsDashboardPage() {
                   {/* Detail Header */}
                   <div className="border-b border-[#D9CFB8]/40 bg-[#103B47] p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h3 className="font-serif font-bold text-sm sm:text-base text-white">
+                      <h3 className="font-display font-bold text-sm sm:text-base text-white">
                         {selectedChat.title}
                       </h3>
                       <p className="text-[10px] font-mono text-white/70 mt-0.5">
@@ -281,7 +279,7 @@ export default function CounsellorChatsDashboardPage() {
                       href="/ai-counsellor"
                       className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-[#D89A3E] px-4 py-2 text-xs font-bold text-[#103B47] hover:bg-[#EBC783] transition shadow-xs self-start sm:self-center"
                     >
-                      <span>Continue in AI Counsellor</span>
+                      <span>Continue with Study Abroad AI Counsellor</span>
                       <ExternalLink className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -297,7 +295,7 @@ export default function CounsellorChatsDashboardPage() {
                       >
                         {m.role === "model" && (
                           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F5EFE0] text-[#103B47] border border-[#D9CFB8]/40">
-                            <Sparkles className="h-4 w-4 text-[#D89A3E]" />
+                            <AIStar className="h-4 w-4 text-[#D89A3E]" />
                           </div>
                         )}
                         <div

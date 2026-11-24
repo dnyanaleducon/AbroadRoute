@@ -48,10 +48,10 @@ const STATUS_ORDER: Record<ScholarshipStatus, number> = {
 };
 
 const STATUS_STYLES: Record<ScholarshipStatus, string> = {
-  open: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  opens_soon: "bg-sky-50 text-sky-800 border-sky-200",
-  closed: "bg-slate-100 text-slate-500 border-slate-200",
-  unknown: "bg-amber-50 text-amber-800 border-amber-200",
+  open: "bg-sage-50 text-sage-800 border-sage-200",
+  opens_soon: "bg-peacock-50 text-peacock-800 border-peacock-200",
+  closed: "bg-ink-100 text-ink-500 border-ink-200",
+  unknown: "bg-gold-50 text-gold-800 border-gold-200",
 };
 
 export function ScholarshipFinderClient() {
@@ -183,23 +183,23 @@ export function ScholarshipFinderClient() {
     }));
 
   const selectClass =
-    "w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 focus:border-[#102C57] focus:outline-none cursor-pointer";
+    "w-full rounded-xl border border-ink-200 px-3.5 py-2 text-xs font-semibold text-ink-700 focus:border-[#1D5A6C] focus:outline-none cursor-pointer";
   const primarySelectClass =
-    "w-full rounded-xl border-2 border-[#102C57]/20 px-3.5 py-3 text-sm font-bold text-[#102C57] focus:border-[#102C57] focus:outline-none cursor-pointer";
+    "w-full rounded-xl border-2 border-[#1D5A6C]/20 px-3.5 py-3 text-sm font-bold text-[#1D5A6C] focus:border-[#1D5A6C] focus:outline-none cursor-pointer";
 
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-20 pt-8 sm:pt-12">
+    <div className="min-h-screen bg-ink-50/60 pb-20 pt-8 sm:pt-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header Breadcrumb & Hero */}
         <div className="mb-8 text-center sm:text-left">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-bold text-[#EA5C2B]">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-copper-200 bg-copper-50 px-3 py-1 text-xs font-bold text-[#D89A3E]">
             <Award className="h-3.5 w-3.5" />
             <span>Government & Foundation Scholarships</span>
           </div>
-          <h1 className="font-serif text-3xl font-black text-[#102C57] sm:text-4xl lg:text-5xl">
+          <h1 className="font-display text-3xl font-black text-[#1D5A6C] sm:text-4xl lg:text-5xl">
             International Scholarship Finder
           </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600 sm:text-base">
             Tell us what you want to study and where, and we&apos;ll show the
             scholarships, fellowships and grants open to Indian applicants for
             that course. Deadlines and amounts change every cycle, so check the
@@ -208,14 +208,14 @@ export function ScholarshipFinderClient() {
         </div>
 
         {/* Course-first search */}
-        <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="mb-8 rounded-2xl border border-ink-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
             <div className="md:col-span-3">
               <label
                 htmlFor="scholarship-program"
-                className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-[#102C57]"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-[#1D5A6C]"
               >
-                <GraduationCap className="h-4 w-4 text-[#EA5C2B]" />
+                <GraduationCap className="h-4 w-4 text-[#D89A3E]" />
                 What do you want to study?
               </label>
               <select
@@ -235,9 +235,9 @@ export function ScholarshipFinderClient() {
             <div className="md:col-span-2">
               <label
                 htmlFor="scholarship-destination"
-                className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-[#102C57]"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-[#1D5A6C]"
               >
-                <MapPin className="h-4 w-4 text-[#EA5C2B]" />
+                <MapPin className="h-4 w-4 text-[#D89A3E]" />
                 Where?
               </label>
               <select
@@ -256,14 +256,14 @@ export function ScholarshipFinderClient() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-slate-700">
+          <div className="flex flex-col gap-3 border-t border-ink-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-ink-700">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={hideClosed}
                   onChange={(e) => setHideClosed(e.target.checked)}
-                  className="h-3.5 w-3.5 accent-[#EA5C2B]"
+                  className="h-3.5 w-3.5 accent-[#D89A3E]"
                 />
                 Hide closed scholarships
               </label>
@@ -272,34 +272,34 @@ export function ScholarshipFinderClient() {
                   type="checkbox"
                   checked={womenOnly}
                   onChange={(e) => setWomenOnly(e.target.checked)}
-                  className="h-3.5 w-3.5 accent-[#EA5C2B]"
+                  className="h-3.5 w-3.5 accent-[#D89A3E]"
                 />
                 Only scholarships for women
               </label>
             </div>
             {/* Optional: for students who already know a scholarship */}
             <div className="relative sm:w-72">
-              <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+              <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-ink-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search by scholarship or provider name"
                 placeholder="Know the name? Search scholarship or provider"
-                className="w-full rounded-xl border border-slate-200 pl-8 pr-3 py-2 text-[11px] text-slate-800 placeholder-slate-400 focus:border-[#102C57] focus:outline-none"
+                className="w-full rounded-xl border border-ink-200 pl-8 pr-3 py-2 text-[11px] text-ink-800 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         {/* Optional profile: check eligibility against each scholarship */}
-        <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+        <div className="mb-8 rounded-2xl border border-ink-200 bg-white p-5 sm:p-6 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <h2 className="text-sm font-extrabold text-[#102C57]">
+              <h2 className="text-sm font-extrabold text-[#1D5A6C]">
                 Check What You Qualify For
               </h2>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-ink-500">
                 Optional. Fill in what you know; each scholarship is checked
                 against its listed criteria. Always confirm on the official
                 page.
@@ -312,7 +312,7 @@ export function ScholarshipFinderClient() {
                   setProfile(emptyProfile);
                   setOnlyEligible(false);
                 }}
-                className="self-start text-[11px] font-bold text-slate-500 hover:text-[#102C57] cursor-pointer"
+                className="self-start text-[11px] font-bold text-ink-500 hover:text-[#1D5A6C] cursor-pointer"
               >
                 Clear profile
               </button>
@@ -320,7 +320,7 @@ export function ScholarshipFinderClient() {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {program && programLevel ? (
-              <div className="flex items-center rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-500">
+              <div className="flex items-center rounded-xl border border-ink-100 bg-ink-50 px-3.5 py-2 text-xs font-semibold text-ink-500">
                 {studyLevelLabel(programLevel)} (from {program.name})
               </div>
             ) : (
@@ -360,7 +360,7 @@ export function ScholarshipFinderClient() {
                 }))
               }
               placeholder="Work experience (years)"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 placeholder-slate-400 focus:border-[#102C57] focus:outline-none"
+              className="w-full rounded-xl border border-ink-200 px-3.5 py-2 text-xs font-semibold text-ink-700 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none"
             />
             <select
               aria-label="Your gender"
@@ -399,12 +399,12 @@ export function ScholarshipFinderClient() {
             </select>
           </div>
           {!isProfileEmpty(effectiveProfile) && (
-            <label className="mt-3 flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <label className="mt-3 flex items-center gap-2 text-xs font-semibold text-ink-700 cursor-pointer">
               <input
                 type="checkbox"
                 checked={onlyEligible}
                 onChange={(e) => setOnlyEligible(e.target.checked)}
-                className="h-3.5 w-3.5 accent-[#EA5C2B]"
+                className="h-3.5 w-3.5 accent-[#D89A3E]"
               />
               Only show scholarships I qualify for
             </label>
@@ -413,11 +413,11 @@ export function ScholarshipFinderClient() {
 
         {/* Results List */}
         {scholarships === null ? (
-          <div className="py-12 text-center text-sm text-slate-500">
+          <div className="py-12 text-center text-sm text-ink-500">
             Loading scholarships…
           </div>
         ) : results.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-12 text-center text-sm text-slate-500">
+          <div className="rounded-2xl border border-dashed border-ink-300 bg-white py-12 text-center text-sm text-ink-500">
             {scholarships.length === 0
               ? "Scholarships not added yet."
               : program
@@ -426,7 +426,7 @@ export function ScholarshipFinderClient() {
           </div>
         ) : (
           <>
-            <p className="mb-4 text-sm text-[#102C57]">
+            <p className="mb-4 text-sm text-[#1D5A6C]">
               <strong>{results.length}</strong>{" "}
               {results.length === 1 ? "scholarship" : "scholarships"}
               {program && (
@@ -441,7 +441,7 @@ export function ScholarshipFinderClient() {
                   in <strong>{selectedDestination}</strong>
                 </>
               )}
-              <span className="text-slate-500">
+              <span className="text-ink-500">
                 {program
                   ? madeForProgram > 0
                     ? ` · ${madeForProgram} made specifically for this program`
@@ -451,7 +451,7 @@ export function ScholarshipFinderClient() {
             </p>
             {/* Summary by scholarship percentage; a chip shows one group */}
             <div className="mb-6 flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
                 By scholarship %:
               </span>
               {["all", ...percentKeys].map((key) => {
@@ -462,7 +462,7 @@ export function ScholarshipFinderClient() {
                     type="button"
                     onClick={() => setPercentFilter(key)}
                     aria-pressed={active}
-                    className={`rounded-full border px-3 py-1 text-xs font-bold transition cursor-pointer ${active ? "border-[#102C57] bg-[#102C57] text-white" : "border-slate-200 bg-white text-slate-700 hover:border-[#102C57]"}`}
+                    className={`rounded-full border px-3 py-1 text-xs font-bold transition cursor-pointer ${active ? "border-[#1D5A6C] bg-[#1D5A6C] text-white" : "border-ink-200 bg-white text-ink-700 hover:border-[#1D5A6C]"}`}
                   >
                     {key === "all"
                       ? "All"
@@ -470,7 +470,7 @@ export function ScholarshipFinderClient() {
                         ? "Not stated"
                         : `${key}%`}{" "}
                     <span
-                      className={active ? "text-white/70" : "text-slate-400"}
+                      className={active ? "text-white/70" : "text-ink-400"}
                     >
                       ({key === "all" ? results.length : percentCounts.get(key)}
                       )
@@ -483,13 +483,13 @@ export function ScholarshipFinderClient() {
             <div className="space-y-8">
               {groups.map((g) => (
                 <section key={g.key}>
-                  <h2 className="mb-3 flex items-center gap-2 text-sm font-extrabold text-[#102C57]">
+                  <h2 className="mb-3 flex items-center gap-2 text-sm font-extrabold text-[#1D5A6C]">
                     {percentLabel(g.key)}
-                    <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-mono font-bold text-slate-500">
+                    <span className="rounded-md border border-ink-200 bg-white px-2 py-0.5 text-[10px] font-mono font-bold text-ink-500">
                       {g.items.length}
                     </span>
                     {g.key !== "none" && (
-                      <span className="text-[11px] font-semibold text-slate-500">
+                      <span className="text-[11px] font-semibold text-ink-500">
                         covers {g.key}% of tuition
                       </span>
                     )}
@@ -511,7 +511,7 @@ export function ScholarshipFinderClient() {
                       return (
                         <div
                           key={s.id}
-                          className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-[#102C57] transition flex flex-col justify-between group ${status.status === "closed" ? "opacity-75" : ""}`}
+                          className={`rounded-2xl border border-ink-200 bg-white p-6 shadow-xs hover:border-[#1D5A6C] transition flex flex-col justify-between group ${status.status === "closed" ? "opacity-75" : ""}`}
                         >
                           <div>
                             <div className="flex items-start justify-between gap-3">
@@ -521,28 +521,28 @@ export function ScholarshipFinderClient() {
                                   name={s.countryName ?? undefined}
                                   size="sm"
                                 />
-                                <span className="truncate text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <span className="truncate text-[11px] font-bold uppercase tracking-wider text-ink-500">
                                   {scholarshipDestination(s)}
                                 </span>
                               </div>
-                              <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 border border-emerald-200">
+                              <span className="shrink-0 rounded-full bg-sage-50 px-2.5 py-0.5 text-[10px] font-extrabold text-sage-700 border border-sage-200">
                                 {scholarshipPercent(s) !== null &&
                                   `${scholarshipPercent(s)}% · `}
                                 {coverageLabel(s.coverage)}
                               </span>
                             </div>
 
-                            <h3 className="text-base font-extrabold text-[#102C57] mt-3 group-hover:text-[#EA5C2B] transition">
+                            <h3 className="text-base font-extrabold text-[#1D5A6C] mt-3 group-hover:text-[#D89A3E] transition">
                               {s.name}
                             </h3>
-                            <p className="text-[11px] text-slate-500 font-semibold mt-0.5">
+                            <p className="text-[11px] text-ink-500 font-semibold mt-0.5">
                               {fundingTypeLabel(s.fundingType)}
                               {s.provider ? ` · ${s.provider}` : ""}
                               {s.universityName ? ` · ${s.universityName}` : ""}
                             </p>
                             {program && fit && (
                               <p
-                                className={`mt-2 inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10px] font-bold ${fit === "program" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-slate-200 bg-slate-50 text-slate-600"}`}
+                                className={`mt-2 inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10px] font-bold ${fit === "program" ? "border-sage-200 bg-sage-50 text-sage-800" : "border-ink-200 bg-ink-50 text-ink-600"}`}
                               >
                                 <GraduationCap className="h-3 w-3" />
                                 {fit === "program"
@@ -557,17 +557,17 @@ export function ScholarshipFinderClient() {
 
                             {(s.awardSummary ||
                               s.awardValueINR !== undefined) && (
-                              <div className="mt-3 rounded-xl bg-slate-50 p-3 border border-slate-100">
-                                <span className="text-[10px] font-bold uppercase text-slate-400">
+                              <div className="mt-3 rounded-xl bg-ink-50 p-3 border border-ink-100">
+                                <span className="text-[10px] font-bold uppercase text-ink-400">
                                   Award:
                                 </span>
                                 {s.awardSummary && (
-                                  <p className="text-xs font-bold text-slate-800 mt-0.5">
+                                  <p className="text-xs font-bold text-ink-800 mt-0.5">
                                     {s.awardSummary}
                                   </p>
                                 )}
                                 {s.awardValueINR !== undefined && (
-                                  <p className="text-[11px] text-slate-600 mt-0.5">
+                                  <p className="text-[11px] text-ink-600 mt-0.5">
                                     ≈ {formatCurrency(s.awardValueINR)}
                                     {s.awardPeriod === "month"
                                       ? " / month"
@@ -577,7 +577,7 @@ export function ScholarshipFinderClient() {
                                     {s.rateUpdatedAt && (
                                       <ExchangeRateCredit
                                         updatedAt={s.rateUpdatedAt}
-                                        className="block text-[10px] text-slate-400"
+                                        className="block text-[10px] text-ink-400"
                                       />
                                     )}
                                   </p>
@@ -586,7 +586,7 @@ export function ScholarshipFinderClient() {
                             )}
 
                             {s.overview && (
-                              <p className="text-xs text-slate-600 mt-3 leading-relaxed">
+                              <p className="text-xs text-ink-600 mt-3 leading-relaxed">
                                 {s.overview}
                               </p>
                             )}
@@ -596,7 +596,7 @@ export function ScholarshipFinderClient() {
                                 {tags.map((tag) => (
                                   <span
                                     key={tag}
-                                    className="rounded-lg bg-indigo-50/70 border border-indigo-100 px-2 py-0.5 text-[10px] font-semibold text-indigo-800"
+                                    className="rounded-lg bg-amethyst-50/70 border border-amethyst-100 px-2 py-0.5 text-[10px] font-semibold text-amethyst-800"
                                   >
                                     {tag}
                                   </span>
@@ -605,7 +605,7 @@ export function ScholarshipFinderClient() {
                             )}
                             {!isProfileEmpty(effectiveProfile) && (
                               <div
-                                className={`mt-3 rounded-xl border p-2.5 text-[11px] ${match.eligible ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-rose-200 bg-rose-50 text-rose-700"}`}
+                                className={`mt-3 rounded-xl border p-2.5 text-[11px] ${match.eligible ? "border-sage-200 bg-sage-50 text-sage-800" : "border-copper-200 bg-copper-50 text-copper-700"}`}
                               >
                                 <p className="flex items-center gap-1.5 font-bold">
                                   {match.eligible ? (
@@ -625,8 +625,8 @@ export function ScholarshipFinderClient() {
                               </div>
                             )}
                             {s.eligibilityNote && (
-                              <p className="mt-2 text-[11px] text-slate-500 leading-relaxed">
-                                <strong className="text-slate-700">
+                              <p className="mt-2 text-[11px] text-ink-500 leading-relaxed">
+                                <strong className="text-ink-700">
                                   Eligibility:
                                 </strong>{" "}
                                 {s.eligibilityNote}
@@ -634,7 +634,7 @@ export function ScholarshipFinderClient() {
                             )}
                           </div>
 
-                          <div className="mt-5 pt-4 border-t border-slate-100 space-y-3 text-xs">
+                          <div className="mt-5 pt-4 border-t border-ink-100 space-y-3 text-xs">
                             <div className="flex items-center justify-between gap-3">
                               <span
                                 className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${STATUS_STYLES[status.status]}`}
@@ -647,12 +647,12 @@ export function ScholarshipFinderClient() {
                                     `Scholarship Application Assistance: ${s.name} (${scholarshipDestination(s)})`,
                                   )
                                 }
-                                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#102C57] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0c2242] transition shadow-2xs cursor-pointer"
+                                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#1D5A6C] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#103B47] transition shadow-2xs cursor-pointer"
                               >
                                 Get Application Help →
                               </button>
                             </div>
-                            <p className="text-[10px] text-slate-500">
+                            <p className="text-[10px] text-ink-500">
                               {s.lastVerifiedOn
                                 ? `Last checked ${formatDateOnly(s.lastVerifiedOn)}`
                                 : "Not yet checked"}
@@ -663,7 +663,7 @@ export function ScholarshipFinderClient() {
                                     href={s.websiteUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="font-semibold text-[#102C57] hover:underline"
+                                    className="font-semibold text-[#1D5A6C] hover:underline"
                                   >
                                     Official page
                                   </a>

@@ -19,7 +19,7 @@ export default function TermsOfServicePage() {
               <h1 className="font-display text-3xl font-bold text-[#1D5A6C] sm:text-4xl">
                 Terms of Service
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-ink-500">
                 Effective Date: September 2026 | AbroadRoute · Dnyanal Educon
                 Pvt. Ltd.
               </p>
@@ -39,7 +39,7 @@ export default function TermsOfServicePage() {
             </h2>
             <p>
               AbroadRoute provides discovery tools, rankings, tuition
-              calculators, and ✦ Route AI counseling assistance for
+              calculators, and Study Abroad AI Counsellor assistance for
               informational purposes. Admission cutoffs, currency exchange
               rates, and visa regulations are subject to change by respective
               universities and foreign governments.

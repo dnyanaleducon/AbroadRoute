@@ -16,7 +16,7 @@ export default function CostCalculatorPage() {
       <Header />
       <main className="flex-1 py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-8 text-center">
-          <h1 className="font-serif text-4xl font-extrabold text-[#103B47] sm:text-5xl">
+          <h1 className="font-display text-4xl font-extrabold text-[#103B47] sm:text-5xl">
             Study Abroad Cost of Living & Tuition Calculator
           </h1>
           <p className="mt-3 text-sm text-[#6B6B6B] max-w-2xl mx-auto">

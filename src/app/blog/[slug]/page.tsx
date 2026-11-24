@@ -146,7 +146,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <PortableText value={article.body as any} />
             </div>
           ) : (
-            <p className="text-sm text-slate-500">{show(null)}</p>
+            <p className="text-sm text-ink-500">{show(null)}</p>
           )}
 
           {/* Section 17 · Horizon Mark Signature */}
@@ -183,7 +183,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         </article>
 
         {/* Lead Capture Callout */}
-        <div className="mt-12 rounded-3xl bg-gradient-to-br from-[#103B47] via-[#1D5A6C] to-[#0B2830] p-8 text-[#FDFCF7] shadow-xl border border-[#1D5A6C]">
+        <div className="mt-12 rounded-3xl bg-gradient-to-br from-[#103B47] via-[#1D5A6C] to-[#103B47] p-8 text-[#FDFCF7] shadow-xl border border-[#1D5A6C]">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#EBC783]">

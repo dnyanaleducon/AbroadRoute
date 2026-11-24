@@ -61,7 +61,7 @@ export function FooterDestinationLinks() {
         <li key={country.id}>
           <Link
             href={`/study-in-${country.slug}`}
-            className="flex items-center gap-2 text-slate-400 hover:text-white transition"
+            className="flex items-center gap-2 text-ink-400 hover:text-white transition"
           >
             <CountryFlag code={country.code} name={country.name} size="sm" />
             <span>Study in {country.name}</span>
@@ -81,7 +81,7 @@ export function FooterProgramLinks() {
         <li key={program.id}>
           <Link
             href={`/programs/${program.slug}`}
-            className="text-slate-400 hover:text-white transition"
+            className="text-ink-400 hover:text-white transition"
           >
             {program.name}
           </Link>

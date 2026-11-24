@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import { LEAD_NOTICE } from "@/lib/consent/notices";
+import { consentMeta, submitLeadWithConsent } from "@/lib/consent/server";
 import {
   notify,
   sendInquiryConfirmation,
@@ -48,6 +50,14 @@ const leadSchema = z.object({
   intakeYear: z.string().optional(),
   // Set when the inquiry is made from a university's page
   universityId: z.string().uuid().optional(),
+  // The consent box (LEAD_NOTICE) must be ticked; the wording recorded is the server's copy
+  consent: z.literal(true, {
+    errorMap: () => ({ message: "Please accept the consent to continue." }),
+  }),
+  // The browser's id for this submission: a retry with the same id is not saved twice
+  submissionId: z.string().uuid().optional(),
+  // Which form sent it: a short kebab-case label such as "lead-modal"
+  formSource: z.string().regex(/^[a-z0-9-]{1,60}$/).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -55,11 +65,12 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const validated = leadSchema.parse(body);
 
-    // Attempt to store in Supabase PostgreSQL
-    let dbRecord = null;
+    // The lead and one consent event per purpose of the lead notice are saved in one
+    // database transaction (supabase/migrations/0041): both are stored or neither is.
+    let result: { lead_id: string; duplicate: boolean };
     try {
-      if (process.env.NEXT_PUBLIC_SUPABASE_URL && !process.env.NEXT_PUBLIC_SUPABASE_URL.includes("placeholder")) {
-        const payload = {
+      result = await submitLeadWithConsent(
+        {
           full_name: validated.fullName,
           email: validated.email,
           phone: validated.phone,
@@ -70,39 +81,27 @@ export async function POST(req: NextRequest) {
           budget_range_inr: validated.budgetRangeINR || null,
           intake_year: validated.intakeYear || null,
           status: "raw",
-          // Inquiry from a university page (columns from migration 0022)
+          // Inquiry from a university page
           ...(validated.universityId
             ? { university_id: validated.universityId, university_status: "new" }
             : {}),
-        };
-
-        let { data, error } = await supabaseAdmin.from("leads").insert([payload]).select();
-        // Before migration 0022 the university columns don't exist: keep the lead anyway
-        if (error && validated.universityId && /university_(id|status)/.test(error.message)) {
-          const { university_id: _u, university_status: _s, ...basePayload } = payload as any;
-          ({ data, error } = await supabaseAdmin.from("leads").insert([basePayload]).select());
-        }
-
-        // No fallback through the public key: leads are not publicly writable
-        if (error) {
-          console.error("Supabase admin insert error:", error);
-        } else if (data && data.length > 0) {
-          dbRecord = data[0];
-        }
-      }
-    } catch (dbErr) {
-      console.warn("Database storage exception:", dbErr);
-    }
-
-    // Don't tell the student we have their details when nothing was saved
-    if (!dbRecord) {
+          submission_id: validated.submissionId ?? crypto.randomUUID(),
+          form_source: validated.formSource ?? null,
+        },
+        LEAD_NOTICE,
+        // Lead forms do not verify the number
+        consentMeta(req, "none"),
+      );
+    } catch {
+      // Don't tell the student we have their details when nothing was saved
       return NextResponse.json(
         { error: "We couldn't save your request. Please try again in a moment." },
         { status: 500 },
       );
     }
 
-    if (validated.universityId && dbRecord.university_id) {
+    // A retry of a submission that was already saved: confirm it, don't notify again
+    if (validated.universityId && !result.duplicate) {
       await notifyUniversityInquiry(validated.universityId, validated).catch(
         (err) => console.error("Inquiry notifications failed:", err),
       );
@@ -111,8 +110,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       message: "Lead submitted successfully. An admission counsellor will reach out within 24 hours.",
-      lead: validated,
-      dbData: dbRecord,
+      leadId: result.lead_id,
+      duplicate: result.duplicate,
     });
   } catch (error) {
     if (error instanceof z.ZodError) {

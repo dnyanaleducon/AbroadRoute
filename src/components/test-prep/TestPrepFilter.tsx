@@ -75,18 +75,18 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           {/* Search Input */}
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by exam (IELTS, GRE, TOEFL), degree, or destination..."
-              className="w-full min-h-[44px] rounded-2xl border border-[#D9CFB8] bg-[#FDFCF7]/60 py-3 pl-10 pr-4 text-xs sm:text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#103B47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#103B47]/10"
+              className="w-full min-h-[44px] rounded-2xl border border-[#D9CFB8] bg-[#FDFCF7]/60 py-3 pl-10 pr-4 text-xs sm:text-sm text-ink-900 placeholder-ink-400 transition focus:border-[#103B47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#103B47]/10"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-ink-400 hover:text-ink-600 cursor-pointer"
               >
                 Clear
               </button>
@@ -95,13 +95,13 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
 
           {/* Country Dropdown Filter */}
           <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
-            <span className="text-xs font-semibold text-slate-500 whitespace-nowrap">
+            <span className="text-xs font-semibold text-ink-500 whitespace-nowrap">
               Destination:
             </span>
             <select
               value={selectedCountry}
               onChange={(e) => setSelectedCountry(e.target.value)}
-              className="min-w-0 flex-1 sm:flex-none min-h-[44px] rounded-2xl border border-[#D9CFB8] bg-[#FDFCF7]/60 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition focus:border-[#103B47] focus:bg-white focus:outline-none cursor-pointer"
+              className="min-w-0 flex-1 sm:flex-none min-h-[44px] rounded-2xl border border-[#D9CFB8] bg-[#FDFCF7]/60 px-3.5 py-2.5 text-xs font-semibold text-ink-700 transition focus:border-[#103B47] focus:bg-white focus:outline-none cursor-pointer"
             >
               <option value="ALL">
                 All Destinations ({allCountries.length})
@@ -117,7 +117,7 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
 
         {/* Category Pills */}
         <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#D9CFB8]/40 pt-4">
-          <span className="text-xs font-bold text-slate-400 mr-1 uppercase tracking-wider">
+          <span className="text-xs font-bold text-ink-400 mr-1 uppercase tracking-wider">
             Filter Category:
           </span>
 
@@ -126,13 +126,13 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
             className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
               selectedCategory === "ALL"
                 ? "bg-[#103B47] text-white shadow-2xs"
-                : "bg-[#FDFCF7] border border-[#D9CFB8] text-slate-700 hover:bg-white hover:border-slate-300"
+                : "bg-[#FDFCF7] border border-[#D9CFB8] text-ink-700 hover:bg-white hover:border-ink-300"
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
             <span>All Exams</span>
             <span
-              className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${selectedCategory === "ALL" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"}`}
+              className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${selectedCategory === "ALL" ? "bg-white/20 text-white" : "bg-ink-200 text-ink-600"}`}
             >
               {categoryCounts.ALL}
             </span>
@@ -143,13 +143,13 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
             className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
               selectedCategory === "English Proficiency"
                 ? "bg-[#103B47] text-white shadow-2xs"
-                : "bg-[#FDFCF7] border border-[#D9CFB8] text-slate-700 hover:bg-white hover:border-slate-300"
+                : "bg-[#FDFCF7] border border-[#D9CFB8] text-ink-700 hover:bg-white hover:border-ink-300"
             }`}
           >
-            <Globe2 className="h-3.5 w-3.5 text-sky-400" />
+            <Globe2 className="h-3.5 w-3.5 text-peacock-400" />
             <span>English Proficiency</span>
             <span
-              className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${selectedCategory === "English Proficiency" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"}`}
+              className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${selectedCategory === "English Proficiency" ? "bg-white/20 text-white" : "bg-ink-200 text-ink-600"}`}
             >
               {categoryCounts["English Proficiency"]}
             </span>
@@ -160,13 +160,13 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
             className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
               selectedCategory === "Graduate Admissions"
                 ? "bg-[#103B47] text-white shadow-2xs"
-                : "bg-[#FDFCF7] border border-[#D9CFB8] text-slate-700 hover:bg-white hover:border-slate-300"
+                : "bg-[#FDFCF7] border border-[#D9CFB8] text-ink-700 hover:bg-white hover:border-ink-300"
             }`}
           >
             <GraduationCap className="h-3.5 w-3.5 text-[#D89A3E]" />
             <span>Graduate & MBA</span>
             <span
-              className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${selectedCategory === "Graduate Admissions" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"}`}
+              className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${selectedCategory === "Graduate Admissions" ? "bg-white/20 text-white" : "bg-ink-200 text-ink-600"}`}
             >
               {categoryCounts["Graduate Admissions"]}
             </span>
@@ -176,7 +176,7 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
 
       {/* Results Header */}
       <div className="flex items-center justify-between">
-        <p className="text-xs font-semibold text-slate-500">
+        <p className="text-xs font-semibold text-ink-500">
           Showing{" "}
           <span className="font-bold text-[#103B47] font-mono">
             {filteredExams.length}
@@ -202,11 +202,11 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
       {/* Grid of Exams */}
       {filteredExams.length === 0 ? (
         <div className="rounded-3xl border border-[#D9CFB8] bg-white p-12 text-center shadow-2xs">
-          <BookOpen className="mx-auto h-10 w-10 text-slate-300" />
-          <h3 className="mt-3 text-base font-serif font-bold text-[#103B47]">
+          <BookOpen className="mx-auto h-10 w-10 text-ink-300" />
+          <h3 className="mt-3 text-base font-display font-bold text-[#103B47]">
             No matching exams found
           </h3>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-ink-500">
             Try loosening your search terms or resetting the destination filter.
           </p>
           <button
@@ -233,7 +233,7 @@ export function TestPrepFilter({ exams }: { exams: TestPrepExam[] }) {
 
 function ExamCard({ exam }: { exam: TestPrepExam }) {
   const badgeColors: Record<string, string> = {
-    "English Proficiency": "bg-sky-50 text-sky-800 border-sky-200",
+    "English Proficiency": "bg-peacock-50 text-peacock-800 border-peacock-200",
     "Graduate Admissions": "bg-[#D89A3E]/15 text-[#D89A3E] border-[#D89A3E]/30",
   };
   const categoryBadgeColor = badgeColors[exam.category];
@@ -249,7 +249,7 @@ function ExamCard({ exam }: { exam: TestPrepExam }) {
             {exam.category}
           </span>
           <span
-            className="text-[11px] font-medium text-slate-500 truncate"
+            className="text-[11px] font-medium text-ink-500 truncate"
             title={exam.conductingBody ?? undefined}
           >
             {show(exam.conductingBody)}
@@ -258,16 +258,16 @@ function ExamCard({ exam }: { exam: TestPrepExam }) {
 
         {/* Title */}
         <div className="mt-4">
-          <h3 className="text-xl font-serif font-bold tracking-tight text-[#103B47] group-hover:text-[#1D5A6C] transition">
+          <h3 className="text-xl font-display font-bold tracking-tight text-[#103B47] group-hover:text-[#1D5A6C] transition">
             {exam.name}
           </h3>
-          <p className="text-xs text-slate-500 mt-1 leading-snug">
+          <p className="text-xs text-ink-500 mt-1 leading-snug">
             {exam.fullName}
           </p>
         </div>
 
         {/* Tagline */}
-        <p className="mt-3 text-xs leading-relaxed text-slate-600 line-clamp-2">
+        <p className="mt-3 text-xs leading-relaxed text-ink-600 line-clamp-2">
           {show(exam.heroTagline)}
         </p>
 
@@ -277,22 +277,22 @@ function ExamCard({ exam }: { exam: TestPrepExam }) {
             <div className="flex items-start gap-2">
               <Banknote className="h-4 w-4 text-[#D89A3E] shrink-0 mt-0.5" />
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400">
                   Fee (INR)
                 </p>
-                <p className="font-bold font-mono text-slate-900">
+                <p className="font-bold font-mono text-ink-900">
                   {show(exam.feeINR)}
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-2">
-              <Clock className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" />
+              <Clock className="h-4 w-4 text-ink-500 shrink-0 mt-0.5" />
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400">
                   Duration
                 </p>
-                <p className="font-bold font-mono text-slate-900">
+                <p className="font-bold font-mono text-ink-900">
                   {show(exam.duration)}
                 </p>
               </div>
@@ -301,12 +301,12 @@ function ExamCard({ exam }: { exam: TestPrepExam }) {
 
           <div className="border-t border-[#D9CFB8]/40 pt-2 grid grid-cols-2 gap-3 text-xs">
             <div className="flex items-start gap-2">
-              <Award className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+              <Award className="h-4 w-4 text-sage-600 shrink-0 mt-0.5" />
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400">
                   Target Score
                 </p>
-                <p className="font-bold font-mono text-emerald-700 leading-tight">
+                <p className="font-bold font-mono text-sage-700 leading-tight">
                   {show(exam.targetCutoffIndianStudents)}
                 </p>
               </div>
@@ -315,10 +315,10 @@ function ExamCard({ exam }: { exam: TestPrepExam }) {
             <div className="flex items-start gap-2">
               <CheckCircle2 className="h-4 w-4 text-[#1D5A6C] shrink-0 mt-0.5" />
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400">
                   Validity
                 </p>
-                <p className="font-bold font-mono text-slate-900">
+                <p className="font-bold font-mono text-ink-900">
                   {show(exam.validityYears, (v) => (v === 99 ? "Lifetime" : `${v} Years`))}
                 </p>
               </div>
@@ -328,7 +328,7 @@ function ExamCard({ exam }: { exam: TestPrepExam }) {
 
         {/* Accepted Destinations Badges */}
         <div className="mt-4">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400 mb-1.5">
             Key Destinations:
           </p>
           <div className="flex flex-wrap gap-1">
@@ -361,7 +361,7 @@ function ExamCard({ exam }: { exam: TestPrepExam }) {
 
         <LeadTriggerButton
           country={exam.targetCountries[0]}
-          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-3.5 py-1.5 text-xs font-bold text-[#103B47] hover:bg-[#D89A3E] hover:text-slate-950 transition shadow-2xs cursor-pointer"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-3.5 py-1.5 text-xs font-bold text-[#103B47] hover:bg-[#D89A3E] hover:text-ink-950 transition shadow-2xs cursor-pointer"
         >
           Book Prep Advice
         </LeadTriggerButton>

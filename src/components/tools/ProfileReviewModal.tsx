@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { LeadConsentCheckbox } from "@/components/ui/ConsentText";
+import { LEAD_NOTICE, newSubmissionId } from "@/lib/consent/notices";
 import { X, CheckCircle, Loader2, ArrowRight } from "lucide-react";
 import { fetchLiveCountries, fetchLivePrograms } from "@/lib/supabase/dataFetchers";
 import { useAuth } from "@/lib/auth/AuthContext";
@@ -36,6 +38,9 @@ export function ProfileReviewModal({
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [consent, setConsent] = useState(false);
+  // One id per submission, kept across retries so the server never saves it twice
+  const submissionId = useRef("");
 
   useEffect(() => {
     fetchLiveCountries().then((c) => {
@@ -56,12 +61,21 @@ export function ProfileReviewModal({
       return;
     }
 
+    if (!consent) {
+      setErrorMsg("Please accept the consent to continue.");
+      return;
+    }
+
     setLoading(true);
+    submissionId.current ||= newSubmissionId();
     try {
       const res = await fetch("/api/leads/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          consent,
+          submissionId: submissionId.current,
+          formSource: "profile-review",
           fullName: user?.name || user?.email.split("@")[0] || "",
           email: user?.email ?? "",
           phone: finalPhone,
@@ -72,6 +86,7 @@ export function ProfileReviewModal({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Submission failed");
       setSubmitted(true);
+      submissionId.current = "";
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
@@ -80,7 +95,7 @@ export function ProfileReviewModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/70 p-4 backdrop-blur-xs">
       <div className="relative w-full max-w-md rounded-3xl border border-[#D9CFB8] bg-[#FDFCF7] p-6 shadow-2xl sm:p-8">
         <button
           type="button"
@@ -119,7 +134,7 @@ export function ProfileReviewModal({
             </div>
 
             {errorMsg && (
-              <div className="rounded-xl bg-red-50 p-2.5 font-medium text-red-700">{errorMsg}</div>
+              <div className="rounded-xl bg-copper-50 p-2.5 font-medium text-copper-700">{errorMsg}</div>
             )}
 
             <div>
@@ -170,10 +185,16 @@ export function ProfileReviewModal({
               </div>
             )}
 
+            <LeadConsentCheckbox
+              notice={LEAD_NOTICE}
+              checked={consent}
+              onChange={setConsent}
+            />
+
             <button
               type="submit"
               disabled={loading}
-              className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3 font-bold text-[#103B47] shadow-md hover:bg-[#c4872d] transition disabled:opacity-50 cursor-pointer"
+              className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3 font-bold text-[#103B47] shadow-md hover:bg-[#EBC783] transition disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
                 <>

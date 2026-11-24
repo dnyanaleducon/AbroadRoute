@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Compass,
   ChevronRight,
-  Sparkles,
 } from "lucide-react";
 import { fetchLivePrograms } from "@/lib/supabase/dataFetchers";
 import { Header } from "@/components/layout/Header";
@@ -32,17 +31,17 @@ export default async function ProgramsIndexPage() {
       <main className="flex-1 pb-16">
         {/* Breadcrumb Navigation */}
         <div className="border-b border-[#D9CFB8]/60 bg-[#FDFCF7] py-2.5">
-          <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-slate-500">
+          <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-ink-500">
             <Link href="/" className="hover:text-[#1D5A6C] transition">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
             <span className="text-[#103B47] font-bold">Programs</span>
           </div>
         </div>
 
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#154654] to-[#1D5A6C] text-white py-14 sm:py-20">
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#1D5A6C] to-[#1D5A6C] text-white py-14 sm:py-20">
           <div className="pointer-events-none absolute -top-24 left-1/2 -z-0 h-96 w-96 -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#D89A3E]/20 via-[#7C6BAE]/15 to-transparent blur-3xl" />
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center sm:text-left">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur-md shadow-inner">
@@ -56,7 +55,7 @@ export default async function ProgramsIndexPage() {
 
             <h1 className="mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#FDFCF7] leading-tight">
               Degree Tracks Tailored for{" "}
-              <span className="text-[#D89A3E] italic font-serif">
+              <span className="text-[#D89A3E] italic font-display font-medium">
                 Global Career Growth.
               </span>
             </h1>
@@ -76,7 +75,7 @@ export default async function ProgramsIndexPage() {
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#103B47]">
                 All Academic Streams & Degree Levels
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500 font-sans">
+              <p className="mt-1 text-xs sm:text-sm text-ink-500 font-sans">
                 Explore specialized tracks, global ROI scores, and eligible
                 countries.
               </p>
@@ -103,11 +102,11 @@ export default async function ProgramsIndexPage() {
                   <h3 className="mt-4 font-display text-lg font-bold text-[#103B47] group-hover:text-[#D89A3E] transition">
                     {program.name}
                   </h3>
-                  <span className="text-[11px] font-semibold text-slate-500 font-mono">
+                  <span className="text-[11px] font-semibold text-ink-500 font-mono">
                     {[program.level, program.duration].filter(Boolean).join(" • ") || <NotProvided />}
                   </span>
 
-                  <p className="mt-3 text-xs leading-relaxed text-slate-600 line-clamp-3 font-sans">
+                  <p className="mt-3 text-xs leading-relaxed text-ink-600 line-clamp-3 font-sans">
                     {show(program.summary)}
                   </p>
 
@@ -130,7 +129,7 @@ export default async function ProgramsIndexPage() {
 
                   {/* Top Destinations */}
                   <div className="mt-4 pt-3 border-t border-[#D9CFB8]/40">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-ink-400 font-mono">
                       Top Destinations:
                     </span>
                     <p className="mt-0.5 text-xs font-semibold text-[#1D5A6C] truncate font-sans">

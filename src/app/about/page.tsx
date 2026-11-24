@@ -31,7 +31,7 @@ export default async function AboutPage() {
       <Header />
       <main className="flex-1">
         {/* Editorial Hero */}
-        <section className="bg-gradient-to-b from-[#103B47] via-[#154654] to-[#1D5A6C] text-white py-20 sm:py-28 relative overflow-hidden">
+        <section className="bg-gradient-to-b from-[#103B47] via-[#1D5A6C] to-[#1D5A6C] text-white py-20 sm:py-28 relative overflow-hidden">
           <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-[#D89A3E]/15 blur-3xl" />
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 relative z-10">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#D89A3E]/40 bg-[#D89A3E]/15 px-4 py-1.5 text-xs font-bold text-[#EBC783]">
@@ -39,7 +39,7 @@ export default async function AboutPage() {
             </div>
             <h1 className="mt-6 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl text-[#FDFCF7] leading-[1.15]">
               The clearest route for <br />
-              <span className="italic font-serif text-[#D89A3E]">
+              <span className="italic text-[#D89A3E] font-display font-medium">
                 every ambition.
               </span>
             </h1>
@@ -69,7 +69,7 @@ export default async function AboutPage() {
                 pathway.”
               </blockquote>
 
-              <p className="mt-6 text-sm sm:text-base text-slate-700 leading-relaxed font-sans">
+              <p className="mt-6 text-sm sm:text-base text-ink-700 leading-relaxed font-sans">
                 AbroadRoute exists so those routes come into focus{" "}
                 <strong>before the counsellor calls</strong>. The word{" "}
                 <em>route</em> carries the promise in a single syllable: a path,
@@ -109,7 +109,7 @@ export default async function AboutPage() {
                 <h3 className="mt-4 font-display text-lg font-bold text-[#103B47]">
                   {withCount(stats.countries, "Global Destinations")}
                 </h3>
-                <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                   Comprehensive, verified admissions intelligence spanning the
                   Anchor Six destinations through accredited European and Asian
                   hubs.
@@ -123,7 +123,7 @@ export default async function AboutPage() {
                 <h3 className="mt-4 font-display text-lg font-bold text-[#103B47]">
                   Zero Sales Distortion
                 </h3>
-                <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                   Rankings based on QS/THE scores, actual living expenses, and
                   verified post-study work rights — never commercial commission
                   tiers.
@@ -135,9 +135,9 @@ export default async function AboutPage() {
                   <Award className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 font-display text-lg font-bold text-[#103B47]">
-                  ✦ Route AI Intelligence
+                  ✦ Study Abroad AI Counsellor
                 </h3>
-                <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                   Trained on verified visa circulars, NMC licensing regulations,
                   and official university cutoffs to give student-first
                   guidance.
@@ -154,7 +154,7 @@ export default async function AboutPage() {
                 <h2 className="mt-3 font-display text-3xl font-bold text-[#103B47]">
                   Four Audiences, One Honest Voice
                 </h2>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 font-sans">
+                <p className="mt-2 text-xs sm:text-sm text-ink-600 font-sans">
                   AbroadRoute serves four distinct stakeholders. Every page,
                   every product decision, and every tool lands credibly across
                   all of them without pandering to any.
@@ -175,7 +175,7 @@ export default async function AboutPage() {
                   <h3 className="mt-4 font-display text-xl font-bold text-[#103B47]">
                     Aspiring Students
                   </h3>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                  <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                     Class 12 pass-outs eyeing MBBS abroad, engineering graduates
                     targeting MS, and arts/commerce graduates exploring
                     master&apos;s degrees and EMBAs.
@@ -204,7 +204,7 @@ export default async function AboutPage() {
                   <h3 className="mt-4 font-display text-xl font-bold text-[#103B47]">
                     Parents and Families
                   </h3>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                  <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                     The primary financiers and emotional guardians. They
                     evaluate institutional safety, net education cost,
                     accreditation standards, and career safety nets.
@@ -233,7 +233,7 @@ export default async function AboutPage() {
                   <h3 className="mt-4 font-display text-xl font-bold text-[#103B47]">
                     Counselors & Consultants
                   </h3>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                  <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                     Independent educational advisors and school career guidance
                     cells using AbroadRoute as a verified reference catalog and
                     high-intent lead engine.
@@ -262,7 +262,7 @@ export default async function AboutPage() {
                   <h3 className="mt-4 font-display text-xl font-bold text-[#103B47]">
                     University Partners
                   </h3>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                  <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                     Platinum, Gold, and Silver tier institutions listing
                     verified degrees on AbroadRoute to attract serious,
                     academically qualified Indian applicants.
@@ -289,7 +289,7 @@ export default async function AboutPage() {
                 <h2 className="mt-3 font-display text-3xl font-bold text-[#103B47]">
                   Six Traits That Shape Everything
                 </h2>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 font-sans">
+                <p className="mt-2 text-xs sm:text-sm text-ink-600 font-sans">
                   The personality is our north star for every design decision,
                   every headline, and every product interaction. If a choice
                   does not carry these traits, it does not belong.
@@ -306,7 +306,7 @@ export default async function AboutPage() {
                     <h3 className="mt-2 font-display text-lg font-bold text-[#103B47]">
                       Authoritative
                     </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                    <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                       Verified data, cited sources, no invented rankings.
                       AbroadRoute is a trusted reference, not a rumour.
                     </p>
@@ -322,7 +322,7 @@ export default async function AboutPage() {
                     <h3 className="mt-2 font-display text-lg font-bold text-[#103B47]">
                       Transparent
                     </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                    <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                       Real fees, real visa timelines, zero hidden charges. No
                       paywalled truth or secret consultancy commissions.
                     </p>
@@ -338,7 +338,7 @@ export default async function AboutPage() {
                     <h3 className="mt-2 font-display text-lg font-bold text-[#103B47]">
                       Knowledgeable
                     </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                    <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                       Depth of program data, admission rules, visa realities,
                       and statutory regulations. Expertise worn lightly.
                     </p>
@@ -354,7 +354,7 @@ export default async function AboutPage() {
                     <h3 className="mt-2 font-display text-lg font-bold text-[#103B47]">
                       Approachable
                     </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                    <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                       Complex journeys translated into simple, student-first
                       next steps. ✦ Study Abroad AI Counsellor makes this literal.
                     </p>
@@ -370,7 +370,7 @@ export default async function AboutPage() {
                     <h3 className="mt-2 font-display text-lg font-bold text-[#103B47]">
                       Globally Rooted
                     </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                    <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                       Comfortable across cultures, while deeply respectful of
                       the Indian family context that shapes every education
                       decision.
@@ -387,7 +387,7 @@ export default async function AboutPage() {
                     <h3 className="mt-2 font-display text-lg font-bold text-[#103B47]">
                       Elegant
                     </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                    <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                       Editorial in look, unhurried in tone. A premium feel that
                       signals the uncompromising quality of guidance.
                     </p>
@@ -405,7 +405,7 @@ export default async function AboutPage() {
                 <h2 className="mt-3 font-display text-3xl font-bold text-[#103B47]">
                   Four Things AbroadRoute Always Says
                 </h2>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 font-sans">
+                <p className="mt-2 text-xs sm:text-sm text-ink-600 font-sans">
                   Every campaign, page, and publication leans on one of these
                   four pillars. Together they cover the emotional and rational
                   spectrum of the study abroad decision.
@@ -420,14 +420,14 @@ export default async function AboutPage() {
                       <span className="font-mono text-xs font-bold text-[#D89A3E]">
                         01
                       </span>
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-ink-400">
                         Rational
                       </span>
                     </div>
                     <h3 className="mt-3 font-display text-xl font-bold text-[#103B47]">
                       Clarity Over Cleverness
                     </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                    <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                       Complex admission rules, visa timelines, and cost
                       comparisons made legible. AbroadRoute wins by being the
                       clearest source, not the loudest.
@@ -446,14 +446,14 @@ export default async function AboutPage() {
                       <span className="font-mono text-xs font-bold text-[#D89A3E]">
                         02
                       </span>
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-ink-400">
                         Emotional
                       </span>
                     </div>
                     <h3 className="mt-3 font-display text-xl font-bold text-[#103B47]">
                       The Family in the Room
                     </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                    <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                       AbroadRoute never speaks to students as if their parents
                       were not part of the conversation. Content addresses both,
                       sometimes together, sometimes apart.
@@ -472,14 +472,14 @@ export default async function AboutPage() {
                       <span className="font-mono text-xs font-bold text-[#D89A3E]">
                         03
                       </span>
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-ink-400">
                         Cultural
                       </span>
                     </div>
                     <h3 className="mt-3 font-display text-xl font-bold text-[#103B47]">
                       Rooted, Then Global
                     </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                    <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                       AbroadRoute starts with the Indian context: NEET scores,
                       CBSE streams, budget in rupees, family location. Then it
                       opens the world.
@@ -498,14 +498,14 @@ export default async function AboutPage() {
                       <span className="font-mono text-xs font-bold text-[#D89A3E]">
                         04
                       </span>
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-ink-400">
                         Ethical
                       </span>
                     </div>
                     <h3 className="mt-3 font-display text-xl font-bold text-[#103B47]">
                       Zero Bias, Zero Gatekeeping
                     </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-sans">
+                    <p className="mt-2 text-xs text-ink-600 leading-relaxed font-sans">
                       Information is free, tools are open, AI counsel is
                       available 24/7. AbroadRoute does not hide the good stuff
                       behind a lead form.
@@ -524,7 +524,7 @@ export default async function AboutPage() {
               <h2 className="font-display text-2xl font-bold text-[#103B47]">
                 Corporate Mandate & Governance
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600 font-sans">
+              <p className="mt-4 text-sm leading-relaxed text-ink-600 font-sans">
                 {settings.company_name && (
                   <>
                     AbroadRoute is wholly owned and operated by{" "}

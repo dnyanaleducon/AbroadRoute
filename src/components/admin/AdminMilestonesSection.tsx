@@ -29,8 +29,8 @@ interface AdminMilestonesSectionProps {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-[#102C57] focus:outline-none focus:ring-1 focus:ring-[#102C57]";
-const labelClass = "block text-xs font-bold text-slate-700 mb-1";
+  "w-full rounded-xl border border-ink-200 px-3.5 py-2.5 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]";
+const labelClass = "block text-xs font-bold text-ink-700 mb-1";
 
 // Form fields as typed; empty string = not set / all
 interface MilestoneForm {
@@ -210,17 +210,17 @@ export function AdminMilestonesSection({
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+    <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-100 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50 text-amethyst-700">
             <ListChecks className="h-4 w-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-900">
+            <h3 className="text-sm font-bold text-ink-900">
               Countdown Milestones
             </h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-ink-500">
               {university ? (
                 <>
                   Steps students see under your deadlines in the Deadline
@@ -246,7 +246,7 @@ export function AdminMilestonesSection({
             setEditingId(null);
             setForm(emptyForm());
           }}
-          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#102C57] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0c2244] cursor-pointer shrink-0"
+          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] cursor-pointer shrink-0"
         >
           <Plus className="h-4 w-4" />
           Add Milestone
@@ -257,8 +257,8 @@ export function AdminMilestonesSection({
         <div
           className={`mb-4 flex items-start justify-between gap-3 rounded-2xl border p-4 text-xs font-semibold ${
             statusMessage.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-700"
+              ? "border-sage-200 bg-sage-50 text-sage-800"
+              : "border-copper-200 bg-copper-50 text-copper-700"
           }`}
         >
           <div className="flex items-start gap-2">
@@ -271,7 +271,7 @@ export function AdminMilestonesSection({
           </div>
           <button
             onClick={() => setStatusMessage(null)}
-            className="text-slate-400 hover:text-slate-600"
+            className="text-ink-400 hover:text-ink-600"
           >
             <X className="h-4 w-4" />
           </button>
@@ -279,18 +279,18 @@ export function AdminMilestonesSection({
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500">
+        <div className="flex items-center justify-center gap-2 py-12 text-xs text-ink-500">
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading milestones…
         </div>
       ) : milestones.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 py-12 text-center text-xs text-slate-500">
+        <div className="rounded-2xl border border-dashed border-ink-200 bg-ink-50 py-12 text-center text-xs text-ink-500">
           No milestones added yet.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200">
+        <div className="overflow-x-auto rounded-2xl border border-ink-200">
           <table className="w-full text-xs">
-            <thead className="bg-slate-50 text-slate-500">
+            <thead className="bg-ink-50 text-ink-500">
               <tr>
                 <th className="px-3.5 py-2.5 text-left font-bold">
                   Applies to
@@ -300,22 +300,22 @@ export function AdminMilestonesSection({
                 <th className="px-3.5 py-2.5 text-right font-bold">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-ink-100">
               {milestones.map((m) => (
                 <tr key={m.id} className={m.isActive ? "" : "opacity-50"}>
-                  <td className="px-3.5 py-3 whitespace-nowrap text-slate-600">
+                  <td className="px-3.5 py-3 whitespace-nowrap text-ink-600">
                     {scopeLabel(m)}
                     {m.isActive ? "" : " · Hidden"}
                   </td>
-                  <td className="px-3.5 py-3 whitespace-nowrap font-bold text-slate-900">
+                  <td className="px-3.5 py-3 whitespace-nowrap font-bold text-ink-900">
                     {milestoneOffsetLabel(m.daysBefore)}
                   </td>
                   <td className="px-3.5 py-3">
-                    <div className="font-semibold text-slate-900">
+                    <div className="font-semibold text-ink-900">
                       {m.title}
                     </div>
                     {m.actionLabel && (
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-[11px] text-ink-500">
                         {m.actionLabel}
                       </div>
                     )}
@@ -333,14 +333,14 @@ export function AdminMilestonesSection({
                               setEditingId(m.id);
                               setForm(toForm(m));
                             }}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#102C57] cursor-pointer"
+                            className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 hover:text-[#1D5A6C] cursor-pointer"
                             aria-label="Edit milestone"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                           </button>
                           <button
                             onClick={() => handleDelete(m)}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                            className="rounded-lg p-1.5 text-ink-400 hover:bg-copper-50 hover:text-copper-600 cursor-pointer"
                             aria-label="Delete milestone"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -358,22 +358,22 @@ export function AdminMilestonesSection({
 
       {form && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/60 p-4"
           onClick={closeForm}
         >
           <form
             onSubmit={handleSave}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-ink-200 bg-white p-6 shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
-              <h3 className="text-sm font-bold text-slate-900">
+            <div className="flex items-center justify-between border-b border-ink-100 pb-4 mb-5">
+              <h3 className="text-sm font-bold text-ink-900">
                 {editingId ? "Edit Milestone" : "Add Milestone"}
               </h3>
               <button
                 type="button"
                 onClick={closeForm}
-                className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="text-ink-400 hover:text-ink-600 cursor-pointer"
                 aria-label="Close"
               >
                 <X className="h-4 w-4" />
@@ -424,7 +424,7 @@ export function AdminMilestonesSection({
               </div>
               <div>
                 <label className={labelClass}>
-                  Days Before Deadline <span className="text-rose-500">*</span>
+                  Days Before Deadline <span className="text-copper-500">*</span>
                 </label>
                 <input
                   required
@@ -449,7 +449,7 @@ export function AdminMilestonesSection({
               </div>
               <div className="sm:col-span-2">
                 <label className={labelClass}>
-                  Title <span className="text-rose-500">*</span>
+                  Title <span className="text-copper-500">*</span>
                 </label>
                 <input
                   required
@@ -470,24 +470,24 @@ export function AdminMilestonesSection({
                   className={inputClass}
                 />
               </div>
-              <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs font-semibold text-ink-700 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.isActive}
                   onChange={(e) => updateForm("isActive", e.target.checked)}
-                  className="h-3.5 w-3.5 accent-[#102C57]"
+                  className="h-3.5 w-3.5 accent-[#1D5A6C]"
                 />
                 Show on the public tracker
               </label>
               {!university && (
-                <label className="flex items-center gap-2 text-xs font-semibold text-rose-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-copper-700 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.adminLocked}
                     onChange={(e) =>
                       updateForm("adminLocked", e.target.checked)
                     }
-                    className="h-3.5 w-3.5 accent-rose-600"
+                    className="h-3.5 w-3.5 accent-copper-600"
                   />
                   Admin override: lock so the university can&apos;t edit or
                   delete this milestone
@@ -495,18 +495,18 @@ export function AdminMilestonesSection({
               )}
             </div>
 
-            <div className="mt-6 flex items-center justify-end gap-2 border-t border-slate-100 pt-4">
+            <div className="mt-6 flex items-center justify-end gap-2 border-t border-ink-100 pt-4">
               <button
                 type="button"
                 onClick={closeForm}
-                className="rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                className="rounded-xl border border-ink-200 px-4 py-2.5 text-xs font-bold text-ink-600 hover:bg-ink-50 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="flex items-center gap-1.5 rounded-xl bg-[#102C57] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0c2244] disabled:opacity-60 cursor-pointer"
+                className="flex items-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] disabled:opacity-60 cursor-pointer"
               >
                 {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 {editingId ? "Save Changes" : "Add Milestone"}

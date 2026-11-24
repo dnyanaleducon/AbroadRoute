@@ -248,22 +248,22 @@ function EditUniversityForm({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/70 p-4 backdrop-blur-xs">
+      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-ink-200 bg-white p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="flex items-center justify-between border-b border-ink-100 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-[#102C57]">
-              <Building2 className="h-5 w-5 text-[#EA5C2B]" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amethyst-50 text-[#1D5A6C]">
+              <Building2 className="h-5 w-5 text-[#D89A3E]" />
             </div>
             <div>
-              <h2 className="text-base font-black text-[#102C57]">Edit University Details</h2>
-              <p className="text-[11px] text-slate-500">Changes are saved to the database. Empty fields are left unchanged.</p>
+              <h2 className="text-base font-black text-[#1D5A6C]">Edit University Details</h2>
+              <p className="text-[11px] text-ink-500">Changes are saved to the database. Empty fields are left unchanged.</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
+            className="rounded-full p-1.5 text-ink-400 hover:bg-ink-100 hover:text-ink-600 transition"
           >
             <X className="h-4 w-4" />
           </button>
@@ -271,14 +271,14 @@ function EditUniversityForm({
 
         {/* Notices */}
         {successMessage && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-bold text-emerald-800">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+          <div className="mt-4 flex items-center gap-2 rounded-xl bg-sage-50 border border-sage-200 p-3 text-xs font-bold text-sage-800">
+            <CheckCircle2 className="h-4 w-4 text-sage-600" />
             <span>{successMessage}</span>
           </div>
         )}
         {errorMessage && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-bold text-rose-800">
-            <AlertCircle className="h-4 w-4 text-rose-600" />
+          <div className="mt-4 flex items-center gap-2 rounded-xl bg-copper-50 border border-copper-200 p-3 text-xs font-bold text-copper-800">
+            <AlertCircle className="h-4 w-4 text-copper-600" />
             <span>{errorMessage}</span>
           </div>
         )}
@@ -286,24 +286,24 @@ function EditUniversityForm({
         {/* Form */}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4 text-xs">
           <div>
-            <label className="block font-bold text-slate-700 mb-1">University Name</label>
+            <label className="block font-bold text-ink-700 mb-1">University Name</label>
             <input
               type="text"
               required
               value={formData.name}
               onChange={(e) => handleChange("name", e.target.value)}
-              className="w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-900 font-semibold focus:border-[#102C57] focus:outline-none"
+              className="w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-900 font-semibold focus:border-[#1D5A6C] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">City</label>
+              <label className="block font-bold text-ink-700 mb-1">City</label>
               <select
                 required
                 value={formData.cityId ?? ""}
                 onChange={(e) => handleChange("cityId", e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2 px-3 text-slate-900 font-medium focus:border-[#102C57] focus:outline-none"
+                className="w-full rounded-xl border border-ink-200 bg-white py-2 px-3 text-ink-900 font-medium focus:border-[#1D5A6C] focus:outline-none"
               >
                 <option value="">Select city</option>
                 {/* Keep a stored value that isn't in the list yet visible */}
@@ -318,27 +318,27 @@ function EditUniversityForm({
                 ))}
               </select>
               {countryCities.length === 0 && (
-                <p className="mt-1 text-[10px] text-slate-400">
+                <p className="mt-1 text-[10px] text-ink-400">
                   No cities added for this country yet.
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Country</label>
+              <label className="block font-bold text-ink-700 mb-1">Country</label>
               <input
                 type="text"
                 required
                 value={formData.country ?? ""}
                 readOnly
-                className="w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-900 font-medium focus:border-[#102C57] focus:outline-none"
+                className="w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-900 font-medium focus:border-[#1D5A6C] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">QS Global Rank</label>
+              <label className="block font-bold text-ink-700 mb-1">QS Global Rank</label>
               <input
                 type="number"
                 value={formData.rankingGlobal || ""}
@@ -348,25 +348,25 @@ function EditUniversityForm({
                     e.target.value === "" ? undefined : Number(e.target.value),
                   )
                 }
-                className="w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-900 font-medium focus:border-[#102C57] focus:outline-none"
+                className="w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-900 font-medium focus:border-[#1D5A6C] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Tuition Fee Range (INR)</label>
+              <label className="block font-bold text-ink-700 mb-1">Tuition Fee Range (INR)</label>
               <input
                 type="text"
                 value={formData.tuitionFeeRangeINR || ""}
                 onChange={(e) => handleChange("tuitionFeeRangeINR", e.target.value)}
                 placeholder="e.g. ₹15 - 30 Lakhs / yr"
-                className="w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-900 font-medium focus:border-[#102C57] focus:outline-none"
+                className="w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-900 font-medium focus:border-[#1D5A6C] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Min IELTS Score</label>
+              <label className="block font-bold text-ink-700 mb-1">Min IELTS Score</label>
               <input
                 type="number"
                 step="0.5"
@@ -377,12 +377,12 @@ function EditUniversityForm({
                     e.target.value === "" ? undefined : parseFloat(e.target.value),
                   )
                 }
-                className="w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-900 font-medium focus:border-[#102C57] focus:outline-none"
+                className="w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-900 font-medium focus:border-[#1D5A6C] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Acceptance Rate %</label>
+              <label className="block font-bold text-ink-700 mb-1">Acceptance Rate %</label>
               <input
                 type="number"
                 value={formData.acceptanceRate || ""}
@@ -392,12 +392,12 @@ function EditUniversityForm({
                     e.target.value === "" ? undefined : Number(e.target.value),
                   )
                 }
-                className="w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-900 font-medium focus:border-[#102C57] focus:outline-none"
+                className="w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-900 font-medium focus:border-[#1D5A6C] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Work Visa (Months)</label>
+              <label className="block font-bold text-ink-700 mb-1">Work Visa (Months)</label>
               <input
                 type="number"
                 value={formData.postStudyWorkMonths || ""}
@@ -407,20 +407,20 @@ function EditUniversityForm({
                     e.target.value === "" ? undefined : Number(e.target.value),
                   )
                 }
-                className="w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-900 font-medium focus:border-[#102C57] focus:outline-none"
+                className="w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-900 font-medium focus:border-[#1D5A6C] focus:outline-none"
               />
             </div>
           </div>
 
           {/* Logo & Banner */}
-          <div className="border-t border-slate-100 pt-4">
-            <label className="block font-bold text-slate-700">Images</label>
-            <p className="mt-0.5 mb-2 text-[11px] text-slate-500">
+          <div className="border-t border-ink-100 pt-4">
+            <label className="block font-bold text-ink-700">Images</label>
+            <p className="mt-0.5 mb-2 text-[11px] text-ink-500">
               Shown on the university profile page. Images save as soon as they
               are uploaded or removed.
             </p>
             {!canAssignPrograms ? (
-              <p className="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] font-semibold text-amber-800">
+              <p className="rounded-xl bg-gold-50 border border-gold-200 p-2.5 text-[11px] font-semibold text-gold-800">
                 This university is not in the database yet, so images cannot be uploaded.
               </p>
             ) : (
@@ -442,16 +442,16 @@ function EditUniversityForm({
           </div>
 
           {/* Admission Requirements (Eligibility Checker) */}
-          <div className="border-t border-slate-100 pt-4">
-            <label className="block font-bold text-slate-700">Admission Requirements</label>
-            <p className="mt-0.5 mb-2 text-[11px] text-slate-500">
+          <div className="border-t border-ink-100 pt-4">
+            <label className="block font-bold text-ink-700">Admission Requirements</label>
+            <p className="mt-0.5 mb-2 text-[11px] text-ink-500">
               Used by the Eligibility Checker. Leave a number empty if the
               university does not state it.
             </p>
             <div className="grid grid-cols-3 gap-3">
               {NUMBER_REQUIREMENTS.map(({ field, label, step, placeholder }) => (
                 <div key={field}>
-                  <label className="block font-bold text-slate-700 mb-1">{label}</label>
+                  <label className="block font-bold text-ink-700 mb-1">{label}</label>
                   <input
                     type="number"
                     min={0}
@@ -464,7 +464,7 @@ function EditUniversityForm({
                         e.target.value === "" ? undefined : Number(e.target.value),
                       )
                     }
-                    className="w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-900 font-medium focus:border-[#102C57] focus:outline-none"
+                    className="w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-900 font-medium focus:border-[#1D5A6C] focus:outline-none"
                   />
                 </div>
               ))}
@@ -473,13 +473,13 @@ function EditUniversityForm({
               {BOOLEAN_REQUIREMENTS.map(({ field, label }) => (
                 <label
                   key={field}
-                  className="flex cursor-pointer items-center gap-2 font-semibold text-slate-800"
+                  className="flex cursor-pointer items-center gap-2 font-semibold text-ink-800"
                 >
                   <input
                     type="checkbox"
                     checked={formData[field] === true}
                     onChange={(e) => handleChange(field, e.target.checked)}
-                    className="h-3.5 w-3.5 accent-[#102C57]"
+                    className="h-3.5 w-3.5 accent-[#1D5A6C]"
                   />
                   <span>{label}</span>
                 </label>
@@ -487,7 +487,7 @@ function EditUniversityForm({
             </div>
             <div className="mt-3 grid grid-cols-3 gap-3">
               <div className="col-span-2">
-                <label className="block font-bold text-slate-700 mb-1">Source URL</label>
+                <label className="block font-bold text-ink-700 mb-1">Source URL</label>
                 <input
                   type="url"
                   value={formData.requirementsSourceUrl || ""}
@@ -495,35 +495,35 @@ function EditUniversityForm({
                   onChange={(e) =>
                     handleChange("requirementsSourceUrl", e.target.value || undefined)
                   }
-                  className="w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-900 font-medium focus:border-[#102C57] focus:outline-none"
+                  className="w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-900 font-medium focus:border-[#1D5A6C] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Verified On</label>
+                <label className="block font-bold text-ink-700 mb-1">Verified On</label>
                 <input
                   type="date"
                   value={formData.requirementsVerifiedOn || ""}
                   onChange={(e) =>
                     handleChange("requirementsVerifiedOn", e.target.value || undefined)
                   }
-                  className="w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-900 font-medium focus:border-[#102C57] focus:outline-none"
+                  className="w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-900 font-medium focus:border-[#1D5A6C] focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
           {/* Programs Offered */}
-          <div className="border-t border-slate-100 pt-4">
-            <label className="block font-bold text-slate-700">Programs Offered</label>
-            <p className="mt-0.5 mb-2 text-[11px] text-slate-500">
+          <div className="border-t border-ink-100 pt-4">
+            <label className="block font-bold text-ink-700">Programs Offered</label>
+            <p className="mt-0.5 mb-2 text-[11px] text-ink-500">
               Leave fee or duration empty to use the program&apos;s default.
             </p>
             {!canAssignPrograms ? (
-              <p className="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] font-semibold text-amber-800">
+              <p className="rounded-xl bg-gold-50 border border-gold-200 p-2.5 text-[11px] font-semibold text-gold-800">
                 This university is not in the database yet, so programs cannot be assigned.
               </p>
             ) : allPrograms.length === 0 ? (
-              <p className="text-[11px] text-slate-500">Loading programs…</p>
+              <p className="text-[11px] text-ink-500">Loading programs…</p>
             ) : (
               <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
                 {allPrograms.map((program) => {
@@ -532,15 +532,15 @@ function EditUniversityForm({
                     <div
                       key={program.id}
                       className={`rounded-xl border p-2.5 ${
-                        row ? "border-[#102C57]/30 bg-indigo-50/40" : "border-slate-200"
+                        row ? "border-[#1D5A6C]/30 bg-amethyst-50/40" : "border-ink-200"
                       }`}
                     >
-                      <label className="flex cursor-pointer items-center gap-2 font-semibold text-slate-800">
+                      <label className="flex cursor-pointer items-center gap-2 font-semibold text-ink-800">
                         <input
                           type="checkbox"
                           checked={!!row}
                           onChange={(e) => toggleProgram(program.slug, e.target.checked)}
-                          className="h-3.5 w-3.5 accent-[#102C57]"
+                          className="h-3.5 w-3.5 accent-[#1D5A6C]"
                         />
                         <span>{program.name}</span>
                       </label>
@@ -559,7 +559,7 @@ function EditUniversityForm({
                                 : "Yearly fee ₹ (e.g. 1500000)"
                             }
                             aria-label={`${program.name} yearly fee in INR`}
-                            className="w-full rounded-lg border border-slate-200 py-1.5 px-2.5 text-slate-900 focus:border-[#102C57] focus:outline-none"
+                            className="w-full rounded-lg border border-ink-200 py-1.5 px-2.5 text-ink-900 focus:border-[#1D5A6C] focus:outline-none"
                           />
                           <input
                             type="text"
@@ -569,7 +569,7 @@ function EditUniversityForm({
                             }
                             placeholder={`Duration (default ${program.duration})`}
                             aria-label={`${program.name} duration`}
-                            className="w-full rounded-lg border border-slate-200 py-1.5 px-2.5 text-slate-900 focus:border-[#102C57] focus:outline-none"
+                            className="w-full rounded-lg border border-ink-200 py-1.5 px-2.5 text-ink-900 focus:border-[#1D5A6C] focus:outline-none"
                           />
                         </div>
                       )}
@@ -583,11 +583,11 @@ function EditUniversityForm({
           {/* Who entered each field, and admin overrides */}
           <UniversityFieldSourcesPanel slug={university.slug} />
 
-          <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+          <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-ink-100">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-200 px-4 py-2 font-bold text-slate-600 hover:bg-slate-50 transition"
+              className="rounded-xl border border-ink-200 px-4 py-2 font-bold text-ink-600 hover:bg-ink-50 transition"
             >
               Cancel
             </button>
@@ -595,16 +595,16 @@ function EditUniversityForm({
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-1.5 rounded-xl bg-[#102C57] px-5 py-2 font-bold text-white hover:bg-[#0c2242] transition disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-xl bg-[#1D5A6C] px-5 py-2 font-bold text-white hover:bg-[#103B47] transition disabled:opacity-50"
             >
               {saving ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#EA5C2B]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D89A3E]" />
                   <span>Saving...</span>
                 </>
               ) : (
                 <>
-                  <Save className="h-3.5 w-3.5 text-[#EA5C2B]" />
+                  <Save className="h-3.5 w-3.5 text-[#D89A3E]" />
                   <span>Save</span>
                 </>
               )}

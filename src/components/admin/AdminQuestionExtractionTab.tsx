@@ -38,19 +38,19 @@ interface Props {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-[#102C57] focus:outline-none focus:ring-1 focus:ring-[#102C57]";
-const labelClass = "block text-xs font-bold text-slate-700 mb-1";
+  "w-full rounded-xl border border-ink-200 px-3.5 py-2.5 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]";
+const labelClass = "block text-xs font-bold text-ink-700 mb-1";
 
 const STATUS_STYLES: Record<QuestionStatus, string> = {
-  draft: "bg-slate-100 text-slate-700",
-  approved: "bg-emerald-100 text-emerald-800",
-  rejected: "bg-rose-100 text-rose-700",
+  draft: "bg-ink-100 text-ink-700",
+  approved: "bg-sage-100 text-sage-800",
+  rejected: "bg-copper-100 text-copper-700",
 };
 
 const RUN_STATUS_STYLES: Record<ExtractionRun["status"], string> = {
-  running: "bg-amber-100 text-amber-800",
-  completed: "bg-emerald-100 text-emerald-800",
-  failed: "bg-rose-100 text-rose-700",
+  running: "bg-gold-100 text-gold-800",
+  completed: "bg-sage-100 text-sage-800",
+  failed: "bg-copper-100 text-copper-700",
 };
 
 interface Filters {
@@ -397,8 +397,8 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
         <div
           className={`flex items-start justify-between gap-3 rounded-2xl border p-4 text-xs font-semibold ${
             statusMessage.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-700"
+              ? "border-sage-200 bg-sage-50 text-sage-800"
+              : "border-copper-200 bg-copper-50 text-copper-700"
           }`}
         >
           <div className="flex items-start gap-2">
@@ -409,7 +409,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
             )}
             <span>{statusMessage.text}</span>
           </div>
-          <button onClick={() => setStatusMessage(null)} className="text-slate-400 hover:text-slate-600">
+          <button onClick={() => setStatusMessage(null)} className="text-ink-400 hover:text-ink-600">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -417,14 +417,14 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Extraction setup */}
-        <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4 mb-5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+        <div className="lg:col-span-7 rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+          <div className="flex items-center gap-2.5 border-b border-ink-100 pb-4 mb-5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50 text-amethyst-700">
               <Wand2 className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Extract Q&amp;A from Materials with AI</h3>
-              <p className="text-[11px] text-slate-500">
+              <h3 className="text-sm font-bold text-ink-900">Extract Q&amp;A from Materials with AI</h3>
+              <p className="text-[11px] text-ink-500">
                 Choose source materials, adjust the prompt, and the AI saves questions with answers as drafts for review.
               </p>
             </div>
@@ -443,7 +443,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
 
             <div>
               <div className="mb-1 flex items-center justify-between">
-                <label className="text-xs font-bold text-slate-700">
+                <label className="text-xs font-bold text-ink-700">
                   2. Select materials ({selectedMaterials.length}/{candidateMaterials.length})
                 </label>
                 {candidateMaterials.length > 0 && (
@@ -456,15 +456,15 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                           : new Set(candidateMaterials.map((b) => b.id)),
                       )
                     }
-                    className="text-[11px] font-bold text-[#102C57] hover:underline"
+                    className="text-[11px] font-bold text-[#1D5A6C] hover:underline"
                   >
                     {selectedMaterials.length === candidateMaterials.length ? "Clear" : "Select all"}
                   </button>
                 )}
               </div>
-              <div className="max-h-56 space-y-1.5 overflow-y-auto rounded-2xl border border-slate-200 p-2">
+              <div className="max-h-56 space-y-1.5 overflow-y-auto rounded-2xl border border-ink-200 p-2">
                 {candidateMaterials.length === 0 ? (
-                  <p className="py-6 text-center text-[11px] text-slate-500">
+                  <p className="py-6 text-center text-[11px] text-ink-500">
                     No materials with extracted text match these filters. Upload materials in the Study Data tab.
                   </p>
                 ) : (
@@ -472,7 +472,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                     <label
                       key={b.id}
                       className={`flex cursor-pointer items-start gap-2.5 rounded-xl px-3 py-2 ${
-                        selectedMaterialIds.has(b.id) ? "bg-indigo-50" : "hover:bg-slate-50"
+                        selectedMaterialIds.has(b.id) ? "bg-amethyst-50" : "hover:bg-ink-50"
                       }`}
                     >
                       <input
@@ -486,11 +486,11 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                             return next;
                           })
                         }
-                        className="mt-0.5 accent-[#102C57]"
+                        className="mt-0.5 accent-[#1D5A6C]"
                       />
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-bold text-slate-900">{b.title}</p>
-                        <p className="text-[10px] text-slate-500">
+                        <p className="truncate text-xs font-bold text-ink-900">{b.title}</p>
+                        <p className="text-[10px] text-ink-500">
                           {b.pages_processed}
                           {b.page_count && b.page_count !== b.pages_processed ? ` of ${b.page_count}` : ""} pages
                           extracted
@@ -506,14 +506,14 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className={labelClass}>3. Mode</label>
-                <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+                <div className="grid grid-cols-2 gap-1 rounded-xl bg-ink-100 p-1">
                   {(["extract", "generate"] as ExtractionMode[]).map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => handleModeChange(m)}
                       className={`rounded-lg py-1.5 text-[11px] font-bold ${
-                        mode === m ? "bg-white text-[#102C57] shadow-xs" : "text-slate-500"
+                        mode === m ? "bg-white text-[#1D5A6C] shadow-xs" : "text-ink-500"
                       }`}
                     >
                       {m === "extract" ? "Extract existing" : "Generate new"}
@@ -531,9 +531,9 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                     onChange={(e) => setPageFrom(e.target.value)}
                     disabled={selectedMaterials.length !== 1}
                     placeholder="From"
-                    className={`${inputClass} disabled:bg-slate-50`}
+                    className={`${inputClass} disabled:bg-ink-50`}
                   />
-                  <span className="text-xs text-slate-400">–</span>
+                  <span className="text-xs text-ink-400">–</span>
                   <input
                     type="number"
                     min={1}
@@ -541,7 +541,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                     onChange={(e) => setPageTo(e.target.value)}
                     disabled={selectedMaterials.length !== 1}
                     placeholder="To"
-                    className={`${inputClass} disabled:bg-slate-50`}
+                    className={`${inputClass} disabled:bg-ink-50`}
                   />
                 </div>
               </div>
@@ -549,12 +549,12 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
 
             <div>
               <div className="mb-1 flex items-center justify-between">
-                <label className="text-xs font-bold text-slate-700">4. Prompt</label>
+                <label className="text-xs font-bold text-ink-700">4. Prompt</label>
                 {prompt.trim() !== DEFAULT_PROMPTS[mode].trim() && (
                   <button
                     type="button"
                     onClick={() => setPrompt(DEFAULT_PROMPTS[mode])}
-                    className="flex items-center gap-1 text-[11px] font-bold text-[#102C57] hover:underline"
+                    className="flex items-center gap-1 text-[11px] font-bold text-[#1D5A6C] hover:underline"
                   >
                     <RotateCcw className="h-3 w-3" /> Reset to default
                   </button>
@@ -566,7 +566,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                 onChange={(e) => setPrompt(e.target.value)}
                 className={`${inputClass} font-mono leading-relaxed`}
               />
-              <p className="mt-1 text-[10px] text-slate-400">
+              <p className="mt-1 text-[10px] text-ink-400">
                 Material details (title, exam, subject) and the required output format are added automatically. Text is sent
                 10 pages per request.
               </p>
@@ -576,7 +576,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
               type="button"
               onClick={startExtraction}
               disabled={isStarting || selectedMaterials.length === 0}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#102C57] py-3 text-xs font-bold text-white hover:bg-[#0b1f3f] transition disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#1D5A6C] py-3 text-xs font-bold text-white hover:bg-[#103B47] transition disabled:opacity-50"
             >
               {isStarting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
               {mode === "extract" ? "Extract Questions & Answers" : "Generate Questions & Answers"}
@@ -585,18 +585,18 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
         </div>
 
         {/* Runs */}
-        <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
-            <h3 className="text-sm font-bold text-slate-900">Extraction Runs</h3>
+        <div className="lg:col-span-5 rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+          <div className="flex items-center justify-between border-b border-ink-100 pb-4 mb-4">
+            <h3 className="text-sm font-bold text-ink-900">Extraction Runs</h3>
             <button
               onClick={() => fetchRuns()}
-              className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200"
+              className="flex items-center gap-1.5 rounded-lg bg-ink-100 px-3 py-1.5 text-xs font-bold text-ink-600 hover:bg-ink-200"
             >
               <RefreshCw className="h-3.5 w-3.5" /> Refresh
             </button>
           </div>
           {runs.length === 0 ? (
-            <p className="py-10 text-center text-xs text-slate-500">No extraction runs yet.</p>
+            <p className="py-10 text-center text-xs text-ink-500">No extraction runs yet.</p>
           ) : (
             <ul className="max-h-[560px] space-y-2.5 overflow-y-auto">
               {runs.map((run) => {
@@ -605,11 +605,11 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                 const percent = Math.round((done / totalPagesInRun) * 100);
                 const running = activeRunIds.has(run.id);
                 return (
-                  <li key={run.id} className="rounded-2xl border border-slate-200 p-3.5">
+                  <li key={run.id} className="rounded-2xl border border-ink-200 p-3.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-bold text-slate-900">{run.material?.title ?? "Deleted material"}</p>
-                        <p className="text-[10px] text-slate-500">
+                        <p className="truncate text-xs font-bold text-ink-900">{run.material?.title ?? "Deleted material"}</p>
+                        <p className="text-[10px] text-ink-500">
                           {run.mode === "extract" ? "Extract" : "Generate"} · pages {run.page_from}–{run.page_to} ·{" "}
                           {run.questions_found} questions
                         </p>
@@ -621,26 +621,26 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                       </span>
                     </div>
                     {run.status !== "completed" && (
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                        <div className="h-full bg-[#102C57] transition-all" style={{ width: `${percent}%` }} />
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-ink-100">
+                        <div className="h-full bg-[#1D5A6C] transition-all" style={{ width: `${percent}%` }} />
                       </div>
                     )}
                     {run.status === "failed" && run.error_message && (
-                      <p className="mt-1.5 text-[10px] font-semibold text-rose-600">{run.error_message}</p>
+                      <p className="mt-1.5 text-[10px] font-semibold text-copper-600">{run.error_message}</p>
                     )}
                     {run.status !== "completed" && (
                       <div className="mt-2 flex justify-end">
                         {running ? (
                           <button
                             onClick={() => setRunActive(run.id, false)}
-                            className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[10px] font-bold text-slate-700"
+                            className="flex items-center gap-1 rounded-lg border border-ink-200 px-2.5 py-1 text-[10px] font-bold text-ink-700"
                           >
                             <Loader2 className="h-3 w-3 animate-spin" /> Pause
                           </button>
                         ) : (
                           <button
                             onClick={() => processRun(run).then(() => fetchQuestions())}
-                            className="flex items-center gap-1 rounded-lg bg-[#102C57] px-2.5 py-1 text-[10px] font-bold text-white"
+                            className="flex items-center gap-1 rounded-lg bg-[#1D5A6C] px-2.5 py-1 text-[10px] font-bold text-white"
                           >
                             <Play className="h-3 w-3" /> {run.status === "failed" ? "Retry" : "Resume"}
                           </button>
@@ -656,17 +656,17 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
       </div>
 
       {/* Review */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+      <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-100 pb-4 mb-4">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Question &amp; Answer Knowledge Base ({total})</h3>
-            <p className="text-[11px] text-slate-500">
+            <h3 className="text-sm font-bold text-ink-900">Question &amp; Answer Knowledge Base ({total})</h3>
+            <p className="text-[11px] text-ink-500">
               Review AI output. Only <strong>approved</strong> questions should be used by other modules.
             </p>
           </div>
           <button
             onClick={fetchQuestions}
-            className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200"
+            className="flex items-center gap-1.5 rounded-lg bg-ink-100 px-3 py-1.5 text-xs font-bold text-ink-600 hover:bg-ink-200"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loadingQuestions ? "animate-spin" : ""}`} /> Refresh
           </button>
@@ -678,7 +678,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
               key={s || "all"}
               onClick={() => setReviewFilters((f) => ({ ...f, status: s }))}
               className={`rounded-lg px-3 py-1.5 text-[11px] font-bold capitalize ${
-                reviewFilters.status === s ? "bg-[#102C57] text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                reviewFilters.status === s ? "bg-[#1D5A6C] text-white" : "bg-ink-100 text-ink-600 hover:bg-ink-200"
               }`}
             >
               {s || "All"}
@@ -688,7 +688,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
 
         <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-2 mb-4">
           <div className="relative col-span-2 md:col-span-4 xl:col-span-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
             <input
               type="text"
               value={searchQuery}
@@ -705,7 +705,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
             value={reviewFilters.section}
             onChange={(e) => setReviewFilters((f) => ({ ...f, section: e.target.value }))}
             disabled={!reviewFilters.exam}
-            className={`${inputClass} disabled:bg-slate-50 disabled:text-slate-400`}
+            className={`${inputClass} disabled:bg-ink-50 disabled:text-ink-400`}
           >
             <option value="">{reviewFilters.exam ? "All sections" : "Pick an exam for sections"}</option>
             {reviewExamSections.map((s) => (
@@ -743,15 +743,15 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
         </div>
 
         {questions.length > 0 && (
-          <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-3 py-2">
-            <label className="flex items-center gap-2 text-[11px] font-bold text-slate-600">
+          <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-ink-50 px-3 py-2">
+            <label className="flex items-center gap-2 text-[11px] font-bold text-ink-600">
               <input
                 type="checkbox"
                 checked={selectedIds.size === questions.length}
                 onChange={() =>
                   setSelectedIds(selectedIds.size === questions.length ? new Set() : new Set(questions.map((q) => q.id)))
                 }
-                className="accent-[#102C57]"
+                className="accent-[#1D5A6C]"
               />
               {selectedIds.size > 0 ? `${selectedIds.size} selected` : "Select page"}
             </label>
@@ -759,19 +759,19 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
               <div className="ml-auto flex flex-wrap gap-1.5">
                 <button
                   onClick={() => bulkAction("approved", Array.from(selectedIds))}
-                  className="flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white"
+                  className="flex items-center gap-1 rounded-lg bg-sage-600 px-2.5 py-1 text-[11px] font-bold text-white"
                 >
                   <Check className="h-3 w-3" /> Approve
                 </button>
                 <button
                   onClick={() => bulkAction("rejected", Array.from(selectedIds))}
-                  className="flex items-center gap-1 rounded-lg bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700"
+                  className="flex items-center gap-1 rounded-lg bg-ink-200 px-2.5 py-1 text-[11px] font-bold text-ink-700"
                 >
                   <XCircle className="h-3 w-3" /> Reject
                 </button>
                 <button
                   onClick={() => bulkAction("delete", Array.from(selectedIds))}
-                  className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50"
+                  className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold text-copper-600 hover:bg-copper-50"
                 >
                   <Trash2 className="h-3 w-3" /> Delete
                 </button>
@@ -781,49 +781,49 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
         )}
 
         {loadingQuestions && questions.length === 0 ? (
-          <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500">
+          <div className="flex items-center justify-center gap-2 py-12 text-xs text-ink-500">
             <Loader2 className="h-4 w-4 animate-spin" /> Loading questions…
           </div>
         ) : questions.length === 0 ? (
-          <p className="py-12 text-center text-xs text-slate-500">No questions match these filters.</p>
+          <p className="py-12 text-center text-xs text-ink-500">No questions match these filters.</p>
         ) : (
           <ul className="space-y-3">
             {questions.map((q) => (
               <li
                 key={q.id}
-                className={`rounded-2xl border p-4 ${selectedIds.has(q.id) ? "border-indigo-300 bg-indigo-50/40" : "border-slate-200"}`}
+                className={`rounded-2xl border p-4 ${selectedIds.has(q.id) ? "border-amethyst-300 bg-amethyst-50/40" : "border-ink-200"}`}
               >
                 <div className="flex items-start gap-3">
                   <input
                     type="checkbox"
                     checked={selectedIds.has(q.id)}
                     onChange={() => toggleSelected(q.id)}
-                    className="mt-1 accent-[#102C57]"
+                    className="mt-1 accent-[#1D5A6C]"
                     aria-label="Select question"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
                       <span className={`rounded-full px-2 py-0.5 uppercase ${STATUS_STYLES[q.status]}`}>{q.status}</span>
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600">
+                      <span className="rounded-md bg-ink-100 px-2 py-0.5 text-ink-600">
                         {QUESTION_TYPE_LABELS[q.question_type]}
                       </span>
                       {q.difficulty && (
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 capitalize text-slate-600">{q.difficulty}</span>
+                        <span className="rounded-md bg-ink-100 px-2 py-0.5 capitalize text-ink-600">{q.difficulty}</span>
                       )}
                       {q.exam && (
-                        <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-indigo-700">
+                        <span className="rounded-md bg-amethyst-50 px-2 py-0.5 text-amethyst-700">
                           {q.exam.short_name}
                           {q.section && ` · ${q.section.name}`}
                         </span>
                       )}
-                      {q.topic && <span className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600">{q.topic}</span>}
-                      <span className="text-slate-400">
+                      {q.topic && <span className="rounded-md bg-ink-100 px-2 py-0.5 text-ink-600">{q.topic}</span>}
+                      <span className="text-ink-400">
                         {q.material?.title ?? "Unknown material"}
                         {q.source_page ? ` · p. ${q.source_page}` : ""} · {q.origin === "extract" ? "from material" : "AI-generated"}
                       </span>
                     </div>
 
-                    <p className="mt-2 whitespace-pre-line text-sm font-bold text-slate-900">{q.question}</p>
+                    <p className="mt-2 whitespace-pre-line text-sm font-bold text-ink-900">{q.question}</p>
 
                     {q.options.length > 0 && (
                       <ol className="mt-2 grid gap-1 sm:grid-cols-2">
@@ -831,7 +831,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                           <li
                             key={i}
                             className={`rounded-lg px-2.5 py-1.5 text-xs ${
-                              opt === q.answer ? "bg-emerald-50 font-semibold text-emerald-800" : "bg-slate-50 text-slate-700"
+                              opt === q.answer ? "bg-sage-50 font-semibold text-sage-800" : "bg-ink-50 text-ink-700"
                             }`}
                           >
                             {String.fromCharCode(65 + i)}. {opt}
@@ -840,17 +840,17 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                       </ol>
                     )}
 
-                    <p className="mt-2 text-xs text-slate-700">
+                    <p className="mt-2 text-xs text-ink-700">
                       <span className="font-bold">Answer: </span>
-                      {q.answer ?? <span className="font-semibold text-amber-600">Not found in material — add before approving</span>}
+                      {q.answer ?? <span className="font-semibold text-gold-600">Not found in material — add before approving</span>}
                     </p>
-                    {q.explanation && <p className="mt-1 text-xs text-slate-500">{q.explanation}</p>}
+                    {q.explanation && <p className="mt-1 text-xs text-ink-500">{q.explanation}</p>}
 
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {q.status !== "approved" && (
                         <button
                           onClick={() => bulkAction("approved", [q.id])}
-                          className="flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white"
+                          className="flex items-center gap-1 rounded-lg bg-sage-600 px-2.5 py-1 text-[11px] font-bold text-white"
                         >
                           <Check className="h-3 w-3" /> Approve
                         </button>
@@ -858,20 +858,20 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                       {q.status !== "rejected" && (
                         <button
                           onClick={() => bulkAction("rejected", [q.id])}
-                          className="flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700"
+                          className="flex items-center gap-1 rounded-lg bg-ink-100 px-2.5 py-1 text-[11px] font-bold text-ink-700"
                         >
                           <XCircle className="h-3 w-3" /> Reject
                         </button>
                       )}
                       <button
                         onClick={() => setEditing({ ...q, options: [...q.options] })}
-                        className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700"
+                        className="flex items-center gap-1 rounded-lg border border-ink-200 px-2.5 py-1 text-[11px] font-bold text-ink-700"
                       >
                         <Edit3 className="h-3 w-3" /> Edit
                       </button>
                       <button
                         onClick={() => bulkAction("delete", [q.id])}
-                        className="ml-auto flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50"
+                        className="ml-auto flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold text-copper-600 hover:bg-copper-50"
                       >
                         <Trash2 className="h-3 w-3" /> Delete
                       </button>
@@ -888,17 +888,17 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
             <button
               disabled={page <= 1}
               onClick={() => setPage(page - 1)}
-              className="flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700 disabled:opacity-40"
+              className="flex items-center gap-1 rounded-lg border border-ink-200 px-3 py-1.5 text-[11px] font-bold text-ink-700 disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" /> Previous
             </button>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-ink-500">
               Page {page} of {totalPages}
             </span>
             <button
               disabled={page >= totalPages}
               onClick={() => setPage(page + 1)}
-              className="flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700 disabled:opacity-40"
+              className="flex items-center gap-1 rounded-lg border border-ink-200 px-3 py-1.5 text-[11px] font-bold text-ink-700 disabled:opacity-40"
             >
               Next <ChevronRight className="h-3.5 w-3.5" />
             </button>
@@ -908,14 +908,14 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
 
       {/* Edit modal */}
       {editing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" onClick={() => setEditing(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/60 p-4" onClick={() => setEditing(null)}>
           <div
             className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900">Edit Question</h3>
-              <button onClick={() => setEditing(null)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100">
+              <h3 className="text-sm font-bold text-ink-900">Edit Question</h3>
+              <button onClick={() => setEditing(null)} className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -1008,7 +1008,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                           name="correct-option"
                           checked={opt !== "" && opt === editing.answer}
                           onChange={() => setEditing({ ...editing, answer: opt })}
-                          className="accent-emerald-600"
+                          className="accent-sage-600"
                           aria-label={`Mark option ${i + 1} correct`}
                         />
                         <input
@@ -1025,7 +1025,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                         <button
                           type="button"
                           onClick={() => setEditing({ ...editing, options: editing.options.filter((_, j) => j !== i) })}
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+                          className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100"
                           aria-label="Remove option"
                         >
                           <X className="h-3.5 w-3.5" />
@@ -1036,7 +1036,7 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                       <button
                         type="button"
                         onClick={() => setEditing({ ...editing, options: [...editing.options, ""] })}
-                        className="text-[11px] font-bold text-[#102C57] hover:underline"
+                        className="text-[11px] font-bold text-[#1D5A6C] hover:underline"
                       >
                         + Add option
                       </button>
@@ -1077,14 +1077,14 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
             <div className="mt-5 flex justify-end gap-2">
               <button
                 onClick={() => setEditing(null)}
-                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-ink-200 px-4 py-2 text-xs font-bold text-ink-700 hover:bg-ink-50"
               >
                 Cancel
               </button>
               <button
                 onClick={saveEdit}
                 disabled={savingEdit}
-                className="flex items-center gap-1.5 rounded-xl bg-[#102C57] px-4 py-2 text-xs font-bold text-white hover:bg-[#0b1f3f] disabled:opacity-60"
+                className="flex items-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2 text-xs font-bold text-white hover:bg-[#103B47] disabled:opacity-60"
               >
                 {savingEdit && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 Save

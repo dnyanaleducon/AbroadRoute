@@ -7,7 +7,6 @@ import {
   GraduationCap,
   Bookmark,
   FileText,
-  Bot,
   ArrowLeft,
   Building2,
   User,
@@ -23,7 +22,7 @@ import {
   removeFromShortlist as removeShortlistCookie,
   fetchBackendShortlist,
 } from "@/lib/cookies/shortlist";
-import { BrandLogo } from "@/components/ui/BrandSignatures";
+import { BrandLogo, AIStar } from "@/components/ui/BrandSignatures";
 import { NotProvided, show } from "@/components/tools/NotProvided";
 import { useSiteStats } from "@/lib/useSiteStats";
 import { withCount } from "@/lib/siteStatsFormat";
@@ -192,12 +191,12 @@ export default function StudentDashboardPage() {
         )}
 
         {/* Personalized Welcome Banner */}
-        <div className="mb-8 rounded-3xl bg-gradient-to-r from-[#103B47] via-[#154654] to-[#1D5A6C] p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-5 border border-[#103B47]">
+        <div className="mb-8 rounded-3xl bg-gradient-to-r from-[#103B47] via-[#1D5A6C] to-[#1D5A6C] p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-5 border border-[#103B47]">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-[#D89A3E] border border-[#D89A3E]/30">
               <GraduationCap className="h-3.5 w-3.5" /> Aspirant Workspace
             </div>
-            <h1 className="mt-2.5 text-2xl font-black font-serif text-white sm:text-3xl">
+            <h1 className="mt-2.5 text-2xl font-black font-display text-white sm:text-3xl">
               Welcome back, {displayName}!
             </h1>
             <p className="mt-1 text-xs text-white/80 font-medium">
@@ -224,7 +223,7 @@ export default function StudentDashboardPage() {
           <div className="rounded-2xl border border-[#D9CFB8]/60 bg-white p-5 sm:p-6 shadow-xs">
             <div className="flex items-center gap-2 text-[#103B47]">
               <Bookmark className="h-5 w-5 text-[#D89A3E]" />
-              <span className="text-xs font-serif font-bold uppercase tracking-wider text-[#103B47]/80">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#103B47]/80">
                 Saved Shortlists
               </span>
             </div>
@@ -239,7 +238,7 @@ export default function StudentDashboardPage() {
           <div className="rounded-2xl border border-[#D9CFB8]/60 bg-white p-5 sm:p-6 shadow-xs">
             <div className="flex items-center gap-2 text-[#103B47]">
               <FileText className="h-5 w-5 text-[#1D5A6C]" />
-              <span className="text-xs font-serif font-bold uppercase tracking-wider text-[#103B47]/80">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#103B47]/80">
                 Counselling Requests
               </span>
             </div>
@@ -261,8 +260,8 @@ export default function StudentDashboardPage() {
           >
             <div className="flex items-center justify-between text-[#103B47]">
               <div className="flex items-center gap-2">
-                <Bot className="h-5 w-5 text-[#1D5A6C]" />
-                <span className="text-xs font-serif font-bold uppercase tracking-wider text-[#103B47]/80">
+                <AIStar className="h-5 w-5 text-[#1D5A6C]" />
+                <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#103B47]/80">
                   AI Chat Sessions
                 </span>
               </div>
@@ -270,11 +269,11 @@ export default function StudentDashboardPage() {
                 View All →
               </span>
             </div>
-            <p className="mt-3 text-3xl font-serif font-bold text-[#103B47]">
+            <p className="mt-3 text-3xl font-display font-bold text-[#103B47]">
               Transcripts
             </p>
             <span className="text-[11px] text-[#103B47]/70 mt-1 block">
-              Saved Route AI advice & shortlists
+              Saved Study Abroad AI Counsellor advice & shortlists
             </span>
           </Link>
         </div>
@@ -283,7 +282,7 @@ export default function StudentDashboardPage() {
         <div className="mt-8 rounded-3xl border border-[#D9CFB8]/60 bg-white p-6 sm:p-8 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D9CFB8]/40 pb-5">
             <div>
-              <h2 className="font-serif text-lg sm:text-xl font-bold text-[#103B47]">
+              <h2 className="font-display text-lg sm:text-xl font-bold text-[#103B47]">
                 My Saved University Shortlist
               </h2>
               <p className="text-xs text-[#103B47]/70 mt-0.5">
@@ -303,7 +302,7 @@ export default function StudentDashboardPage() {
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F5EFE0] text-[#D89A3E] border border-[#D9CFB8]/60">
                 <Bookmark className="h-7 w-7" />
               </div>
-              <h3 className="mt-4 font-serif text-base font-bold text-[#103B47]">
+              <h3 className="mt-4 font-display text-base font-bold text-[#103B47]">
                 No universities shortlisted yet
               </h3>
               <p className="mt-1 text-xs text-[#103B47]/70 max-w-sm mx-auto leading-relaxed">
@@ -328,7 +327,7 @@ export default function StudentDashboardPage() {
           ) : (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#D9CFB8]/60 bg-[#F5EFE0] text-[10px] uppercase font-serif font-bold tracking-wider text-[#103B47]">
+                <thead className="border-b border-[#D9CFB8]/60 bg-[#F5EFE0] text-[10px] uppercase font-sans font-bold tracking-wider text-[#103B47]">
                   <tr>
                     <th className="p-3.5">University</th>
                     <th className="p-3.5">Country</th>
@@ -363,7 +362,7 @@ export default function StudentDashboardPage() {
                       <td className="p-3.5 font-mono text-[#103B47]/80">
                         {show(uni.ieltsMinScore, (v) => `${v} Bands`)}
                       </td>
-                      <td className="p-3.5 text-emerald-700 font-mono font-semibold">
+                      <td className="p-3.5 text-sage-700 font-mono font-semibold">
                         {show(uni.postStudyWorkMonths, (v) => `${v} Months`)}
                       </td>
                       <td className="p-3.5 text-right">
@@ -376,7 +375,7 @@ export default function StudentDashboardPage() {
                           </Link>
                           <button
                             onClick={() => removeShortlist(uni.slug)}
-                            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl p-2 text-[#103B47]/60 hover:bg-rose-50 hover:text-rose-600 transition cursor-pointer"
+                            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl p-2 text-[#103B47]/60 hover:bg-copper-50 hover:text-copper-600 transition cursor-pointer"
                             title="Remove from shortlist"
                           >
                             <Trash2 className="h-4 w-4" />

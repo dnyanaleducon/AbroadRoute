@@ -43,11 +43,11 @@ export default async function OnlineTestPage({ params }: Props) {
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
-            className="font-serif text-lg font-bold text-[#103B47]"
+            className="font-display text-lg font-bold text-[#103B47]"
           >
             AbroadRoute
           </Link>
-          <span className="text-xs font-semibold text-slate-500">
+          <span className="text-xs font-semibold text-ink-500">
             {exam.shortName} Online Test
           </span>
         </div>
@@ -70,15 +70,15 @@ export default async function OnlineTestPage({ params }: Props) {
           />
         ) : (
           <div className="mx-auto max-w-xl rounded-3xl border border-[#D9CFB8]/80 bg-white p-8 text-center shadow-sm">
-            <h1 className="font-serif text-xl font-bold text-[#103B47]">
+            <h1 className="font-display text-xl font-bold text-[#103B47]">
               {exam.shortName} Online Test Unavailable
             </h1>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-ink-500">
               This test is not available right now. Please check back soon.
             </p>
             <Link
               href={`/test-prep/${exam.slug}`}
-              className="mt-6 inline-flex min-h-[44px] items-center rounded-xl bg-[#D89A3E] px-5 py-2 text-sm font-bold text-slate-950"
+              className="mt-6 inline-flex min-h-[44px] items-center rounded-xl bg-[#D89A3E] px-5 py-2 text-sm font-bold text-ink-950"
             >
               Back to {exam.shortName} Guide
             </Link>

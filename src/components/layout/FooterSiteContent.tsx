@@ -9,7 +9,7 @@ export function FooterTrustStrip() {
   if (badges.length === 0) return null;
 
   return (
-    <div className="border-b border-[#1D5A6C]/30 bg-[#0D2F39] py-6">
+    <div className="border-b border-[#1D5A6C]/30 bg-[#103B47] py-6">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 sm:grid-cols-4 sm:px-6 lg:px-8">
         {badges.map((badge) => (
           <div key={badge.id} className="flex items-center gap-3">
@@ -21,7 +21,7 @@ export function FooterTrustStrip() {
                 {badge.title}
               </p>
               {badge.description && (
-                <p className="text-[10px] text-slate-300 mt-0.5">
+                <p className="text-[10px] text-ink-300 mt-0.5">
                   {badge.description}
                 </p>
               )}
@@ -67,12 +67,12 @@ export function FooterLegalLine() {
 
   return (
     <>
-      <p className="font-semibold text-slate-400">
+      <p className="font-semibold text-ink-400">
         © {new Date().getFullYear()} AbroadRoute · Study Abroad Simplified.
         {s.company_name && ` A brand by ${s.company_name}.`}
       </p>
       {details.length > 0 && (
-        <p className="text-[11px] text-slate-500">{details.join(" · ")}</p>
+        <p className="text-[11px] text-ink-500">{details.join(" · ")}</p>
       )}
     </>
   );

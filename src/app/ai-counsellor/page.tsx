@@ -3,9 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import {
-  Bot,
   Send,
-  Sparkles,
   User,
   PhoneCall,
   Lock,
@@ -29,7 +27,7 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { contactEmail } from "@/lib/auth/phoneAccount";
 import { getSavedShortlist } from "@/lib/cookies/shortlist";
 import { getContextAwareGreeting } from "@/lib/gemini/counsellorKnowledge";
-import { BrandLogo } from "@/components/ui/BrandSignatures";
+import { BrandLogo, AIStar } from "@/components/ui/BrandSignatures";
 import {
   AIChatActionCard,
   parseMessageActions,
@@ -286,7 +284,7 @@ export default function AICounsellorFullPage() {
             <BrandLogo variant="wordmark" theme="light" size="md" />
             <div className="hidden items-center gap-2 border-l border-[#D9CFB8]/60 pl-3 sm:flex">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1D5A6C]/10 border border-[#1D5A6C]/20 px-3 py-1 text-xs font-bold text-[#1D5A6C]">
-                <Bot className="h-3.5 w-3.5 text-[#D89A3E]" /> Route AI
+                <AIStar className="h-3.5 w-3.5 text-[#D89A3E]" /> Study Abroad AI Counsellor
                 Counsellor
               </span>
               <span className="text-xs text-[#103B47]/70 font-medium">
@@ -343,10 +341,10 @@ export default function AICounsellorFullPage() {
           <div className="flex items-center justify-between border-b border-[#1D5A6C]/50 bg-[#103B47] px-4 py-3 sm:px-5 sm:py-3.5 text-white">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D5A6C] text-[#D89A3E] shadow-xs">
-                <Bot className="h-4 w-4" />
+                <AIStar className="h-4 w-4" />
               </div>
               <div>
-                <h2 className="font-serif text-xs font-bold sm:text-sm">
+                <h2 className="font-display text-xs font-bold sm:text-sm">
                   Personalized Admissions & Visa Assistant
                 </h2>
                 <p className="text-[10px] text-[#A8CDBD] font-mono">
@@ -377,7 +375,7 @@ export default function AICounsellorFullPage() {
                 >
                   {m.role === "model" && (
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F5EFE0] text-[#103B47] border border-[#D9CFB8]/60 shadow-xs">
-                      <Sparkles className="h-4 w-4 text-[#D89A3E]" />
+                      <AIStar className="h-4 w-4 text-[#D89A3E]" />
                     </div>
                   )}
 
@@ -445,7 +443,7 @@ export default function AICounsellorFullPage() {
                       <Mail className="h-5 w-5 text-[#D89A3E]" />
                     </div>
                     <div className="flex-1">
-                      <h4 className="font-serif font-bold text-xs sm:text-sm text-[#103B47]">
+                      <h4 className="font-display font-bold text-xs sm:text-sm text-[#103B47]">
                         Save this Consultation & University Shortlist
                       </h4>
                       <p className="text-xs text-[#103B47]/80 mt-0.5 leading-relaxed">
@@ -486,8 +484,8 @@ export default function AICounsellorFullPage() {
               )}
 
             {level2Captured && (
-              <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-300 p-3.5 text-xs font-semibold text-emerald-900">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-2 rounded-xl bg-sage-50 border border-sage-300 p-3.5 text-xs font-semibold text-sage-900">
+                <CheckCircle2 className="h-4 w-4 text-sage-600 shrink-0" />
                 <span>
                   Transcript and tailored recommendations will be emailed to{" "}
                   {leadEmail || contactEmail(user?.email)}
@@ -503,7 +501,7 @@ export default function AICounsellorFullPage() {
                     <PhoneCall className="h-5 w-5" />
                   </div>
                   <div className="flex-1">
-                    <h4 className="font-serif font-bold text-xs sm:text-sm text-[#103B47]">
+                    <h4 className="font-display font-bold text-xs sm:text-sm text-[#103B47]">
                       Need 1-on-1 Profile Review & Visa Filing Support?
                     </h4>
                     <p className="text-xs text-[#103B47]/80 mt-0.5 leading-relaxed">
@@ -574,8 +572,8 @@ export default function AICounsellorFullPage() {
         <div className="hidden w-80 lg:flex flex-col gap-4 overflow-y-auto">
           {/* Quick Action Tools */}
           <div className="rounded-3xl border border-[#D9CFB8]/60 bg-white p-5 shadow-xs">
-            <h3 className="font-serif text-xs font-bold uppercase tracking-wider text-[#103B47] flex items-center gap-1.5 mb-3.5">
-              <Sparkles className="h-3.5 w-3.5 text-[#D89A3E]" /> Quick Tools
+            <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#103B47] flex items-center gap-1.5 mb-3.5">
+              <AIStar className="h-3.5 w-3.5 text-[#D89A3E]" /> Quick Tools
             </h3>
             <div className="space-y-2.5">
               <Link
@@ -619,7 +617,7 @@ export default function AICounsellorFullPage() {
 
           {/* Categorized Suggested Questions */}
           <div className="flex-1 rounded-3xl border border-[#D9CFB8]/60 bg-white p-5 shadow-xs space-y-4">
-            <h3 className="font-serif text-xs font-bold uppercase tracking-wider text-[#103B47] flex items-center gap-1.5">
+            <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#103B47] flex items-center gap-1.5">
               <HelpCircle className="h-3.5 w-3.5 text-[#D89A3E]" /> Suggested
               Questions
             </h3>
@@ -646,7 +644,7 @@ export default function AICounsellorFullPage() {
 
           {/* Human Advisor Booking Card */}
           <div className="rounded-3xl border border-[#D9CFB8] bg-[#F5EFE0] p-5 text-[#103B47] shadow-xs">
-            <div className="flex items-center gap-2 text-[#103B47] font-serif font-bold text-xs">
+            <div className="flex items-center gap-2 text-[#103B47] font-display font-bold text-xs">
               <ShieldCheck className="h-4 w-4 text-[#D89A3E]" />
               Verified Counsellors
             </div>

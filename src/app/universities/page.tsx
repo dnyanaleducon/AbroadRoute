@@ -40,10 +40,10 @@ export default async function UniversitiesPage() {
                 <Building2 className="h-3.5 w-3.5 text-[#D89A3E]" />
                 <span>Verified Global Institutions Directory</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black tracking-tight text-[#103B47]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight text-[#103B47]">
                 Global Universities Catalog
               </h1>
-              <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+              <p className="mt-3 text-sm sm:text-base text-ink-600 leading-relaxed font-normal">
                 Discover top-ranked global institutions tailored for Indian
                 students. Compare verified QS world rankings, annual tuition in
                 ₹ INR, acceptance rates, IELTS scores, and scholarship

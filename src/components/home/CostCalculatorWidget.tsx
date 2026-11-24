@@ -32,7 +32,6 @@ import { formatCurrency } from "@/lib/utils";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { ProfileReviewModal } from "@/components/tools/ProfileReviewModal";
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { PeacockEye } from "@/components/ui/BrandSignatures";
 import { ExchangeRateCredit } from "@/components/ui/ExchangeRateCredit";
 import { formatINRRate } from "@/lib/exchangeRates";
 import { NotProvided, show } from "@/components/tools/NotProvided";
@@ -348,7 +347,6 @@ export function CostCalculatorWidget({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D9CFB8]/60 pb-6">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full bg-[#F5EFE0] border border-[#D9CFB8] px-3.5 py-1 text-xs font-semibold text-[#1D5A6C]">
-            <PeacockEye size={12} />
             <span>Interactive Cost & Living Estimator</span>
           </div>
           <h3 className="mt-2.5 font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#103B47]">
@@ -419,7 +417,7 @@ export function CostCalculatorWidget({
                   <option
                     key={c.id}
                     value={c.slug}
-                    className="text-slate-900 bg-white"
+                    className="text-ink-900 bg-white"
                   >
                     {c.name}
                     {c.exchangeRateToINR !== null &&
@@ -667,7 +665,7 @@ export function CostCalculatorWidget({
                 Tuition {tuitionPct}% · Living {livingPct}%
               </span>
             </div>
-            <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#0B2830]">
+            <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#103B47]">
               <div
                 style={{ width: `${tuitionPct}%` }}
                 className="bg-[#D89A3E]"
@@ -712,7 +710,7 @@ export function CostCalculatorWidget({
             <button
               disabled={authLoading}
               onClick={requestEvaluation}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-md bg-[#D89A3E] py-3 px-6 text-xs sm:text-sm font-semibold text-[#103B47] shadow-sm transition hover:bg-[#c4872d] cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-md bg-[#D89A3E] py-3 px-6 text-xs sm:text-sm font-semibold text-[#103B47] shadow-sm transition hover:bg-[#EBC783] cursor-pointer"
             >
               <Banknote className="h-4 w-4" />
               <span>

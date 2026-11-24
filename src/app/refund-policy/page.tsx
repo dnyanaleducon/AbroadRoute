@@ -36,11 +36,11 @@ export default function RefundPolicyPage() {
       <main className="flex-1 pb-20 pt-6 sm:pt-10">
         {/* Breadcrumb */}
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-6">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+          <div className="flex items-center gap-2 text-xs font-semibold text-ink-500">
             <Link href="/" className="hover:text-[#1D5A6C] transition">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
             <span className="text-[#1D5A6C] font-bold">Refund Policy</span>
           </div>
         </div>
@@ -50,14 +50,14 @@ export default function RefundPolicyPage() {
           <div className="rounded-3xl border border-[#D9CFB8]/60 bg-white p-8 sm:p-12 shadow-xs space-y-8 text-[#1A1A1A] text-sm leading-relaxed">
             {/* Header Title */}
             <div className="border-b border-[#D9CFB8]/40 pb-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200/60 px-3 py-1 text-xs font-bold text-[#D89A3E] uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 rounded-full bg-gold-50 border border-gold-200/60 px-3 py-1 text-xs font-bold text-[#D89A3E] uppercase tracking-wider mb-3">
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Transparent Financial Governance</span>
               </div>
               <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1D5A6C]">
                 Cancellation & Refund Policy
               </h1>
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-ink-500">
                 Effective Date: September 2026 | Last Updated: September 2026 |
                 AbroadRoute · Dnyanal Educon Pvt. Ltd.
               </p>
@@ -88,9 +88,9 @@ export default function RefundPolicyPage() {
             </section>
 
             {/* Section 2 */}
-            <section className="space-y-3 border-t border-slate-100 pt-6">
-              <h2 className="font-serif text-lg font-bold text-[#102C57] flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+            <section className="space-y-3 border-t border-ink-100 pt-6">
+              <h2 className="font-display text-lg font-bold text-[#1D5A6C] flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-sage-600" />
                 <span>
                   2. Student Services Policy (100% Free Core Admissions)
                 </span>
@@ -102,11 +102,11 @@ export default function RefundPolicyPage() {
                 students are <strong>100% free of charge</strong> with zero
                 upfront fees.
               </p>
-              <div className="rounded-2xl bg-slate-50 p-4 border border-slate-200/70 space-y-2 text-xs">
-                <p className="font-bold text-slate-900">
+              <div className="rounded-2xl bg-ink-50 p-4 border border-ink-200/70 space-y-2 text-xs">
+                <p className="font-bold text-ink-900">
                   Third-Party & Official University Application Fees:
                 </p>
-                <p className="text-slate-600">
+                <p className="text-ink-600">
                   Payments made by students directly to foreign universities
                   (e.g., application evaluation fees, tuition deposit,
                   Uni-Assist processing fees) or standardized testing bodies
@@ -120,9 +120,9 @@ export default function RefundPolicyPage() {
             </section>
 
             {/* Section 3 */}
-            <section className="space-y-4 border-t border-slate-100 pt-6">
-              <h2 className="font-serif text-lg font-bold text-[#102C57] flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-blue-700" />
+            <section className="space-y-4 border-t border-ink-100 pt-6">
+              <h2 className="font-display text-lg font-bold text-[#1D5A6C] flex items-center gap-2">
+                <Building2 className="h-5 w-5 text-peacock-700" />
                 <span>3. B2B Consultant Portal & Lead Wallet Refund Terms</span>
               </h2>
               <p>
@@ -132,17 +132,17 @@ export default function RefundPolicyPage() {
               </p>
 
               <div className="space-y-3 text-xs">
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
-                  <h3 className="font-bold text-slate-900 text-sm mb-1">
+                <div className="rounded-2xl border border-ink-200 bg-ink-50/80 p-4">
+                  <h3 className="font-bold text-ink-900 text-sm mb-1">
                     A. Lead Dispute & Auto-Refund Window
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="text-ink-600 leading-relaxed">
                     Buyers are entitled to file a 1-click lead dispute through
                     the B2B Portal within <strong>48 hours</strong> of lead
                     delivery for any of the following valid rejection
                     categories:
                   </p>
-                  <ul className="list-disc pl-5 mt-2 space-y-1 text-slate-600">
+                  <ul className="list-disc pl-5 mt-2 space-y-1 text-ink-600">
                     <li>
                       <strong>Invalid Contact Information:</strong> Invalid
                       phone number, unallocated number, or SMS OTP failure.
@@ -164,11 +164,11 @@ export default function RefundPolicyPage() {
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
-                  <h3 className="font-bold text-slate-900 text-sm mb-1">
+                <div className="rounded-2xl border border-ink-200 bg-ink-50/80 p-4">
+                  <h3 className="font-bold text-ink-900 text-sm mb-1">
                     B. Dispute Review SLA & Wallet Credit
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="text-ink-600 leading-relaxed">
                     Our compliance triage team reviews all disputes within{" "}
                     <strong>24 business hours</strong>. Upon approval, 100% of
                     the Cost-Per-Lead (CPL) charged is automatically credited
@@ -177,11 +177,11 @@ export default function RefundPolicyPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
-                  <h3 className="font-bold text-slate-900 text-sm mb-1">
+                <div className="rounded-2xl border border-ink-200 bg-ink-50/80 p-4">
+                  <h3 className="font-bold text-ink-900 text-sm mb-1">
                     C. Unused Wallet Balance Refund on Account Termination
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="text-ink-600 leading-relaxed">
                     If an authorized B2B partner elects to close their active
                     portal account, any remaining unspent prepaid wallet balance
                     (excluding promotional or referral bonus credits) will be
@@ -194,9 +194,9 @@ export default function RefundPolicyPage() {
             </section>
 
             {/* Section 4 */}
-            <section className="space-y-3 border-t border-slate-100 pt-6">
-              <h2 className="font-serif text-lg font-bold text-[#102C57] flex items-center gap-2">
-                <FileText className="h-5 w-5 text-amber-700" />
+            <section className="space-y-3 border-t border-ink-100 pt-6">
+              <h2 className="font-display text-lg font-bold text-[#1D5A6C] flex items-center gap-2">
+                <FileText className="h-5 w-5 text-gold-700" />
                 <span>4. University Partner Institutional Subscriptions</span>
               </h2>
               <p>
@@ -205,7 +205,7 @@ export default function RefundPolicyPage() {
                 recruitment packages are governed by their respective
                 Institutional Service Agreement (ISA).
               </p>
-              <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
+              <ul className="list-disc pl-5 space-y-1.5 text-xs text-ink-600">
                 <li>
                   <strong>Pre-Launch Cancellation:</strong> Written cancellation
                   requested at least 15 calendar days prior to campaign
@@ -221,9 +221,9 @@ export default function RefundPolicyPage() {
             </section>
 
             {/* Section 5 */}
-            <section className="space-y-3 border-t border-slate-100 pt-6">
-              <h2 className="font-serif text-lg font-bold text-[#102C57] flex items-center gap-2">
-                <Clock className="h-5 w-5 text-indigo-700" />
+            <section className="space-y-3 border-t border-ink-100 pt-6">
+              <h2 className="font-display text-lg font-bold text-[#1D5A6C] flex items-center gap-2">
+                <Clock className="h-5 w-5 text-amethyst-700" />
                 <span>5. Payment Gateways & Processing Mode</span>
               </h2>
               <p>
@@ -231,7 +231,7 @@ export default function RefundPolicyPage() {
                 payment aggregators (including <strong>Razorpay</strong>,{" "}
                 <strong>Stripe</strong>, and Unified Payments Interface - UPI).
               </p>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-ink-600">
                 Refunds issued to bank accounts will reflect with the original
                 descriptor <em>&quot;RAZORPAY*ABROADROUTE&quot;</em> or{" "}
                 <em>&quot;DNYANAL EDUCON&quot;</em> depending on your issuing
@@ -240,7 +240,7 @@ export default function RefundPolicyPage() {
             </section>
 
             {/* Section 6 */}
-            <section className="space-y-4 border-t border-slate-100 pt-6">
+            <section className="space-y-4 border-t border-ink-100 pt-6">
               <h2 className="font-display text-lg font-bold text-[#1D5A6C] flex items-center gap-2">
                 <Mail className="h-5 w-5 text-[#D89A3E]" />
                 <span>6. Grievance Officer & Dispute Resolution Desk</span>
@@ -251,7 +251,7 @@ export default function RefundPolicyPage() {
                 financial grievance desk:
               </p>
 
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-2 text-xs">
+              <div className="rounded-2xl border border-ink-200 bg-ink-50 p-5 space-y-2 text-xs">
                 <p>
                   <strong>Entity Name:</strong> Dnyanal Educon Pvt. Ltd.
                   (AbroadRoute)
@@ -280,7 +280,7 @@ export default function RefundPolicyPage() {
                   <strong>Registered Address:</strong> Pune IT Park, Aundh Road,
                   Pune, Maharashtra 411020, India
                 </p>
-                <p className="text-slate-500 pt-1">
+                <p className="text-ink-500 pt-1">
                   <strong>Resolution SLA:</strong> All formal grievances are
                   acknowledged within 24 hours and definitively resolved within
                   48 to 72 business hours.

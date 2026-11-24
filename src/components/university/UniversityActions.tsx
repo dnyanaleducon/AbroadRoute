@@ -78,8 +78,8 @@ export function UniversityActions({
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-3">
         {currentClaimStatus === "verified" ? (
-          <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-300 px-3.5 py-2 text-xs font-bold text-emerald-800">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+          <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-sage-50 border border-sage-300 px-3.5 py-2 text-xs font-bold text-sage-800">
+            <CheckCircle2 className="h-4 w-4 text-sage-600" />
             Verified Institution
           </span>
         ) : !isLoggedIn ? (
@@ -97,18 +97,18 @@ export function UniversityActions({
           className={`flex min-h-[44px] items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-bold transition shadow-2xs cursor-pointer ${
             isShortlisted
               ? "border-[#D89A3E] bg-[#D89A3E]/10 text-[#D89A3E]"
-              : "border-[#D9CFB8] bg-white text-slate-700 hover:bg-[#FDFCF7] hover:border-slate-300"
+              : "border-[#D9CFB8] bg-white text-ink-700 hover:bg-[#FDFCF7] hover:border-ink-300"
           }`}
         >
           <Star
-            className={`h-4 w-4 ${isShortlisted ? "fill-[#D89A3E] text-[#D89A3E]" : "text-slate-400"}`}
+            className={`h-4 w-4 ${isShortlisted ? "fill-[#D89A3E] text-[#D89A3E]" : "text-ink-400"}`}
           />
           <span>{isShortlisted ? "Shortlisted ✓" : "★ Shortlist"}</span>
         </button>
 
         <button
           onClick={() => openLeadModal(countrySlug)}
-          className="flex min-h-[44px] items-center gap-2 rounded-xl bg-[#D89A3E] px-5 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-[#c4872f] active:scale-98 cursor-pointer"
+          className="flex min-h-[44px] items-center gap-2 rounded-xl bg-[#D89A3E] px-5 py-2 text-xs font-bold text-ink-950 shadow-sm transition hover:bg-[#EBC783] active:scale-98 cursor-pointer"
         >
           <span>Apply via AbroadRoute</span>
           <ArrowRight className="h-4 w-4" />

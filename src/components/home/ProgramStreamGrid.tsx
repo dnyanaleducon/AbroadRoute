@@ -29,7 +29,7 @@ export async function ProgramStreamGrid({
             {livePrograms.length > 0 ? `${livePrograms.length} ` : ""}Core
             Programs Tailored for Global Career Growth
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-ink-600">
             From STEM master&apos;s and Executive MBA to NMC-compliant medical
             degrees and Germany Ausbildung.
           </p>
@@ -60,20 +60,20 @@ export async function ProgramStreamGrid({
                   <h3 className="font-display text-lg font-bold text-[#1D5A6C] transition group-hover/title:text-[#D89A3E] group-hover/title:underline">
                     {program.name}
                   </h3>
-                  <span className="text-[11px] font-semibold text-slate-500">
+                  <span className="text-[11px] font-semibold text-ink-500">
                     {[program.level, program.duration].filter(Boolean).join(" • ") || <NotProvided />}
                   </span>
                 </Link>
 
                 <Link href={`/programs/${program.slug}`} className="block mt-3">
-                  <p className="text-xs leading-relaxed text-slate-600 hover:text-[#1D5A6C] transition line-clamp-3">
+                  <p className="text-xs leading-relaxed text-ink-600 hover:text-[#1D5A6C] transition line-clamp-3">
                     {show(program.summary)}
                   </p>
                 </Link>
 
                 {/* Key Fields */}
                 <div className="mt-4">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
                     High Demand Specializations:
                   </span>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -90,7 +90,7 @@ export async function ProgramStreamGrid({
 
                 {/* Top Destinations */}
                 <div className="mt-4">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
                     Recommended Destinations:
                   </span>
                   <p className="mt-1 text-xs font-semibold text-[#1D5A6C]">
@@ -109,7 +109,7 @@ export async function ProgramStreamGrid({
                 </Link>
                 <LeadTriggerButton
                   country={program.slug}
-                  className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#FDFCF7] px-3.5 py-2 text-xs font-semibold text-slate-700 border border-[#D9CFB8]/80 transition hover:bg-[#F5EFE0] cursor-pointer"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#FDFCF7] px-3.5 py-2 text-xs font-semibold text-ink-700 border border-[#D9CFB8]/80 transition hover:bg-[#F5EFE0] cursor-pointer"
                 >
                   <Compass className="h-3.5 w-3.5 text-[#D89A3E] shrink-0" />
                   <span>Check Eligibility / Apply</span>

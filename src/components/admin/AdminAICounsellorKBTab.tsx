@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import {
-  Sparkles,
   Search,
   Plus,
   Trash2,
@@ -13,11 +12,11 @@ import {
   AlertCircle,
   FileText,
   MessageSquare,
-  Bot,
   Zap,
   Clock,
   HelpCircle,
 } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import { adminFetch } from "@/lib/adminFetch";
 
 export interface KBEntry {
@@ -191,22 +190,22 @@ export function AdminAICounsellorKBTab() {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="rounded-3xl border border-indigo-100 bg-gradient-to-r from-slate-900 via-[#102C57] to-indigo-950 p-6 text-white shadow-xl">
+      <div className="rounded-3xl border border-amethyst-100 bg-gradient-to-r from-ink-900 via-[#1D5A6C] to-amethyst-950 p-6 text-white shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EA5C2B] text-white shadow-lg">
-              <Sparkles className="h-6 w-6" />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#D89A3E] text-[#103B47] shadow-lg">
+              <AIStar className="h-6 w-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-xl font-black tracking-tight">
                   AI Counsellor Knowledge Base (KB)
                 </h2>
-                <span className="rounded-full bg-indigo-400/20 border border-indigo-300/30 px-2.5 py-0.5 text-[10px] font-bold text-indigo-200">
+                <span className="rounded-full bg-amethyst-400/20 border border-amethyst-300/30 px-2.5 py-0.5 text-[10px] font-bold text-amethyst-200">
                   Supabase `ai_counsellor_kb`
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-300 max-w-2xl leading-relaxed">
+              <p className="mt-1 text-xs text-ink-300 max-w-2xl leading-relaxed">
                 Add and manage study abroad domain knowledge. Whenever you add
                 or update an entry, Title and Content are automatically
                 turned into embeddings with Google Gemini for semantic RAG
@@ -233,21 +232,21 @@ export function AdminAICounsellorKBTab() {
         <div
           className={`flex items-center justify-between rounded-2xl p-4 text-xs font-semibold shadow-xs ${
             statusMessage.type === "success"
-              ? "bg-emerald-50 text-emerald-900 border border-emerald-200"
-              : "bg-rose-50 text-rose-900 border border-rose-200"
+              ? "bg-sage-50 text-sage-900 border border-sage-200"
+              : "bg-copper-50 text-copper-900 border border-copper-200"
           }`}
         >
           <div className="flex items-center gap-2">
             {statusMessage.type === "success" ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-sage-600 shrink-0" />
             ) : (
-              <AlertCircle className="h-4 w-4 text-rose-600 shrink-0" />
+              <AlertCircle className="h-4 w-4 text-copper-600 shrink-0" />
             )}
             <span>{statusMessage.text}</span>
           </div>
           <button
             onClick={() => setStatusMessage(null)}
-            className="text-slate-400 hover:text-slate-600 text-xs font-bold"
+            className="text-ink-400 hover:text-ink-600 text-xs font-bold"
           >
             ✕
           </button>
@@ -258,19 +257,19 @@ export function AdminAICounsellorKBTab() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Form Column (7 cols) */}
         <div className="lg:col-span-8 space-y-6">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+          <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+            <div className="flex items-center justify-between border-b border-ink-100 pb-4 mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50 text-amethyst-700">
                   <Database className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-bold text-ink-900">
                     {editingId
                       ? `Edit Knowledge Entry #${editingId}`
                       : "Add New Knowledge Base Entry"}
                   </h3>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-ink-500">
                     Input title, content & comments. Auto-vectorized on submit.
                   </p>
                 </div>
@@ -279,7 +278,7 @@ export function AdminAICounsellorKBTab() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200"
+                  className="rounded-lg bg-ink-100 px-3 py-1.5 text-xs font-bold text-ink-600 hover:bg-ink-200"
                 >
                   Cancel Edit
                 </button>
@@ -289,8 +288,8 @@ export function AdminAICounsellorKBTab() {
             <form onSubmit={handleSave} className="space-y-4">
               {/* Title */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Knowledge Title <span className="text-rose-500">*</span>
+                <label className="block text-xs font-bold text-ink-700 mb-1">
+                  Knowledge Title <span className="text-copper-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -298,18 +297,18 @@ export function AdminAICounsellorKBTab() {
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g., Germany Public University Free Tuition & Blocked Account 2026"
                   required
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-[#102C57] focus:outline-none focus:ring-1 focus:ring-[#102C57]"
+                  className="w-full rounded-xl border border-ink-200 px-3.5 py-2.5 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]"
                 />
               </div>
 
               {/* Content Body */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center justify-between">
+                <label className="block text-xs font-bold text-ink-700 mb-1 flex items-center justify-between">
                   <span>
                     Knowledge Content Body (To be Vectorized){" "}
-                    <span className="text-rose-500">*</span>
+                    <span className="text-copper-500">*</span>
                   </span>
-                  <span className="text-[10px] text-slate-400 font-normal">
+                  <span className="text-[10px] text-ink-400 font-normal">
                     {content.length} characters
                   </span>
                 </label>
@@ -319,13 +318,13 @@ export function AdminAICounsellorKBTab() {
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="Enter detailed facts, eligibility criteria, tuition in ₹ Lakhs, visa rules, NMC regulations, or post-study work rules. This text will be embedded into vector space and retrieved by the AI Counsellor."
                   required
-                  className="w-full rounded-xl border border-slate-200 p-3.5 text-xs text-slate-900 placeholder-slate-400 focus:border-[#102C57] focus:outline-none focus:ring-1 focus:ring-[#102C57] font-mono leading-relaxed"
+                  className="w-full rounded-xl border border-ink-200 p-3.5 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C] font-mono leading-relaxed"
                 />
               </div>
 
               {/* Admin Comment */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-ink-700 mb-1">
                   Admin Comment / Internal Notes (Optional)
                 </label>
                 <input
@@ -333,18 +332,18 @@ export function AdminAICounsellorKBTab() {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="e.g., Verified against DAAD circular; applicable for 2026/2027 intake."
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-[#102C57] focus:outline-none focus:ring-1 focus:ring-[#102C57]"
+                  className="w-full rounded-xl border border-ink-200 px-3.5 py-2 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]"
                 />
               </div>
 
               {/* Vectorization Info Badge */}
-              <div className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-3.5 text-indigo-950 flex items-start gap-2.5">
-                <Zap className="h-4 w-4 text-[#EA5C2B] shrink-0 mt-0.5" />
+              <div className="rounded-2xl border border-amethyst-100 bg-amethyst-50/60 p-3.5 text-amethyst-950 flex items-start gap-2.5">
+                <Zap className="h-4 w-4 text-[#D89A3E] shrink-0 mt-0.5" />
                 <div className="text-[11px] leading-relaxed">
-                  <p className="font-bold text-indigo-950">
+                  <p className="font-bold text-amethyst-950">
                     Automatic Gemini Vector Embedding
                   </p>
-                  <p className="text-indigo-800/80 mt-0.5">
+                  <p className="text-amethyst-800/80 mt-0.5">
                     Upon saving, the backend will call Google Generative AI to
                     transform <strong>Title + Content</strong> into a
                     mathematical vector representation and store it directly in
@@ -360,7 +359,7 @@ export function AdminAICounsellorKBTab() {
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+                    className="rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-xs font-bold text-ink-700 hover:bg-ink-50 transition"
                   >
                     Discard Changes
                   </button>
@@ -368,16 +367,16 @@ export function AdminAICounsellorKBTab() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#102C57] px-6 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-[#0c2242] disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#1D5A6C] px-6 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-[#103B47] disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
-                      <RefreshCw className="h-4 w-4 animate-spin text-[#EA5C2B]" />
+                      <RefreshCw className="h-4 w-4 animate-spin text-[#D89A3E]" />
                       <span>Vectorizing with Gemini & Saving...</span>
                     </>
                   ) : (
                     <>
-                      <Sparkles className="h-4 w-4 text-[#EA5C2B]" />
+                      <AIStar className="h-4 w-4 text-[#D89A3E]" />
                       <span>
                         {editingId
                           ? "Update & Re-Vectorize"
@@ -394,12 +393,12 @@ export function AdminAICounsellorKBTab() {
         {/* Schema Info (4 cols) */}
         <div className="lg:col-span-4 space-y-6">
           {/* Database Details */}
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5 text-slate-700 text-xs">
-            <h4 className="font-bold text-slate-900 flex items-center gap-1.5 mb-2">
-              <Database className="h-3.5 w-3.5 text-indigo-600" />
+          <div className="rounded-3xl border border-ink-200 bg-ink-50 p-5 text-ink-700 text-xs">
+            <h4 className="font-bold text-ink-900 flex items-center gap-1.5 mb-2">
+              <Database className="h-3.5 w-3.5 text-amethyst-600" />
               <span>Supabase Schema Info</span>
             </h4>
-            <div className="space-y-1.5 text-[11px] font-mono text-slate-600">
+            <div className="space-y-1.5 text-[11px] font-mono text-ink-600">
               <p>
                 • <strong>Table:</strong> <code>ai_counsellor_kb</code>
               </p>
@@ -419,57 +418,57 @@ export function AdminAICounsellorKBTab() {
       </div>
 
       {/* Knowledge Base Entries Table & Search */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-ink-100 pb-4">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">
+            <h3 className="text-sm font-bold text-ink-900">
               Stored Knowledge Base Entries ({filteredEntries.length})
             </h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-ink-500">
               Vectorized entries available in Supabase for the AI Counsellor
             </p>
           </div>
 
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-ink-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search title, content, comment..."
-              className="w-full rounded-xl border border-slate-200 pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:border-[#102C57] focus:outline-none"
+              className="w-full rounded-xl border border-ink-200 pl-8 pr-3 py-1.5 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none"
             />
           </div>
         </div>
 
         {loading ? (
-          <div className="py-12 text-center text-slate-500 text-xs flex items-center justify-center gap-2">
-            <RefreshCw className="h-4 w-4 animate-spin text-[#EA5C2B]" />
+          <div className="py-12 text-center text-ink-500 text-xs flex items-center justify-center gap-2">
+            <RefreshCw className="h-4 w-4 animate-spin text-[#D89A3E]" />
             <span>Loading entries from Supabase `ai_counsellor_kb`...</span>
           </div>
         ) : filteredEntries.length === 0 ? (
-          <div className="py-12 text-center text-slate-500 text-xs">
-            <FileText className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-            <p className="font-bold text-slate-700">
+          <div className="py-12 text-center text-ink-500 text-xs">
+            <FileText className="h-8 w-8 text-ink-300 mx-auto mb-2" />
+            <p className="font-bold text-ink-700">
               No knowledge entries found
             </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-[11px] text-ink-400 mt-0.5">
               {searchQuery
                 ? "No entries match your search query."
                 : "Fill out the form above or pick a 1-click preset to add your first vectorized knowledge entry."}
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-ink-100">
             {filteredEntries.map((entry) => (
               <div
                 key={entry.id}
-                className="py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-slate-50/60 p-3 rounded-2xl transition"
+                className="py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-ink-50/60 p-3 rounded-2xl transition"
               >
                 <div className="space-y-1.5 flex-1">
                   <div className="flex items-center gap-2">
                     <span
-                      className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-600"
+                      className="rounded-md bg-ink-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-ink-600"
                       title={`Full ID: ${entry.id}`}
                     >
                       #
@@ -477,28 +476,28 @@ export function AdminAICounsellorKBTab() {
                         ? `${String(entry.id).slice(0, 8)}...`
                         : entry.id}
                     </span>
-                    <h4 className="text-xs font-bold text-slate-900">
+                    <h4 className="text-xs font-bold text-ink-900">
                       {entry.title}
                     </h4>
                     {entry.hasEmbedding ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[9px] font-bold text-emerald-700">
-                        <CheckCircle2 className="h-2.5 w-2.5 text-emerald-600" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sage-50 border border-sage-200 px-2 py-0.5 text-[9px] font-bold text-sage-700">
+                        <CheckCircle2 className="h-2.5 w-2.5 text-sage-600" />
                         Embedded
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[9px] font-bold text-amber-700">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-gold-50 border border-gold-200 px-2 py-0.5 text-[9px] font-bold text-gold-700">
                         No embedding
                       </span>
                     )}
                   </div>
 
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-ink-600 leading-relaxed">
                     {entry.content}
                   </p>
 
                   {entry.comment && (
-                    <div className="flex items-center gap-1.5 text-[11px] text-amber-800 bg-amber-50/70 border border-amber-200/60 px-2.5 py-1 rounded-lg w-fit">
-                      <MessageSquare className="h-3 w-3 text-amber-600 shrink-0" />
+                    <div className="flex items-center gap-1.5 text-[11px] text-gold-800 bg-gold-50/70 border border-gold-200/60 px-2.5 py-1 rounded-lg w-fit">
+                      <MessageSquare className="h-3 w-3 text-gold-600 shrink-0" />
                       <span>
                         <strong>Admin Note:</strong> {entry.comment}
                       </span>
@@ -506,7 +505,7 @@ export function AdminAICounsellorKBTab() {
                   )}
 
                   {entry.created_date && (
-                    <div className="flex items-center gap-1 text-[10px] text-slate-400">
+                    <div className="flex items-center gap-1 text-[10px] text-ink-400">
                       <Clock className="h-2.5 w-2.5" />
                       <span>
                         Saved: {new Date(entry.created_date).toLocaleString()}
@@ -518,15 +517,15 @@ export function AdminAICounsellorKBTab() {
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     onClick={() => handleEdit(entry)}
-                    className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition"
+                    className="flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-ink-700 hover:bg-ink-100 hover:text-ink-900 transition"
                     title="Edit entry and regenerate vector"
                   >
-                    <Edit3 className="h-3.5 w-3.5 text-indigo-600" />
+                    <Edit3 className="h-3.5 w-3.5 text-amethyst-600" />
                     <span>Edit</span>
                   </button>
                   <button
                     onClick={() => handleDelete(entry.id)}
-                    className="flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50/60 px-2.5 py-1.5 text-[11px] font-semibold text-rose-700 hover:bg-rose-100 transition"
+                    className="flex items-center gap-1 rounded-lg border border-copper-200 bg-copper-50/60 px-2.5 py-1.5 text-[11px] font-semibold text-copper-700 hover:bg-copper-100 transition"
                     title="Delete from Supabase"
                   >
                     <Trash2 className="h-3.5 w-3.5" />

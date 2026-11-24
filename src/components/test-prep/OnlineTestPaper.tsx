@@ -84,13 +84,13 @@ export function OnlineTestPaper({ examShortName, paper, submitting, error, onSub
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#D89A3E]">
             {examShortName} Mock Test
           </p>
-          <p className="text-xs font-semibold text-slate-500">
+          <p className="text-xs font-semibold text-ink-500">
             {answeredCount} of {total} answered
           </p>
         </div>
         <div
           className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-bold tabular-nums ${
-            lowTime ? "bg-red-50 text-red-600" : "bg-[#103B47]/5 text-[#103B47]"
+            lowTime ? "bg-copper-50 text-copper-600" : "bg-[#103B47]/5 text-[#103B47]"
           }`}
           aria-live={lowTime ? "polite" : "off"}
         >
@@ -101,21 +101,21 @@ export function OnlineTestPaper({ examShortName, paper, submitting, error, onSub
 
       <div className="rounded-3xl border border-[#D9CFB8]/80 bg-white p-6 sm:p-8 shadow-sm">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs font-bold text-slate-400">
+          <span className="text-xs font-bold text-ink-400">
             Question {current + 1} / {total}
           </span>
-          <span className="rounded-full bg-[#FDFCF7] border border-[#D9CFB8]/70 px-3 py-1 text-[11px] font-semibold text-slate-600">
+          <span className="rounded-full bg-[#FDFCF7] border border-[#D9CFB8]/70 px-3 py-1 text-[11px] font-semibold text-ink-600">
             {question.section}
           </span>
         </div>
 
         {question.passage && (
-          <blockquote className="mt-4 rounded-2xl border-l-4 border-[#D89A3E] bg-[#FDFCF7] p-4 text-sm leading-relaxed text-slate-700">
+          <blockquote className="mt-4 rounded-2xl border-l-4 border-[#D89A3E] bg-[#FDFCF7] p-4 text-sm leading-relaxed text-ink-700">
             {question.passage}
           </blockquote>
         )}
 
-        <h2 className="mt-4 whitespace-pre-line text-base font-bold text-slate-900">
+        <h2 className="mt-4 whitespace-pre-line text-base font-bold text-ink-900">
           {question.prompt}
         </h2>
 
@@ -128,8 +128,8 @@ export function OnlineTestPaper({ examShortName, paper, submitting, error, onSub
                 key={idx}
                 className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition ${
                   selected
-                    ? "border-[#D89A3E] bg-[#D89A3E]/10 text-slate-900"
-                    : "border-[#D9CFB8] bg-white text-slate-700 hover:bg-[#FDFCF7]"
+                    ? "border-[#D89A3E] bg-[#D89A3E]/10 text-ink-900"
+                    : "border-[#D9CFB8] bg-white text-ink-700 hover:bg-[#FDFCF7]"
                 }`}
               >
                 <input
@@ -146,7 +146,7 @@ export function OnlineTestPaper({ examShortName, paper, submitting, error, onSub
         </fieldset>
 
         {error && (
-          <p role="alert" className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-600">
+          <p role="alert" className="mt-4 rounded-xl bg-copper-50 px-3 py-2 text-xs font-semibold text-copper-600">
             {error}
           </p>
         )}
@@ -167,7 +167,7 @@ export function OnlineTestPaper({ examShortName, paper, submitting, error, onSub
               type="button"
               onClick={handleFinish}
               disabled={submitting}
-              className="min-h-[44px] rounded-xl bg-[#D89A3E] px-5 py-2 text-sm font-bold text-slate-950 shadow-md hover:bg-[#c4872f] inline-flex items-center gap-2 disabled:opacity-70"
+              className="min-h-[44px] rounded-xl bg-[#D89A3E] px-5 py-2 text-sm font-bold text-ink-950 shadow-md hover:bg-[#EBC783] inline-flex items-center gap-2 disabled:opacity-70"
             >
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               {submitting ? "Submitting…" : "Submit Test"}
@@ -198,7 +198,7 @@ export function OnlineTestPaper({ examShortName, paper, submitting, error, onSub
                 ? "bg-[#103B47] text-white"
                 : answers[q.id] !== undefined
                   ? "bg-[#D89A3E]/20 text-[#103B47]"
-                  : "border border-[#D9CFB8] bg-white text-slate-500"
+                  : "border border-[#D9CFB8] bg-white text-ink-500"
             }`}
           >
             {idx + 1}

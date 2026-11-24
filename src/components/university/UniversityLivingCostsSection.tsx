@@ -22,9 +22,9 @@ interface Props {
 type CostKey = keyof LivingCostsSuggestion;
 
 const STATUS_STYLES: Record<ChangeRequestStatus, string> = {
-  pending: "bg-amber-100 text-amber-800",
-  approved: "bg-emerald-100 text-emerald-800",
-  rejected: "bg-rose-100 text-rose-700",
+  pending: "bg-gold-100 text-gold-800",
+  approved: "bg-sage-100 text-sage-800",
+  rejected: "bg-copper-100 text-copper-700",
 };
 
 const toInput = (v: number | null | undefined) =>
@@ -158,17 +158,17 @@ export function UniversityLivingCostsSection({ city }: Props) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs text-xs space-y-5">
-        <div className="flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs text-xs space-y-5">
+        <div className="flex flex-col gap-3 border-b border-ink-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50">
-              <Home className="h-4 w-4 text-[#EA5C2B]" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50">
+              <Home className="h-4 w-4 text-[#D89A3E]" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-[#102C57]">
+              <h3 className="text-sm font-black text-[#1D5A6C]">
                 Student Living Costs
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-ink-500">
                 Typical monthly costs in {city ? city.cityName : "your city"},
                 in INR. They appear on your profile and are used by the Cost
                 Calculator. The AbroadRoute team keeps them for each city; if
@@ -181,21 +181,21 @@ export function UniversityLivingCostsSection({ city }: Props) {
               onClick={openForm}
               disabled={Boolean(pending)}
               title={pending ? "You already have a suggestion waiting for review" : undefined}
-              className="flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2 font-bold text-[#102C57] hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+              className="flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-ink-200 px-4 py-2 font-bold text-[#1D5A6C] hover:bg-ink-50 disabled:opacity-50 cursor-pointer"
             >
-              <FilePenLine className="h-3.5 w-3.5 text-[#EA5C2B]" />
+              <FilePenLine className="h-3.5 w-3.5 text-[#D89A3E]" />
               {pending ? "Suggestion Pending" : "Suggest an Update"}
             </button>
           )}
         </div>
 
         {message && (
-          <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 font-semibold text-emerald-800">
+          <p className="rounded-xl border border-sage-200 bg-sage-50 px-3 py-2 font-semibold text-sage-800">
             {message}
           </p>
         )}
         {error && (
-          <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 font-semibold text-rose-700">
+          <p className="rounded-xl border border-copper-200 bg-copper-50 px-3 py-2 font-semibold text-copper-700">
             {error}
           </p>
         )}
@@ -203,7 +203,7 @@ export function UniversityLivingCostsSection({ city }: Props) {
         {city ? (
           formOpen ? (
             <form onSubmit={submit} className="space-y-4">
-              <p className="text-slate-600">
+              <p className="text-ink-600">
                 Correct the figures that are wrong for {city.cityName}. Leave a
                 field blank if you don&apos;t know it.
               </p>
@@ -212,7 +212,7 @@ export function UniversityLivingCostsSection({ city }: Props) {
                   <div key={f.key}>
                     <label
                       htmlFor={`living-${f.key}`}
-                      className="mb-1 block font-bold text-slate-700"
+                      className="mb-1 block font-bold text-ink-700"
                     >
                       {f.label} (INR / month)
                     </label>
@@ -225,9 +225,9 @@ export function UniversityLivingCostsSection({ city }: Props) {
                       onChange={(e) =>
                         setValues((prev) => ({ ...prev, [f.key]: e.target.value }))
                       }
-                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-900 font-semibold focus:border-[#102C57] focus:outline-none"
+                      className="w-full rounded-xl border border-ink-200 px-3 py-2 text-ink-900 font-semibold focus:border-[#1D5A6C] focus:outline-none"
                     />
-                    <p className="mt-1 text-[11px] text-slate-400">
+                    <p className="mt-1 text-[11px] text-ink-400">
                       Now:{" "}
                       {city[f.key] !== null
                         ? `${formatCurrency(city[f.key] as number)}/month`
@@ -239,7 +239,7 @@ export function UniversityLivingCostsSection({ city }: Props) {
               <div>
                 <label
                   htmlFor="living-reason"
-                  className="mb-1 block font-bold text-slate-700"
+                  className="mb-1 block font-bold text-ink-700"
                 >
                   Source or reason (optional)
                 </label>
@@ -250,26 +250,26 @@ export function UniversityLivingCostsSection({ city }: Props) {
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="e.g. Our 2026 accommodation guide lists student rooms from ₹60,000/month."
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-900 focus:border-[#102C57] focus:outline-none"
+                  className="w-full rounded-xl border border-ink-200 px-3 py-2 text-ink-900 focus:border-[#1D5A6C] focus:outline-none"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setFormOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-xl border border-ink-200 px-4 py-2 font-bold text-ink-600 hover:bg-ink-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#102C57] px-4 py-2 font-bold text-white hover:bg-[#0c2242] disabled:opacity-50 cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2 font-bold text-white hover:bg-[#103B47] disabled:opacity-50 cursor-pointer"
                 >
                   {busy ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#EA5C2B]" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D89A3E]" />
                   ) : (
-                    <Send className="h-3.5 w-3.5 text-[#EA5C2B]" />
+                    <Send className="h-3.5 w-3.5 text-[#D89A3E]" />
                   )}
                   Send Suggestion
                 </button>
@@ -280,8 +280,8 @@ export function UniversityLivingCostsSection({ city }: Props) {
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {LIVING_COST_FIELDS.map((f) => (
                   <div key={f.key}>
-                    <dt className="font-bold text-slate-700 mb-1">{f.label}</dt>
-                    <dd className="text-slate-800">
+                    <dt className="font-bold text-ink-700 mb-1">{f.label}</dt>
+                    <dd className="text-ink-800">
                       {city[f.key] !== null ? (
                         `${formatCurrency(city[f.key] as number)} / month`
                       ) : (
@@ -292,13 +292,13 @@ export function UniversityLivingCostsSection({ city }: Props) {
                 ))}
               </dl>
 
-              <p className="border-t border-slate-100 pt-4 text-slate-600">
+              <p className="border-t border-ink-100 pt-4 text-ink-600">
                 Estimated monthly total:{" "}
-                <strong className="text-[#102C57]">
+                <strong className="text-[#1D5A6C]">
                   {monthlyTotal > 0 ? formatCurrency(monthlyTotal) : "Not set"}
                 </strong>
                 {city.bufferPercentage ? (
-                  <span className="text-slate-400">
+                  <span className="text-ink-400">
                     {" "}
                     (the calculator adds a {city.bufferPercentage}% buffer)
                   </span>
@@ -307,7 +307,7 @@ export function UniversityLivingCostsSection({ city }: Props) {
             </>
           )
         ) : (
-          <p className="text-slate-600">
+          <p className="text-ink-600">
             No city is linked to your university yet, so no living costs are
             shown. Send a City change request from your Overview tab.
           </p>
@@ -315,9 +315,9 @@ export function UniversityLivingCostsSection({ city }: Props) {
       </div>
 
       {requests.length > 0 && (
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs text-xs">
-          <h3 className="text-sm font-black text-[#102C57]">Your Suggestions</h3>
-          <ul className="mt-3 divide-y divide-slate-100">
+        <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs text-xs">
+          <h3 className="text-sm font-black text-[#1D5A6C]">Your Suggestions</h3>
+          <ul className="mt-3 divide-y divide-ink-100">
             {requests.map((r) => (
               <li
                 key={r.id}
@@ -330,15 +330,15 @@ export function UniversityLivingCostsSection({ city }: Props) {
                     >
                       {CHANGE_REQUEST_STATUS_LABELS[r.status]}
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-ink-400">
                       Sent {new Date(r.createdAt).toLocaleDateString()}
                     </span>
                   </div>
-                  <p className="mt-1 font-semibold text-slate-800 break-words">
+                  <p className="mt-1 font-semibold text-ink-800 break-words">
                     {r.requestedValue}
                   </p>
                   {r.adminNote && (
-                    <p className="mt-1 text-[11px] text-slate-500 whitespace-pre-line">
+                    <p className="mt-1 text-[11px] text-ink-500 whitespace-pre-line">
                       <strong>Note from our team:</strong> {r.adminNote}
                     </p>
                   )}
@@ -346,7 +346,7 @@ export function UniversityLivingCostsSection({ city }: Props) {
                 {r.status === "pending" && (
                   <button
                     onClick={() => cancel(r)}
-                    className="flex items-center gap-1 self-start rounded-lg border border-slate-200 px-2.5 py-1 font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="flex items-center gap-1 self-start rounded-lg border border-ink-200 px-2.5 py-1 font-bold text-ink-600 hover:bg-ink-50 cursor-pointer"
                   >
                     <X className="h-3 w-3" /> Cancel
                   </button>

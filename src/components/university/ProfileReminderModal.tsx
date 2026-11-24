@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Sparkles, X } from "lucide-react";
+import { X } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import type {
   CompletenessAction,
   ProfileCompleteness,
@@ -88,7 +89,7 @@ export function ProfileReminderModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 p-4 backdrop-blur-[2px] sm:items-center motion-safe:animate-overlay-in"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink-900/40 p-4 backdrop-blur-[2px] sm:items-center motion-safe:animate-overlay-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) close(DAY);
       }}
@@ -100,13 +101,13 @@ export function ProfileReminderModal({
         className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl motion-safe:animate-reminder-in"
       >
         <div className="flex items-start justify-between gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-50">
-            <Sparkles className="h-5 w-5 text-[#EA5C2B]" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-copper-50">
+            <AIStar className="h-5 w-5 text-[#D89A3E]" />
           </span>
           <button
             onClick={() => close(DAY)}
             aria-label="Close"
-            className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+            className="rounded-full p-1.5 text-ink-400 hover:bg-ink-100 hover:text-ink-600 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -114,11 +115,11 @@ export function ProfileReminderModal({
 
         <h2
           id="profile-reminder-title"
-          className="mt-4 text-lg font-black text-[#102C57]"
+          className="mt-4 text-lg font-black text-[#1D5A6C]"
         >
           Your profile is {percent}% complete
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-ink-600">
           {level} profile · {nextLevel.min - percent}% more to reach{" "}
           {nextLevel.name}.{" "}
           {nextLevel.name === "Complete"
@@ -127,7 +128,7 @@ export function ProfileReminderModal({
         </p>
 
         <div
-          className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100"
+          className="mt-4 h-2 overflow-hidden rounded-full bg-ink-100"
           role="progressbar"
           aria-valuenow={percent}
           aria-valuemin={0}
@@ -135,12 +136,12 @@ export function ProfileReminderModal({
           aria-label="Profile completeness"
         >
           <div
-            className="h-2 rounded-full bg-[#EA5C2B]"
+            className="h-2 rounded-full bg-[#D89A3E]"
             style={{ width: `${percent}%` }}
           />
         </div>
 
-        <p className="mt-5 text-xs font-bold uppercase tracking-wider text-slate-500">
+        <p className="mt-5 text-xs font-bold uppercase tracking-wider text-ink-500">
           Next steps · up to +{gainAvailable}%
         </p>
         <ul className="mt-2 space-y-2">
@@ -151,10 +152,10 @@ export function ProfileReminderModal({
                   close(DAY);
                   onAction(s.action);
                 }}
-                className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 px-3.5 py-2.5 text-left text-sm hover:border-[#102C57] hover:bg-slate-50 cursor-pointer"
+                className="flex w-full items-center justify-between gap-3 rounded-xl border border-ink-200 px-3.5 py-2.5 text-left text-sm hover:border-[#1D5A6C] hover:bg-ink-50 cursor-pointer"
               >
-                <span className="font-bold text-slate-900">{s.title}</span>
-                <span className="shrink-0 rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-black text-[#B8451C]">
+                <span className="font-bold text-ink-900">{s.title}</span>
+                <span className="shrink-0 rounded-full bg-copper-50 px-2 py-0.5 text-[11px] font-black text-[#A67E2F]">
                   +{s.points}%
                 </span>
               </button>
@@ -165,7 +166,7 @@ export function ProfileReminderModal({
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button
             onClick={() => close(SNOOZE_DAYS * DAY)}
-            className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
+            className="rounded-xl border border-ink-200 px-4 py-2.5 text-sm font-bold text-ink-600 hover:bg-ink-50 cursor-pointer"
           >
             Remind me later
           </button>
@@ -175,7 +176,7 @@ export function ProfileReminderModal({
               close(DAY);
               onAction(steps[0].action);
             }}
-            className="rounded-xl bg-[#102C57] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0c2242] cursor-pointer"
+            className="rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#103B47] cursor-pointer"
           >
             Do it now
           </button>

@@ -172,7 +172,7 @@ export function DeadlineTrackerClient() {
             <Clock className="h-3.5 w-3.5 text-[#D89A3E]" />
             <span>Intake Milestones & Reminders</span>
           </div>
-          <h1 className="font-serif text-3xl font-black text-[#103B47] sm:text-4xl lg:text-5xl">
+          <h1 className="font-display text-3xl font-black text-[#103B47] sm:text-4xl lg:text-5xl">
             Study Abroad Intake Deadline Tracker
           </h1>
           <p className="mt-3 max-w-3xl text-xs sm:text-sm md:text-base leading-relaxed text-[#6B6B6B]">
@@ -284,7 +284,7 @@ export function DeadlineTrackerClient() {
                       <span
                         className={
                           days <= 30
-                            ? "font-bold text-[#B5452F]"
+                            ? "font-bold text-[#B8593E]"
                             : "text-[#6B6B6B]"
                         }
                       >
@@ -305,7 +305,7 @@ export function DeadlineTrackerClient() {
             <div className="lg:col-span-8 min-w-0 rounded-2xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-4">
                 <div className="min-w-0">
-                  <h2 className="text-lg font-serif font-bold text-[#103B47]">
+                  <h2 className="text-lg font-display font-bold text-[#103B47]">
                     Application Milestones Countdown Schedule
                   </h2>
                   <p className="text-xs text-[#6B6B6B] mt-0.5">
@@ -441,12 +441,12 @@ export function DeadlineTrackerClient() {
             </div>
 
             {/* Right: Reminder Subscription Box */}
-            <div className="lg:col-span-4 rounded-2xl border border-[#1D5A6C] bg-gradient-to-br from-[#103B47] via-[#103B47] to-[#0B2830] p-6 sm:p-8 text-[#FDFCF7] shadow-xl flex flex-col justify-between">
+            <div className="lg:col-span-4 rounded-2xl border border-[#1D5A6C] bg-gradient-to-br from-[#103B47] via-[#103B47] to-[#103B47] p-6 sm:p-8 text-[#FDFCF7] shadow-xl flex flex-col justify-between">
               <div>
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#EBC783] mb-4">
                   <Bell className="h-5 w-5 text-[#D89A3E]" />
                 </div>
-                <h3 className="text-base font-serif font-bold text-white">
+                <h3 className="text-base font-display font-bold text-white">
                   Set Automated Deadline Reminders
                 </h3>
                 <p className="text-xs text-[#A8CDBD] mt-1.5 leading-relaxed">
@@ -471,7 +471,7 @@ export function DeadlineTrackerClient() {
                     className="mt-6 space-y-3.5"
                   >
                     {accountPhone ? (
-                      <div className="rounded-xl border border-[#1D5A6C] bg-[#0B2830]/80 px-3.5 py-2.5">
+                      <div className="rounded-xl border border-[#1D5A6C] bg-[#103B47]/80 px-3.5 py-2.5">
                         <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#A8CDBD]">
                           Alerts will be sent on WhatsApp to
                         </p>
@@ -484,7 +484,7 @@ export function DeadlineTrackerClient() {
                         <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#A8CDBD] mb-1">
                           WhatsApp Number
                         </label>
-                        <div className="flex min-h-[44px] w-full rounded-xl border border-[#1D5A6C] bg-[#0B2830]/80 focus-within:border-[#D89A3E]">
+                        <div className="flex min-h-[44px] w-full rounded-xl border border-[#1D5A6C] bg-[#103B47]/80 focus-within:border-[#D89A3E]">
                           <span className="flex items-center pl-3.5 pr-2 text-xs font-mono font-semibold text-[#A8CDBD] border-r border-[#1D5A6C]">
                             +91
                           </span>
@@ -508,14 +508,14 @@ export function DeadlineTrackerClient() {
                     )}
 
                     {reminderError && (
-                      <p className="text-[11px] font-medium text-rose-300">
+                      <p className="text-[11px] font-medium text-copper-300">
                         {reminderError}
                       </p>
                     )}
 
                     <button
                       type="submit"
-                      className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3 text-xs sm:text-sm font-bold text-[#103B47] shadow-lg transition hover:bg-[#c4872d] active:scale-98 cursor-pointer mt-2"
+                      className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3 text-xs sm:text-sm font-bold text-[#103B47] shadow-lg transition hover:bg-[#EBC783] active:scale-98 cursor-pointer mt-2"
                     >
                       <Bell className="h-4 w-4" />
                       <span>Activate 6-Stage Deadline Alerts →</span>

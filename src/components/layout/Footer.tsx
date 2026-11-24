@@ -22,7 +22,7 @@ export function Footer() {
       {/* Main Taxonomy Directory — Brand Header + 6 Columns */}
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         {/* Brand Header & Mandate */}
-        <div className="mb-12 flex flex-col items-start justify-between gap-6 border-b border-slate-800/80 pb-10 md:flex-row md:items-center">
+        <div className="mb-12 flex flex-col items-start justify-between gap-6 border-b border-ink-800/80 pb-10 md:flex-row md:items-center">
           <BrandLogo
             variant="wordmark"
             theme="dark"
@@ -30,7 +30,7 @@ export function Footer() {
             showTagline={false}
           />
 
-          <p className="max-w-md text-xs leading-relaxed text-slate-400">
+          <p className="max-w-md text-xs leading-relaxed text-ink-400">
             <FooterCompanyCredit />
             Empowering Indian students with zero-bias admissions intelligence
             across{" "}
@@ -52,7 +52,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#destinations-grid"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   <FooterCatalogCount of="destinations" label="Destinations" />
                 </Link>
@@ -60,7 +60,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#programs-grid"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   <FooterCatalogCount of="programs" label="Disciplines" />
                 </Link>
@@ -68,7 +68,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/universities"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Universities
                 </Link>
@@ -76,7 +76,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/cost-calculator"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Cost Calculator
                 </Link>
@@ -84,7 +84,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/compare/universities"
-                  className="text-slate-400 hover:text-white transition font-semibold text-[#EA5C2B]"
+                  className="text-ink-400 hover:text-white transition font-semibold text-[#D89A3E]"
                 >
                   University Compare Matrix
                 </Link>
@@ -92,7 +92,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/compare/courses"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Course & Degree Compare
                 </Link>
@@ -100,7 +100,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/blog"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Editorial Guides
                 </Link>
@@ -137,7 +137,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/test-prep"
-                  className="font-semibold text-[#EA5C2B] hover:text-white transition"
+                  className="font-semibold text-[#D89A3E] hover:text-white transition"
                 >
                   ★ Test Prep Hub
                 </Link>
@@ -146,7 +146,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/cost-calculator"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Cost Calculator
                 </Link>
@@ -154,7 +154,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/compare/universities"
-                  className="text-slate-400 hover:text-white transition font-semibold text-[#EA5C2B]"
+                  className="text-ink-400 hover:text-white transition font-semibold text-[#D89A3E]"
                 >
                   University Compare Matrix
                 </Link>
@@ -162,7 +162,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/compare/courses"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Course & Degree Compare
                 </Link>
@@ -170,7 +170,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/blog"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Editorial Guides
                 </Link>
@@ -187,7 +187,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   About AbroadRoute
                 </Link>
@@ -195,7 +195,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Contact Admissions Desk
                 </Link>
@@ -203,7 +203,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/portal/buyer"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   B2B Consultant Portal
                 </Link>
@@ -211,7 +211,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/portal/university"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   University Partners
                 </Link>
@@ -219,7 +219,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/dashboard/student"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Student Dashboard
                 </Link>
@@ -236,7 +236,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/privacy-policy"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Privacy Policy
                 </Link>
@@ -244,7 +244,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/terms-of-service"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Terms of Service
                 </Link>
@@ -252,7 +252,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/refund-policy"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Refund & Cancellation
                 </Link>
@@ -260,7 +260,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/dpdp-consent"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   DPDP Act 2023 Consent
                 </Link>
@@ -268,7 +268,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/sitemap"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   HTML Sitemap
                 </Link>
@@ -276,7 +276,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/login"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Authorized Sign In
                 </Link>
@@ -284,7 +284,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/signup"
-                  className="text-slate-400 hover:text-white transition"
+                  className="text-ink-400 hover:text-white transition"
                 >
                   Student Registration
                 </Link>
@@ -294,10 +294,10 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar with Parent Entity & Legal Notice */}
-        <div className="mt-14 flex flex-col items-center justify-between border-t border-slate-800 pt-8 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between border-t border-ink-800 pt-8 text-xs text-ink-500 sm:flex-row">
           <div className="flex flex-col gap-1 text-center sm:text-left">
             <FooterLegalLine />
-            <p className="mt-1 text-[11px] text-slate-400">
+            <p className="mt-1 text-[11px] text-ink-400">
               Website developed by{" "}
               <a
                 href="https://magicworksitsolutions.com"
@@ -312,23 +312,23 @@ export function Footer() {
           <div className="footer-legal-links mt-4 flex gap-6 sm:mt-0">
             <Link
               href="/privacy-policy"
-              className="hover:text-slate-300 transition"
+              className="hover:text-ink-300 transition"
             >
               Privacy
             </Link>
             <Link
               href="/terms-of-service"
-              className="hover:text-slate-300 transition"
+              className="hover:text-ink-300 transition"
             >
               Terms
             </Link>
             <Link
               href="/dpdp-consent"
-              className="hover:text-slate-300 transition"
+              className="hover:text-ink-300 transition"
             >
               DPDP
             </Link>
-            <Link href="/about" className="hover:text-slate-300 transition">
+            <Link href="/about" className="hover:text-ink-300 transition">
               About
             </Link>
           </div>

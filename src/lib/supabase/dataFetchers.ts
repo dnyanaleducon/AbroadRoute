@@ -1,5 +1,6 @@
 import { supabase, getAuthHeaders } from "./client";
 import { supabaseAdmin } from "./server";
+import { sortCountriesForDisplay } from "@/lib/data/countryOrder";
 import {
   City,
   Country,
@@ -60,7 +61,7 @@ export async function fetchLiveCountries(): Promise<Country[]> {
           Array.isArray(json.countries) &&
           json.countries.length > 0
         ) {
-          return json.countries;
+          return sortCountriesForDisplay(json.countries);
         }
       }
     } catch (err) {
@@ -90,7 +91,7 @@ export async function fetchLiveCountries(): Promise<Country[]> {
   }
 
   // Live exchange rates; the stored rate stays as the fallback
-  return withLiveExchangeRates(list);
+  return sortCountriesForDisplay(await withLiveExchangeRates(list));
 }
 
 export async function fetchLiveUniversities(): Promise<University[]> {

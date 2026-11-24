@@ -11,14 +11,13 @@ import {
   Compass,
   ShieldCheck,
   ArrowRight,
-  Sparkles,
   Clock,
   Trash2,
   Loader2,
   FileText,
   Calculator,
-  Bot,
 } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import { SearchResultItem } from "@/app/api/search/route";
 import { useHomeModals } from "@/components/home/HomeClientContext";
 import { CountryFlag } from "@/components/ui/CountryFlag";
@@ -255,7 +254,7 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
       const countrySlug =
         item.countrySlug || item.url.replace("/study-in-", "");
       return (
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-50 border border-slate-200 shadow-2xs overflow-hidden">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink-50 border border-ink-200 shadow-2xs overflow-hidden">
           <CountryFlag
             code={item.countryCode || countrySlug}
             countryName={item.title.replace("Study in ", "")}
@@ -342,7 +341,7 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
     }
 
     return (
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink-100 text-ink-600">
         <Search className="h-4 w-4" />
       </span>
     );
@@ -350,7 +349,7 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 p-3 sm:p-6 pt-12 sm:pt-20 backdrop-blur-sm animate-in fade-in duration-150 font-sans"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-ink-950/60 p-3 sm:p-6 pt-12 sm:pt-20 backdrop-blur-sm animate-in fade-in duration-150 font-sans"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -364,7 +363,7 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
           {isLoading ? (
             <Loader2 className="h-5 w-5 text-[#1D5A6C] animate-spin shrink-0" />
           ) : (
-            <Search className="h-5 w-5 text-slate-400 shrink-0" />
+            <Search className="h-5 w-5 text-ink-400 shrink-0" />
           )}
           <input
             ref={inputRef}
@@ -372,7 +371,7 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search universities, courses, programs, countries, guides, tools..."
-            className="flex-1 border-0 bg-transparent px-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-0 font-sans font-normal"
+            className="flex-1 border-0 bg-transparent px-3 text-sm sm:text-base text-ink-900 placeholder-ink-400 focus:outline-none focus:ring-0 font-sans font-normal"
           />
           {query && (
             <button
@@ -380,7 +379,7 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
                 setQuery("");
                 inputRef.current?.focus();
               }}
-              className="p-1 text-slate-400 hover:text-slate-600 rounded-md hover:bg-slate-100 transition mr-1 cursor-pointer"
+              className="p-1 text-ink-400 hover:text-ink-600 rounded-md hover:bg-ink-100 transition mr-1 cursor-pointer"
               title="Clear search"
             >
               <X className="h-4 w-4" />
@@ -481,7 +480,7 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
               {/* Popular Database Searches */}
               <div>
                 <div className="mb-2 flex items-center gap-1.5 px-1 text-[11px] font-bold uppercase tracking-wider text-[#6B6B6B]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#D89A3E]" />
+                  <AIStar className="h-3.5 w-3.5 text-[#D89A3E]" />
                   Popular Suggestions
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -570,12 +569,12 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
                 <div className="py-10 text-center space-y-4">
                   <div className="flex justify-center">
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D89A3E]/15 text-[#D89A3E] border border-[#D89A3E]/30 shadow-2xs">
-                      <Bot className="h-7 w-7" />
+                      <AIStar className="h-7 w-7" />
                     </div>
                   </div>
                   <div className="space-y-1">
                     <p className="text-base font-display font-medium text-[#103B47]">
-                      Nothing exact — but our AI Counsellor can help you explore
+                      Nothing exact — but the Study Abroad AI Counsellor can help you explore
                     </p>
                     <p className="text-[12px] text-[#6B6B6B] max-w-md mx-auto font-sans">
                       Get instant personalized recommendations, eligibility
@@ -594,9 +593,9 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
                       }}
                       className="inline-flex items-center gap-2 rounded-xl bg-[#1D5A6C] px-5 py-2.5 text-xs font-sans font-medium text-[#F5EFE0] shadow-md hover:bg-[#103B47] transition cursor-pointer"
                     >
-                      <Sparkles className="h-3.5 w-3.5 text-[#D89A3E]" />
+                      <AIStar className="h-3.5 w-3.5 text-[#D89A3E]" />
                       <span>
-                        Ask AI Counsellor about &ldquo;{query}&rdquo; →
+                        Ask Study Abroad AI Counsellor about &ldquo;{query}&rdquo; →
                       </span>
                     </button>
                   </div>

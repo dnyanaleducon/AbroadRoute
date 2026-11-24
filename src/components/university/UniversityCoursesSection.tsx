@@ -60,14 +60,14 @@ const toForm = (c: UniversityCourse): CourseForm => ({
 });
 
 const STATUS_STYLES: Record<CourseStatus, string> = {
-  pending: "bg-amber-50 text-amber-800 border-amber-200",
-  approved: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  rejected: "bg-rose-50 text-rose-700 border-rose-200",
+  pending: "bg-gold-50 text-gold-800 border-gold-200",
+  approved: "bg-sage-50 text-sage-800 border-sage-200",
+  rejected: "bg-copper-50 text-copper-700 border-copper-200",
 };
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 py-2 px-3 text-slate-800 focus:border-[#102C57] focus:outline-none bg-white";
-const labelClass = "block font-bold text-slate-700 mb-1";
+  "w-full rounded-xl border border-ink-200 py-2 px-3 text-ink-800 focus:border-[#1D5A6C] focus:outline-none bg-white";
+const labelClass = "block font-bold text-ink-700 mb-1";
 
 export function UniversityCoursesSection({
   programsCatalog,
@@ -244,17 +244,17 @@ export function UniversityCoursesSection({
     : [];
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+    <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-100 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-[#102C57]">
-            <BookOpen className="h-4 w-4 text-[#EA5C2B]" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50 text-[#1D5A6C]">
+            <BookOpen className="h-4 w-4 text-[#D89A3E]" />
           </div>
           <div>
-            <h3 className="text-sm font-black text-[#102C57]">
+            <h3 className="text-sm font-black text-[#1D5A6C]">
               Your Courses
             </h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-ink-500">
               Add specific courses you offer, such as &ldquo;MSc
               Robotics&rdquo;. Each course is reviewed by our team and appears
               on your public profile once approved.
@@ -263,19 +263,19 @@ export function UniversityCoursesSection({
         </div>
         <button
           onClick={openAdd}
-          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#102C57] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0c2242] cursor-pointer shrink-0"
+          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] cursor-pointer shrink-0"
         >
-          <Plus className="h-4 w-4 text-[#EA5C2B]" />
+          <Plus className="h-4 w-4 text-[#D89A3E]" />
           Request New Course
         </button>
       </div>
 
       {notice && (
-        <div className="mb-4 flex items-start justify-between gap-3 rounded-xl border border-indigo-100 bg-indigo-50/60 p-3 text-xs font-semibold text-[#102C57]">
+        <div className="mb-4 flex items-start justify-between gap-3 rounded-xl border border-amethyst-100 bg-amethyst-50/60 p-3 text-xs font-semibold text-[#1D5A6C]">
           <span>{notice}</span>
           <button
             onClick={() => setNotice(null)}
-            className="text-slate-400 hover:text-slate-600"
+            className="text-ink-400 hover:text-ink-600"
             aria-label="Dismiss"
           >
             <X className="h-4 w-4" />
@@ -284,12 +284,12 @@ export function UniversityCoursesSection({
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-10 text-xs text-slate-500">
+        <div className="flex items-center justify-center gap-2 py-10 text-xs text-ink-500">
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading courses…
         </div>
       ) : courses.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 py-10 text-center text-xs text-slate-500">
+        <div className="rounded-2xl border border-dashed border-ink-200 bg-ink-50 py-10 text-center text-xs text-ink-500">
           No courses submitted yet. Use &ldquo;Request New Course&rdquo; to add
           one.
         </div>
@@ -298,12 +298,12 @@ export function UniversityCoursesSection({
           {courses.map((c) => (
             <div
               key={c.id}
-              className="rounded-2xl border border-slate-200 p-4 text-xs"
+              className="rounded-2xl border border-ink-200 p-4 text-xs"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="text-sm font-black text-[#102C57]">
+                    <h4 className="text-sm font-black text-[#1D5A6C]">
                       {c.name}
                     </h4>
                     <span
@@ -317,7 +317,7 @@ export function UniversityCoursesSection({
                       {COURSE_STATUS_LABELS[c.status]}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-[11px] text-ink-500">
                     {[c.programName ?? "Other stream", c.level, c.duration]
                       .filter(Boolean)
                       .join(" • ")}
@@ -329,7 +329,7 @@ export function UniversityCoursesSection({
                       {c.disciplines.map((d) => (
                         <span
                           key={d}
-                          className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700"
+                          className="rounded-md bg-ink-100 px-2 py-0.5 text-[11px] font-semibold text-ink-700"
                         >
                           {d}
                         </span>
@@ -337,14 +337,14 @@ export function UniversityCoursesSection({
                     </div>
                   )}
                   {c.status === "rejected" && (
-                    <p className="mt-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-700">
+                    <p className="mt-2 rounded-lg bg-copper-50 px-2.5 py-1.5 text-[11px] text-copper-700">
                       <strong>Reviewer note:</strong>{" "}
                       {c.adminNote ?? <NotProvided />} Edit the course to send
                       it for review again.
                     </p>
                   )}
                   {c.status === "approved" && c.adminNote && (
-                    <p className="mt-2 text-[11px] text-slate-500">
+                    <p className="mt-2 text-[11px] text-ink-500">
                       <strong>Reviewer note:</strong> {c.adminNote}
                     </p>
                   )}
@@ -352,15 +352,15 @@ export function UniversityCoursesSection({
                 <div className="flex items-center gap-2 self-start shrink-0">
                   <button
                     onClick={() => openEdit(c)}
-                    className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl border border-ink-200 bg-ink-50 px-3 py-1.5 font-bold text-ink-700 hover:bg-ink-100 cursor-pointer"
                   >
-                    <Pencil className="h-3.5 w-3.5 text-[#EA5C2B]" />
+                    <Pencil className="h-3.5 w-3.5 text-[#D89A3E]" />
                     Edit
                   </button>
                   <button
                     onClick={() => handleDelete(c)}
                     disabled={deletingId === c.id}
-                    className="flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-50 cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl border border-copper-200 bg-copper-50 px-3 py-1.5 font-bold text-copper-700 hover:bg-copper-100 disabled:opacity-50 cursor-pointer"
                   >
                     {deletingId === c.id ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -377,19 +377,19 @@ export function UniversityCoursesSection({
       )}
 
       {form && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/60 p-4 backdrop-blur-xs">
           <form
             onSubmit={handleSave}
-            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl text-xs"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-ink-200 bg-white p-6 shadow-2xl text-xs"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-black text-[#102C57]">
+            <div className="flex items-center justify-between border-b border-ink-100 pb-3">
+              <h3 className="text-base font-black text-[#1D5A6C]">
                 {editingId ? "Edit Course" : "Request New Course"}
               </h3>
               <button
                 type="button"
                 onClick={closeForm}
-                className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-full p-1 text-ink-400 hover:bg-ink-100 hover:text-ink-600"
                 aria-label="Close"
               >
                 <X className="h-4 w-4" />
@@ -484,8 +484,8 @@ export function UniversityCoursesSection({
                           aria-pressed={selected}
                           className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
                             selected
-                              ? "border-[#102C57] bg-[#102C57] text-white"
-                              : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                              ? "border-[#1D5A6C] bg-[#1D5A6C] text-white"
+                              : "border-ink-200 bg-white text-ink-600 hover:border-ink-300"
                           }`}
                         >
                           {selected && <Check className="h-3 w-3" />}
@@ -513,7 +513,7 @@ export function UniversityCoursesSection({
                     type="button"
                     onClick={addCustomDiscipline}
                     disabled={!customDiscipline.trim()}
-                    className="flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+                    className="flex items-center gap-1 rounded-xl border border-ink-200 px-3 py-2 font-bold text-ink-700 hover:bg-ink-50 disabled:opacity-50 cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add
@@ -533,36 +533,36 @@ export function UniversityCoursesSection({
                 />
               </div>
 
-              <p className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] text-amber-800">
+              <p className="rounded-xl bg-gold-50 border border-gold-200 px-3 py-2 text-[11px] text-gold-800">
                 {editingId
                   ? "Saving changes sends this course back for admin review. It stays hidden from your public profile until approved."
                   : "New courses are reviewed by our team before they appear on your public profile."}
               </p>
 
               {formError && (
-                <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 font-semibold text-rose-700">
+                <p className="rounded-xl border border-copper-200 bg-copper-50 px-3 py-2 font-semibold text-copper-700">
                   {formError}
                 </p>
               )}
             </div>
 
-            <div className="mt-5 flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+            <div className="mt-5 flex items-center justify-end gap-2 pt-3 border-t border-ink-100">
               <button
                 type="button"
                 onClick={closeForm}
-                className="rounded-xl border border-slate-200 px-4 py-2 font-bold text-slate-600 hover:bg-slate-50"
+                className="rounded-xl border border-ink-200 px-4 py-2 font-bold text-ink-600 hover:bg-ink-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || !form.name.trim()}
-                className="flex items-center gap-1.5 rounded-xl bg-[#102C57] px-5 py-2 font-bold text-white hover:bg-[#0c2242] disabled:opacity-50 cursor-pointer"
+                className="flex items-center gap-1.5 rounded-xl bg-[#1D5A6C] px-5 py-2 font-bold text-white hover:bg-[#103B47] disabled:opacity-50 cursor-pointer"
               >
                 {saving ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#EA5C2B]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D89A3E]" />
                 ) : (
-                  <Save className="h-3.5 w-3.5 text-[#EA5C2B]" />
+                  <Save className="h-3.5 w-3.5 text-[#D89A3E]" />
                 )}
                 {editingId ? "Save & Resubmit" : "Submit for Review"}
               </button>

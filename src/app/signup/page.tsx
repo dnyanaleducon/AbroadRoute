@@ -24,6 +24,8 @@ import {
 import { Country, University } from "@/types";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { BrandLogo } from "@/components/ui/BrandSignatures";
+import { ConsentText } from "@/components/ui/ConsentText";
+import { SIGNUP_NOTICE, SIGNUP_UPDATES_NOTICE } from "@/lib/consent/notices";
 import {
   normalizeIndianMobile,
   phoneAccountEmail,
@@ -284,6 +286,7 @@ export default function SignupPage() {
           organization: organization.trim(),
           countrySlug: selectedCountrySlug,
           countryName: matchedCountryObj?.name || null,
+          dpdpConsent,
           marketingOptIn,
           shortlists: [],
         }),
@@ -381,7 +384,7 @@ export default function SignupPage() {
         <div className="w-full max-w-md rounded-3xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-xl">
           {/* Header */}
           <div className="text-center">
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#103B47]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#103B47]">
               Create your account
             </h1>
             <p className="mt-1 text-xs text-[#6B6B6B] leading-relaxed">
@@ -432,7 +435,7 @@ export default function SignupPage() {
 
           {/* Confirmation email sent */}
           {verifyEmailSent && (
-            <div className="mb-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-medium text-emerald-800">
+            <div className="mb-3 rounded-xl border border-sage-200 bg-sage-50 p-3 text-xs font-medium text-sage-800">
               We&apos;ve sent a confirmation link to{" "}
               <strong>{verifyEmailSent}</strong>. Open it to activate your
               account, then{" "}
@@ -445,7 +448,7 @@ export default function SignupPage() {
 
           {/* Error Alert */}
           {error && (
-            <div className="mb-3 rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-xs font-medium text-rose-700">
+            <div className="mb-3 rounded-xl border border-copper-200 bg-copper-50 p-2.5 text-xs font-medium text-copper-700">
               {error}
             </div>
           )}
@@ -516,7 +519,7 @@ export default function SignupPage() {
                   <div>
                     <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#103B47] mb-1">
                       Country of Institution{" "}
-                      <span className="text-rose-500">*</span>
+                      <span className="text-copper-500">*</span>
                     </label>
                     <div className="relative flex items-center rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-1.5 transition focus-within:border-[#1D5A6C] focus-within:ring-2 focus-within:ring-[#1D5A6C]/10 min-h-[44px]">
                       <CountryFlag
@@ -589,7 +592,7 @@ export default function SignupPage() {
               <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#103B47] mb-1">
                 {isStudent ? (
                   <>
-                    WhatsApp Number <span className="text-rose-500">*</span>
+                    WhatsApp Number <span className="text-copper-500">*</span>
                   </>
                 ) : (
                   "WhatsApp / Mobile Number"
@@ -640,7 +643,7 @@ export default function SignupPage() {
               <div>
                 <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#103B47] mb-1">
                   WhatsApp Verification Code{" "}
-                  <span className="text-rose-500">*</span>
+                  <span className="text-copper-500">*</span>
                 </label>
                 <div className="relative rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] transition focus-within:border-[#1D5A6C] focus-within:ring-2 focus-within:ring-[#1D5A6C]/10">
                   <input
@@ -660,7 +663,7 @@ export default function SignupPage() {
                   minutes.
                 </p>
                 {devOtp && (
-                  <p className="mt-1 text-[10px] font-mono text-amber-700">
+                  <p className="mt-1 text-[10px] font-mono text-gold-700">
                     Test mode (WhatsApp not configured): your code is{" "}
                     <strong>{devOtp}</strong>
                   </p>
@@ -696,19 +699,9 @@ export default function SignupPage() {
                   className="mt-0.5 h-4 w-4 rounded border-[#D9CFB8] text-[#1D5A6C] accent-[#1D5A6C] cursor-pointer shrink-0"
                 />
                 <span className="text-[11px] leading-tight text-[#6B6B6B]">
-                  I agree to the{" "}
-                  <span className="text-[#103B47] font-medium underline">
-                    Terms
-                  </span>{" "}
-                  &{" "}
-                  <span className="text-[#103B47] font-medium underline">
-                    Privacy Policy
-                  </span>
-                  , consenting to academic data processing under the{" "}
-                  <strong className="text-[#103B47] font-semibold">
-                    DPDP Act 2023
-                  </strong>
-                  . <span className="text-rose-500 font-bold">*</span>
+                  {/* Wording recorded with the consent (src/lib/consent/notices.ts) */}
+                  <ConsentText notice={SIGNUP_NOTICE} />{" "}
+                  <span className="text-copper-500 font-bold">*</span>
                 </span>
               </label>
 
@@ -720,8 +713,7 @@ export default function SignupPage() {
                   className="mt-0.5 h-4 w-4 rounded border-[#D9CFB8] text-[#1D5A6C] accent-[#1D5A6C] cursor-pointer shrink-0"
                 />
                 <span className="text-[11px] leading-tight text-[#6B6B6B]">
-                  Send scholarship deadlines, intake alerts, and visa updates
-                  via WhatsApp (Optional).
+                  <ConsentText notice={SIGNUP_UPDATES_NOTICE} />
                 </span>
               </label>
             </div>
@@ -730,7 +722,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={loading}
-              className="min-h-[44px] mt-2 w-full rounded-xl bg-[#D89A3E] py-3 text-xs sm:text-sm font-bold text-[#103B47] shadow-md transition hover:bg-[#c4872d] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+              className="min-h-[44px] mt-2 w-full rounded-xl bg-[#D89A3E] py-3 text-xs sm:text-sm font-bold text-[#103B47] shadow-md transition hover:bg-[#EBC783] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
             >
               {loading
                 ? "Creating account..."

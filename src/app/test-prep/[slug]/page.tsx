@@ -13,11 +13,11 @@ import {
   ArrowRight,
   Globe2,
   BookOpen,
-  Sparkles,
   Layers,
   ShieldCheck,
   Zap,
 } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import { fetchTestPrepExams, getTestPrepExamBySlug } from "@/lib/supabase/dataFetchers";
 import { fitMetaDescription } from "@/lib/seo/metaUtils";
 import { Header } from "@/components/layout/Header";
@@ -131,24 +131,24 @@ export default async function TestPrepDetailPage({ params }: Props) {
         <main className="flex-1 pb-16">
           {/* Breadcrumbs */}
           <div className="border-b border-[#D9CFB8]/60 bg-white/70 backdrop-blur-xs py-2.5">
-            <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-slate-500">
+            <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-ink-500">
               <Link href="/" className="hover:text-[#103B47] transition">
                 Home
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+              <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
               <Link
                 href="/test-prep"
                 className="hover:text-[#103B47] transition"
               >
                 Test Prep Hub
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+              <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
               <span className="text-[#103B47] font-bold">{exam.name}</span>
             </div>
           </div>
 
           {/* Hero Section */}
-          <section className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#0E323D] to-[#0A242C] text-white py-12 sm:py-16">
+          <section className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#103B47] to-[#103B47] text-white py-12 sm:py-16">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur-xs">
@@ -166,14 +166,14 @@ export default async function TestPrepDetailPage({ params }: Props) {
                 {exam.fullName}
               </p>
 
-              <p className="mt-4 font-sans text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
+              <p className="mt-4 font-sans text-sm sm:text-base text-ink-200 max-w-3xl leading-relaxed">
                 {show(exam.heroTagline)}
               </p>
 
               {/* Quick Metrics Bar */}
               <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-300">
                     Exam Fee (INR)
                   </span>
                   <p className="mt-1 text-base sm:text-lg font-black font-mono text-[#D89A3E]">
@@ -181,7 +181,7 @@ export default async function TestPrepDetailPage({ params }: Props) {
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-300">
                     Total Duration
                   </span>
                   <p className="mt-1 text-sm font-bold font-mono text-white">
@@ -189,7 +189,7 @@ export default async function TestPrepDetailPage({ params }: Props) {
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-300">
                     Score Validity
                   </span>
                   <p className="mt-1 text-sm font-bold font-mono text-white">
@@ -197,7 +197,7 @@ export default async function TestPrepDetailPage({ params }: Props) {
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-300">
                     Score Scale
                   </span>
                   <p className="mt-1 text-sm font-bold font-mono text-white">
@@ -205,15 +205,15 @@ export default async function TestPrepDetailPage({ params }: Props) {
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-300">
                     Indian Target Cutoff
                   </span>
-                  <p className="mt-1 text-sm font-black font-mono text-emerald-300">
+                  <p className="mt-1 text-sm font-black font-mono text-sage-300">
                     {show(exam.targetCutoffIndianStudents)}
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-300">
                     Delivery Mode
                   </span>
                   <p
@@ -231,20 +231,20 @@ export default async function TestPrepDetailPage({ params }: Props) {
                   href={`/test-prep/${exam.slug}/online-test`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] rounded-xl bg-[#D89A3E] px-6 py-3 text-xs sm:text-sm font-bold text-slate-950 shadow-md hover:bg-[#c4872f] transition inline-flex items-center gap-2 cursor-pointer active:scale-98"
+                  className="min-h-[44px] rounded-xl bg-[#D89A3E] px-6 py-3 text-xs sm:text-sm font-bold text-ink-950 shadow-md hover:bg-[#EBC783] transition inline-flex items-center gap-2 cursor-pointer active:scale-98"
                 >
                   <span>Take the {exam.shortName} Online Test</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 {/* <LeadTriggerButton
                   country={exam.targetCountries[0]}
-                  className="min-h-[44px] rounded-xl bg-[#D89A3E] px-6 py-3 text-xs sm:text-sm font-bold text-slate-950 shadow-md hover:bg-[#c4872f] transition inline-flex items-center gap-2 cursor-pointer active:scale-98"
+                  className="min-h-[44px] rounded-xl bg-[#D89A3E] px-6 py-3 text-xs sm:text-sm font-bold text-ink-950 shadow-md hover:bg-[#EBC783] transition inline-flex items-center gap-2 cursor-pointer active:scale-98"
                 >
                   <span>Get Free {exam.shortName} Prep Assessment</span>
                   <ArrowRight className="h-4 w-4" />
                 </LeadTriggerButton> */}
                 <AICounsellorTriggerButton className="min-h-[44px] rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-xs sm:text-sm font-bold text-white hover:bg-white/20 transition inline-flex items-center gap-2 cursor-pointer">
-                  <Sparkles className="h-4 w-4 text-[#D89A3E]" />
+                  <AIStar className="h-4 w-4 text-[#D89A3E]" />
                   <span>Ask AI for {exam.shortName} Tips</span>
                 </AICounsellorTriggerButton>
               </div>
@@ -286,7 +286,7 @@ export default async function TestPrepDetailPage({ params }: Props) {
                       <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] font-sans">
                         Conducting Body & Frequency
                       </h3>
-                      <p className="mt-2 text-xs font-bold text-slate-900 font-sans">
+                      <p className="mt-2 text-xs font-bold text-ink-900 font-sans">
                         {show(exam.conductingBody)}
                       </p>
                       <p className="text-xs text-[#6B6B6B] font-sans">{show(exam.frequency)}</p>
@@ -317,13 +317,13 @@ export default async function TestPrepDetailPage({ params }: Props) {
                             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#103B47] text-[10px] font-bold text-white font-mono">
                               {idx + 1}
                             </span>
-                            <h3 className="text-sm font-bold text-slate-900 font-sans">
+                            <h3 className="text-sm font-bold text-ink-900 font-sans">
                               {sec.name}
                             </h3>
                           </div>
-                          <div className="flex items-center gap-3 text-xs font-semibold text-slate-500">
+                          <div className="flex items-center gap-3 text-xs font-semibold text-ink-500">
                             <span className="flex items-center gap-1 font-mono">
-                              <Clock className="h-3.5 w-3.5 text-slate-400" />
+                              <Clock className="h-3.5 w-3.5 text-ink-400" />
                               {show(sec.duration)}
                             </span>
                             <span>•</span>
@@ -335,13 +335,13 @@ export default async function TestPrepDetailPage({ params }: Props) {
 
                         <div className="mt-3 text-xs text-[#3A3A3A] font-sans">
                           <p>
-                            <strong className="text-slate-900">
+                            <strong className="text-ink-900">
                               Skills Tested:
                             </strong>{" "}
                             {show(sec.skillsTested)}
                           </p>
-                          <div className="mt-2.5 rounded-xl bg-amber-50 border border-amber-200/80 p-3 text-slate-800">
-                            <p className="text-[11px] font-bold text-amber-800 uppercase tracking-wider mb-0.5 font-sans">
+                          <div className="mt-2.5 rounded-xl bg-gold-50 border border-gold-200/80 p-3 text-ink-800">
+                            <p className="text-[11px] font-bold text-gold-800 uppercase tracking-wider mb-0.5 font-sans">
                               Strategy for Indian Students:
                             </p>
                             <p className="text-xs leading-relaxed text-[#3A3A3A] font-sans">
@@ -368,10 +368,10 @@ export default async function TestPrepDetailPage({ params }: Props) {
                   <div className="mt-6 overflow-x-auto">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="border-b border-[#D9CFB8]/70 bg-[#FDFCF7] text-slate-700">
+                        <tr className="border-b border-[#D9CFB8]/70 bg-[#FDFCF7] text-ink-700">
                           <th className="p-3 font-bold font-sans">Destination Country</th>
                           <th className="p-3 font-bold font-sans">Minimum Threshold</th>
-                          <th className="p-3 font-bold text-emerald-800 font-sans">
+                          <th className="p-3 font-bold text-sage-800 font-sans">
                             Competitive Target Score
                           </th>
                           <th className="p-3 font-bold text-right font-sans">
@@ -385,14 +385,14 @@ export default async function TestPrepDetailPage({ params }: Props) {
                             key={idx}
                             className="hover:bg-[#FDFCF7]/80 transition"
                           >
-                            <td className="p-3 font-bold text-slate-900 flex items-center gap-2 font-sans">
+                            <td className="p-3 font-bold text-ink-900 flex items-center gap-2 font-sans">
                               <span className="text-xl">{req.flag}</span>
                               <span>{req.country}</span>
                             </td>
-                            <td className="p-3 font-medium text-slate-700 font-mono">
+                            <td className="p-3 font-medium text-ink-700 font-mono">
                               {req.minRequired}
                             </td>
-                            <td className="p-3 font-bold text-emerald-700 font-mono">
+                            <td className="p-3 font-bold text-sage-700 font-mono">
                               {req.competitiveScore}
                             </td>
                             <td className="p-3 text-right">
@@ -417,7 +417,7 @@ export default async function TestPrepDetailPage({ params }: Props) {
                       <Zap className="h-5 w-5 text-[#D89A3E]" />
                       <span>8-Week Structured Study Roadmap</span>
                     </h2>
-                    <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 font-mono">
+                    <span className="rounded-full bg-sage-50 border border-sage-200 px-2.5 py-0.5 text-[10px] font-bold text-sage-700 font-mono">
                       Step-by-Step
                     </span>
                   </div>
@@ -437,10 +437,10 @@ export default async function TestPrepDetailPage({ params }: Props) {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 font-mono">
+                            <span className="rounded-md bg-gold-100 px-2 py-0.5 text-[10px] font-bold text-gold-800 font-mono">
                               {item.week}
                             </span>
-                            <h3 className="text-sm font-bold text-slate-900 font-sans">
+                            <h3 className="text-sm font-bold text-ink-900 font-sans">
                               {item.title}
                             </h3>
                           </div>
@@ -466,10 +466,10 @@ export default async function TestPrepDetailPage({ params }: Props) {
                         key={idx}
                         className="rounded-2xl border border-[#D9CFB8]/70 bg-[#FDFCF7]/60 p-5"
                       >
-                        <h3 className="text-sm font-bold text-slate-900">
+                        <h3 className="text-sm font-bold text-ink-900">
                           {faq.question}
                         </h3>
-                        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600">
+                        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-600">
                           {faq.answer}
                         </p>
                       </div>
@@ -484,7 +484,7 @@ export default async function TestPrepDetailPage({ params }: Props) {
                 <div className="sticky top-24 space-y-6">
                   <div className="rounded-3xl border border-[#D9CFB8] bg-white p-6 sm:p-7 shadow-lg">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D89A3E]/15 text-[#D89A3E] mb-4">
-                      <Sparkles className="h-6 w-6 text-[#D89A3E]" />
+                      <AIStar className="h-6 w-6 text-[#D89A3E]" />
                     </div>
                     <h3 className="text-2xl font-display font-medium text-[#103B47] tracking-tight leading-snug">
                       Get Free {exam.shortName} Readiness Evaluation
@@ -500,36 +500,36 @@ export default async function TestPrepDetailPage({ params }: Props) {
                         href={`/test-prep/${exam.slug}/online-test`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full min-h-[44px] rounded-xl bg-[#D89A3E] px-6 py-3 text-xs sm:text-sm font-bold text-slate-950 shadow-md hover:bg-[#c4872f] transition flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                        className="w-full min-h-[44px] rounded-xl bg-[#D89A3E] px-6 py-3 text-xs sm:text-sm font-bold text-ink-950 shadow-md hover:bg-[#EBC783] transition flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                       >
                         <span>Take the {exam.shortName} Online Test</span>
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                       {/* <LeadTriggerButton
                         country={exam.targetCountries[0]}
-                        className="w-full min-h-[44px] rounded-xl bg-[#D89A3E] py-3 text-xs sm:text-sm font-bold text-slate-950 shadow-xs hover:bg-[#c4872f] transition flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                        className="w-full min-h-[44px] rounded-xl bg-[#D89A3E] py-3 text-xs sm:text-sm font-bold text-ink-950 shadow-xs hover:bg-[#EBC783] transition flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                       >
                         <span>Schedule Free Strategy Call</span>
                         <ArrowRight className="h-4 w-4" />
                       </LeadTriggerButton> */}
 
                       <AICounsellorTriggerButton className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] py-3 text-xs sm:text-sm font-bold text-[#103B47] hover:bg-white transition flex items-center justify-center gap-2 cursor-pointer">
-                        <Sparkles className="h-4 w-4 text-[#D89A3E]" />
+                        <AIStar className="h-4 w-4 text-[#D89A3E]" />
                         <span>Instant AI Consultation</span>
                       </AICounsellorTriggerButton>
                     </div>
 
                     <div className="mt-6 border-t border-[#D9CFB8]/60 pt-4 text-xs text-[#6B6B6B] space-y-2.5 font-sans font-medium">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-sage-600 shrink-0" />
                         <span>100% Free Zero-Bias Counseling</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-sage-600 shrink-0" />
                         <span>Official IDP & ETS Partner Guidance</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-sage-600 shrink-0" />
                         <span>DPDP Act 2023 Compliant</span>
                       </div>
                     </div>
@@ -548,14 +548,14 @@ export default async function TestPrepDetailPage({ params }: Props) {
                             className="group flex items-center justify-between rounded-xl border border-[#D9CFB8]/60 bg-[#FDFCF7]/60 p-3 hover:border-[#103B47]/30 hover:bg-white transition"
                           >
                             <div>
-                              <p className="font-bold text-slate-900 group-hover:text-[#103B47] transition">
+                              <p className="font-bold text-ink-900 group-hover:text-[#103B47] transition">
                                 {rel.name}
                               </p>
-                              <p className="text-[10px] text-slate-400 font-mono">
+                              <p className="text-[10px] text-ink-400 font-mono">
                                 {rel.feeINR} • {rel.category.split(" ")[0]}
                               </p>
                             </div>
-                            <ChevronRight className="h-4 w-4 text-slate-400 group-hover:translate-x-0.5 group-hover:text-[#D89A3E] transition-transform" />
+                            <ChevronRight className="h-4 w-4 text-ink-400 group-hover:translate-x-0.5 group-hover:text-[#D89A3E] transition-transform" />
                           </Link>
                         </li>
                       ))}

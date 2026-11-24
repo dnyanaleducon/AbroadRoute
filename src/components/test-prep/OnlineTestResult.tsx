@@ -16,20 +16,20 @@ export function OnlineTestResult({ examShortName, candidateName, result }: Props
         <p className="text-[11px] font-bold uppercase tracking-wider text-[#D89A3E]">
           {examShortName} Mock Test Result
         </p>
-        <h1 className="mt-2 font-serif text-2xl font-bold text-[#103B47]">
+        <h1 className="mt-2 font-display text-2xl font-bold text-[#103B47]">
           Well done, {candidateName.split(" ")[0]}!
         </h1>
         <p className="mt-4 text-5xl font-bold text-[#103B47] tabular-nums">
           {result.percentage}%
         </p>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-ink-500">
           {result.correct} of {result.total} correct
         </p>
 
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 text-left">
           {result.sections.map((s) => (
             <li key={s.section} className="rounded-2xl border border-[#D9CFB8]/70 bg-[#FDFCF7] p-4">
-              <p className="text-xs font-bold text-slate-700">{s.section}</p>
+              <p className="text-xs font-bold text-ink-700">{s.section}</p>
               <p className="mt-1 text-sm font-semibold text-[#103B47]">
                 {s.correct} / {s.total}
               </p>
@@ -48,27 +48,27 @@ export function OnlineTestResult({ examShortName, candidateName, result }: Props
             <li key={r.id} className="rounded-2xl border border-[#D9CFB8]/70 p-4">
               <div className="flex items-start gap-2">
                 {r.isCorrect ? (
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sage-600" />
                 ) : (
-                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-500" />
+                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-copper-500" />
                 )}
-                <p className="whitespace-pre-line text-sm font-bold text-slate-900">
+                <p className="whitespace-pre-line text-sm font-bold text-ink-900">
                   {idx + 1}. {r.prompt}
                 </p>
               </div>
-              <p className="mt-2 text-xs text-slate-600">
+              <p className="mt-2 text-xs text-ink-600">
                 Your answer:{" "}
-                <span className={r.isCorrect ? "font-semibold text-emerald-700" : "font-semibold text-red-600"}>
+                <span className={r.isCorrect ? "font-semibold text-sage-700" : "font-semibold text-copper-600"}>
                   {r.selectedIndex === null ? "Not answered" : r.options[r.selectedIndex]}
                 </span>
               </p>
               {!r.isCorrect && (
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-ink-600">
                   Correct answer:{" "}
-                  <span className="font-semibold text-emerald-700">{r.options[r.answerIndex]}</span>
+                  <span className="font-semibold text-sage-700">{r.options[r.answerIndex]}</span>
                 </p>
               )}
-              <p className="mt-2 text-xs leading-relaxed text-slate-500">{r.explanation}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink-500">{r.explanation}</p>
             </li>
           ))}
         </ol>

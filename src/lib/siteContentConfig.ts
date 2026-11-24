@@ -200,7 +200,7 @@ export const CONTENT_TABLES = {
   },
   "ai-questions": {
     table: "ai_suggested_questions",
-    title: "AI Counsellor Questions",
+    title: "Study Abroad AI Counsellor Questions",
     description: "Starter questions shown in the AI counsellor.",
     titleColumn: "question",
     subtitleColumn: "category",

@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   AlertCircle,
   ArrowRight,
-  Sparkles,
   Percent,
   Calendar,
   Calculator,
@@ -51,9 +50,9 @@ const ADMISSION_STATUSES: { value: AdmissionStatus; label: string }[] = [
 ];
 
 const CHECK_STYLES: Record<CheckLevel, { dot: string; text: string }> = {
-  good: { dot: "bg-emerald-500", text: "text-emerald-700" },
-  warn: { dot: "bg-amber-500", text: "text-amber-700" },
-  bad: { dot: "bg-rose-500", text: "text-rose-700" },
+  good: { dot: "bg-sage-500", text: "text-sage-700" },
+  warn: { dot: "bg-gold-500", text: "text-gold-700" },
+  bad: { dot: "bg-copper-500", text: "text-copper-700" },
 };
 const TAX_SLABS = [0, 5, 20, 30]; // old regime slab rates, %
 const CESS = 0.04; // health & education cess on income tax
@@ -534,7 +533,7 @@ export function LoanCalculatorClient() {
             <Banknote className="h-3.5 w-3.5 text-[#D89A3E]" />
             <span>Education Loan Planning</span>
           </div>
-          <h1 className="font-serif text-3xl font-black text-[#103B47] sm:text-4xl lg:text-5xl">
+          <h1 className="font-display text-3xl font-black text-[#103B47] sm:text-4xl lg:text-5xl">
             Study Abroad Education Loan & EMI Calculator
           </h1>
           <p className="mt-3 max-w-3xl text-xs sm:text-sm md:text-base leading-relaxed text-[#6B6B6B]">
@@ -551,7 +550,7 @@ export function LoanCalculatorClient() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: Interactive Loan Inputs */}
           <div className="lg:col-span-5 rounded-2xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-xs space-y-6 h-fit">
-            <h2 className="text-base font-serif font-bold text-[#103B47] flex items-center gap-2">
+            <h2 className="text-base font-display font-bold text-[#103B47] flex items-center gap-2">
               <Calculator className="h-4 w-4 text-[#D89A3E]" />
               <span>1. Your Education Loan Requirements</span>
             </h2>
@@ -977,7 +976,7 @@ export function LoanCalculatorClient() {
                     className={`min-h-[44px] flex-1 rounded-xl py-2 text-xs font-mono font-bold transition cursor-pointer ${
                       repaymentTenureYears === yrs
                         ? "bg-[#1D5A6C] text-white shadow-xs"
-                        : "bg-[#F5EFE0] text-[#103B47] border border-[#D9CFB8] hover:bg-[#ede5d0]"
+                        : "bg-[#F5EFE0] text-[#103B47] border border-[#D9CFB8] hover:bg-[#F2ECD9]"
                     }`}
                   >
                     {yrs} Yrs
@@ -990,7 +989,7 @@ export function LoanCalculatorClient() {
           {/* Right: EMI Financial Summary & Partner Banks */}
           <div className="lg:col-span-7 space-y-6">
             {/* Top EMI Summary Card */}
-            <div className="rounded-2xl border border-[#1D5A6C] bg-gradient-to-br from-[#103B47] via-[#103B47] to-[#0B2830] p-6 sm:p-8 text-[#FDFCF7] shadow-xl">
+            <div className="rounded-2xl border border-[#1D5A6C] bg-gradient-to-br from-[#103B47] via-[#103B47] to-[#103B47] p-6 sm:p-8 text-[#FDFCF7] shadow-xl">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#A8CDBD]">
                   Estimated Monthly EMI (Post Moratorium)
@@ -1074,7 +1073,7 @@ export function LoanCalculatorClient() {
                 <button
                   disabled={authLoading}
                   onClick={requestLoanHelp}
-                  className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3.5 px-6 text-xs sm:text-sm font-bold text-[#103B47] shadow-md hover:bg-[#c4872d] transition cursor-pointer"
+                  className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3.5 px-6 text-xs sm:text-sm font-bold text-[#103B47] shadow-md hover:bg-[#EBC783] transition cursor-pointer"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   <span>Get Help With Your Loan Application →</span>
@@ -1088,7 +1087,7 @@ export function LoanCalculatorClient() {
               className="scroll-mt-24 rounded-2xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-xs"
             >
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-base font-serif font-bold text-[#103B47]">
+                <h3 className="text-base font-display font-bold text-[#103B47]">
                   Eligibility Check
                 </h3>
                 <span
@@ -1125,7 +1124,7 @@ export function LoanCalculatorClient() {
             <div className="rounded-2xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-base font-serif font-bold text-[#103B47]">
+                  <h3 className="text-base font-display font-bold text-[#103B47]">
                     Tax Saving on Loan Interest (Section 80E)
                   </h3>
                   <p className="mt-1 text-[11px] text-[#6B6B6B] leading-relaxed max-w-md">
@@ -1186,7 +1185,7 @@ export function LoanCalculatorClient() {
             {/* Year-by-year repayment schedule */}
             <div className="rounded-2xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <h3 className="text-base font-serif font-bold text-[#103B47]">
+                <h3 className="text-base font-display font-bold text-[#103B47]">
                   Year-by-Year Repayment Schedule
                 </h3>
                 <button
@@ -1254,7 +1253,7 @@ export function LoanCalculatorClient() {
 
             {/* Education Loan Lenders (loan_lenders table) */}
             <div className="rounded-2xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-xs">
-              <h3 className="text-base font-serif font-bold text-[#103B47] mb-1">
+              <h3 className="text-base font-display font-bold text-[#103B47] mb-1">
                 Education Loan Lenders
               </h3>
               <p className="text-[11px] text-[#6B6B6B] mb-4">
@@ -1317,7 +1316,7 @@ export function LoanCalculatorClient() {
                               {lenderTypeLabel(lender.lenderType)}
                             </span>
                             {lender.currency !== "INR" && (
-                              <span className="rounded-md bg-white border border-[#D9CFB8] px-2 py-0.5 text-[10px] font-mono font-semibold text-[#B5452F]">
+                              <span className="rounded-md bg-white border border-[#D9CFB8] px-2 py-0.5 text-[10px] font-mono font-semibold text-[#B8593E]">
                                 Loan in {lender.currency}
                               </span>
                             )}

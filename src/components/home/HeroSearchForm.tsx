@@ -71,7 +71,7 @@ export function HeroSearchForm() {
         <div className="text-left w-full">
           <label
             htmlFor="country-select"
-            className="block text-[9px] font-bold uppercase tracking-wider text-slate-300 font-mono"
+            className="block text-[9px] font-bold uppercase tracking-wider text-ink-300 font-mono"
           >
             Destination
           </label>
@@ -80,7 +80,7 @@ export function HeroSearchForm() {
             aria-label="Select study destination country"
             value={selectedCountry}
             onChange={(e) => setSelectedCountry(e.target.value)}
-            className="w-full bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer [&>option]:text-slate-900 [&>optgroup]:text-slate-900"
+            className="w-full bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer [&>option]:text-ink-900 [&>optgroup]:text-ink-900"
           >
             <option value="">
               {countries.length > 0
@@ -116,7 +116,7 @@ export function HeroSearchForm() {
         <div className="text-left w-full">
           <label
             htmlFor="program-select"
-            className="block text-[9px] font-bold uppercase tracking-wider text-slate-300 font-mono"
+            className="block text-[9px] font-bold uppercase tracking-wider text-ink-300 font-mono"
           >
             Program
           </label>
@@ -125,7 +125,7 @@ export function HeroSearchForm() {
             aria-label="Select degree or study stream"
             value={selectedProgram}
             onChange={(e) => setSelectedProgram(e.target.value)}
-            className="w-full bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer [&>option]:text-slate-900"
+            className="w-full bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer [&>option]:text-ink-900"
           >
             <option value="">
               {programs.length > 0 ? "Any program" : "Loading programs..."}

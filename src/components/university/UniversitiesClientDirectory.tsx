@@ -8,9 +8,9 @@ import {
   Award,
   Search,
   ArrowRight,
-  Sparkles,
   Filter,
 } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import { University, Country } from "@/types";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { NotProvided } from "@/components/tools/NotProvided";
@@ -82,23 +82,23 @@ export function UniversitiesClientDirectory({
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {/* Search Input */}
           <div className="relative md:col-span-1">
-            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by university name, city..."
-              className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7]/50 py-2.5 pl-10 pr-4 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#103B47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#103B47]/10 transition"
+              className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7]/50 py-2.5 pl-10 pr-4 text-xs sm:text-sm text-ink-900 placeholder:text-ink-400 focus:border-[#103B47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#103B47]/10 transition"
             />
           </div>
 
           {/* Country Filter */}
           <div className="relative">
-            <Filter className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Filter className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
             <select
               value={selectedCountry}
               onChange={(e) => setSelectedCountry(e.target.value)}
-              className="w-full min-h-[44px] appearance-none rounded-xl border border-[#D9CFB8] bg-[#FDFCF7]/50 py-2.5 pl-10 pr-8 text-xs sm:text-sm text-slate-900 focus:border-[#103B47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#103B47]/10 transition cursor-pointer"
+              className="w-full min-h-[44px] appearance-none rounded-xl border border-[#D9CFB8] bg-[#FDFCF7]/50 py-2.5 pl-10 pr-8 text-xs sm:text-sm text-ink-900 focus:border-[#103B47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#103B47]/10 transition cursor-pointer"
             >
               <option value="all">
                 All Countries ({initialUniversities.length})
@@ -118,7 +118,7 @@ export function UniversitiesClientDirectory({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as "rank" | "name")}
-              className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7]/50 py-2.5 px-3.5 text-xs sm:text-sm text-slate-900 focus:border-[#103B47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#103B47]/10 transition cursor-pointer"
+              className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7]/50 py-2.5 px-3.5 text-xs sm:text-sm text-ink-900 focus:border-[#103B47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#103B47]/10 transition cursor-pointer"
             >
               <option value="rank">Sort by QS World Ranking (Top First)</option>
               <option value="name">Sort Alphabetically (A-Z)</option>
@@ -128,7 +128,7 @@ export function UniversitiesClientDirectory({
 
         {/* Quick Filter Pill Chips */}
         <div className="mt-4 flex flex-wrap items-center gap-2 pt-3 border-t border-[#D9CFB8]/40">
-          <span className="text-xs font-bold text-slate-500 mr-1">
+          <span className="text-xs font-bold text-ink-500 mr-1">
             Popular Destinations:
           </span>
           {popularCountries.map(
@@ -142,7 +142,7 @@ export function UniversitiesClientDirectory({
                   className={`min-h-[36px] rounded-full px-4 py-1.5 text-xs font-bold transition cursor-pointer ${
                     isSelected
                       ? "bg-[#103B47] text-white shadow-2xs"
-                      : "border border-[#D9CFB8] bg-[#FDFCF7] text-slate-700 hover:bg-white hover:border-slate-300"
+                      : "border border-[#D9CFB8] bg-[#FDFCF7] text-ink-700 hover:bg-white hover:border-ink-300"
                   }`}
                 >
                   {cName}
@@ -154,7 +154,7 @@ export function UniversitiesClientDirectory({
             <button
               type="button"
               onClick={() => setSelectedCountry("all")}
-              className="text-xs font-bold text-rose-600 hover:underline ml-auto"
+              className="text-xs font-bold text-copper-600 hover:underline ml-auto"
             >
               Clear Filter ✕
             </button>
@@ -164,14 +164,14 @@ export function UniversitiesClientDirectory({
 
       {/* Results Count */}
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-slate-600">
+        <p className="text-sm font-semibold text-ink-600">
           Showing{" "}
           <span className="font-extrabold text-[#103B47] font-mono">
             {filteredUniversities.length}
           </span>{" "}
           institutions
         </p>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-ink-500">
           Verified for Indian Aspirants 2026-2027
         </p>
       </div>
@@ -179,11 +179,11 @@ export function UniversitiesClientDirectory({
       {/* University Grid */}
       {filteredUniversities.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[#D9CFB8] bg-white p-12 text-center">
-          <Building2 className="mx-auto h-12 w-12 text-slate-300" />
-          <h3 className="mt-4 text-base font-serif font-bold text-[#103B47]">
+          <Building2 className="mx-auto h-12 w-12 text-ink-300" />
+          <h3 className="mt-4 text-base font-display font-bold text-[#103B47]">
             No universities found
           </h3>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-ink-500">
             Try adjusting your search keywords or destination filter.
           </p>
           <button
@@ -222,7 +222,7 @@ export function UniversitiesClientDirectory({
                         </>
                       )}
                     </span>
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-600">
                       {countryObj && (
                         <CountryFlag
                           code={countryObj.code}
@@ -235,7 +235,7 @@ export function UniversitiesClientDirectory({
                   </div>
 
                   {/* University Name */}
-                  <h3 className="text-base font-serif font-bold text-[#103B47] group-hover:text-[#1D5A6C] transition leading-snug">
+                  <h3 className="text-base font-display font-bold text-[#103B47] group-hover:text-[#1D5A6C] transition leading-snug">
                     <Link
                       href={`/universities/${uni.slug}`}
                       className="hover:underline"
@@ -245,7 +245,7 @@ export function UniversitiesClientDirectory({
                   </h3>
 
                   {/* Location */}
-                  <div className="mt-1 flex items-center gap-1 text-xs text-slate-500">
+                  <div className="mt-1 flex items-center gap-1 text-xs text-ink-500">
                     <MapPin className="h-3.5 w-3.5 text-[#D89A3E] shrink-0" />
                     <span>
                       {[uni.city, uni.country].filter(Boolean).join(", ") || (
@@ -257,7 +257,7 @@ export function UniversitiesClientDirectory({
                   {/* Key Metrics Grid */}
                   <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-[#FDFCF7] p-3 border border-[#D9CFB8]/60 text-xs">
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block tracking-wider">
+                      <span className="text-[10px] font-bold uppercase text-ink-400 block tracking-wider">
                         Annual Tuition
                       </span>
                       <span className="font-bold text-[#103B47] font-mono">
@@ -265,7 +265,7 @@ export function UniversitiesClientDirectory({
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block tracking-wider">
+                      <span className="text-[10px] font-bold uppercase text-ink-400 block tracking-wider">
                         Acceptance Rate
                       </span>
                       <span className="font-bold text-[#103B47] font-mono">
@@ -277,10 +277,10 @@ export function UniversitiesClientDirectory({
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block tracking-wider">
+                      <span className="text-[10px] font-bold uppercase text-ink-400 block tracking-wider">
                         IELTS Cutoff
                       </span>
-                      <span className="font-bold text-slate-700 font-mono">
+                      <span className="font-bold text-ink-700 font-mono">
                         {uni.ieltsMinScore !== null ? (
                           `${uni.ieltsMinScore} Overall`
                         ) : (
@@ -289,12 +289,12 @@ export function UniversitiesClientDirectory({
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block tracking-wider">
+                      <span className="text-[10px] font-bold uppercase text-ink-400 block tracking-wider">
                         PSW Visa
                       </span>
                       {uni.postStudyWorkMonths !== null ? (
                         <span className="font-bold text-[#D89A3E] flex items-center gap-1 font-mono">
-                          <Sparkles className="h-3 w-3" />{" "}
+                          <AIStar className="h-3 w-3" />{" "}
                           {uni.postStudyWorkMonths} Months
                         </span>
                       ) : (
@@ -308,7 +308,7 @@ export function UniversitiesClientDirectory({
                 <div className="mt-5 pt-4 border-t border-[#D9CFB8]/40 flex items-center justify-between">
                   <Link
                     href={`/compare/universities?u1=${uni.slug}`}
-                    className="text-xs font-semibold text-slate-500 hover:text-[#103B47] transition min-h-[44px] flex items-center"
+                    className="text-xs font-semibold text-ink-500 hover:text-[#103B47] transition min-h-[44px] flex items-center"
                   >
                     + Compare
                   </Link>

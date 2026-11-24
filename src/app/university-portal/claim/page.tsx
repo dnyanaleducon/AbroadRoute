@@ -34,6 +34,8 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { getAuthHeaders } from "@/lib/supabase/client";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { BrandLogo } from "@/components/ui/BrandSignatures";
+import { ConsentText } from "@/components/ui/ConsentText";
+import { UNIVERSITY_CLAIM_NOTICE } from "@/lib/consent/notices";
 import { useSiteStats } from "@/lib/useSiteStats";
 import { withCount } from "@/lib/siteStatsFormat";
 
@@ -240,6 +242,9 @@ export default function UniversityClaimPage() {
           designation: designation.trim(),
           proofDocumentUrl: proofUrl.trim() || uploadedFileName,
           otp: otp.trim(),
+          // The declaration below, recorded server-side with its wording
+          agreementSigned,
+          formSource: "claim-page",
         }),
       });
 
@@ -305,7 +310,7 @@ export default function UniversityClaimPage() {
             </Link>
             <Link
               href="/login"
-              className="rounded-lg border border-slate-200 px-3 py-1.5 font-bold text-slate-700 hover:bg-slate-50 transition"
+              className="rounded-lg border border-ink-200 px-3 py-1.5 font-bold text-ink-700 hover:bg-ink-50 transition"
             >
               Sign In
             </Link>
@@ -314,16 +319,16 @@ export default function UniversityClaimPage() {
       </header>
 
       {/* Hero Ribbon */}
-      <div className="bg-[#102C57] text-white border-b border-indigo-900/40">
+      <div className="bg-[#1D5A6C] text-white border-b border-amethyst-900/40">
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-indigo-200 mb-3 backdrop-blur-xs">
-            <ShieldCheck className="h-4 w-4 text-[#EA5C2B]" />
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-amethyst-200 mb-3 backdrop-blur-xs">
+            <ShieldCheck className="h-4 w-4 text-[#D89A3E]" />
             <span>Official Institutional Verification · FR-UNI-001</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black font-serif tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight">
             Claim Your University Profile
           </h1>
-          <p className="mt-2 text-xs sm:text-sm text-indigo-100 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-amethyst-100 max-w-2xl mx-auto leading-relaxed">
             Verify official representation of your institution to update degree
             programs, tuition fees, application deadlines, and connect directly
             with high-intent Indian applicants.
@@ -332,27 +337,27 @@ export default function UniversityClaimPage() {
           {/* Stepper Wizard Indicator */}
           <div className="mt-6 flex items-center justify-center gap-2 sm:gap-4 text-xs font-bold">
             <div
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${step === "select_university" ? "bg-white text-[#102C57]" : "bg-white/10 text-indigo-200"}`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${step === "select_university" ? "bg-white text-[#1D5A6C]" : "bg-white/10 text-amethyst-200"}`}
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA5C2B] text-white text-[10px]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#D89A3E] text-[#103B47] text-[10px]">
                 1
               </span>
               <span>Select Institution</span>
             </div>
-            <div className="text-indigo-400">→</div>
+            <div className="text-amethyst-400">→</div>
             <div
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${step === "representative_info" ? "bg-white text-[#102C57]" : "bg-white/10 text-indigo-200"}`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${step === "representative_info" ? "bg-white text-[#1D5A6C]" : "bg-white/10 text-amethyst-200"}`}
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA5C2B] text-white text-[10px]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#D89A3E] text-[#103B47] text-[10px]">
                 2
               </span>
               <span>Official Verification</span>
             </div>
-            <div className="text-indigo-400">→</div>
+            <div className="text-amethyst-400">→</div>
             <div
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${step === "verify_otp" || step === "confirmed" ? "bg-white text-[#102C57]" : "bg-white/10 text-indigo-200"}`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${step === "verify_otp" || step === "confirmed" ? "bg-white text-[#1D5A6C]" : "bg-white/10 text-amethyst-200"}`}
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA5C2B] text-white text-[10px]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#D89A3E] text-[#103B47] text-[10px]">
                 3
               </span>
               <span>Email Verification</span>
@@ -364,10 +369,10 @@ export default function UniversityClaimPage() {
       {/* Main Container */}
       <main className="flex-1 mx-auto w-full max-w-4xl px-4 py-8 sm:px-6">
         {claimError && (
-          <div className="mb-6 flex items-start gap-2.5 rounded-2xl bg-rose-50 border border-rose-200 p-4 text-xs font-semibold text-rose-800 animate-in fade-in">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
+          <div className="mb-6 flex items-start gap-2.5 rounded-2xl bg-copper-50 border border-copper-200 p-4 text-xs font-semibold text-copper-800 animate-in fade-in">
+            <AlertCircle className="h-4 w-4 shrink-0 text-copper-600 mt-0.5" />
             <div>
-              <p className="font-bold text-rose-900">Verification Notice</p>
+              <p className="font-bold text-copper-900">Verification Notice</p>
               <p className="mt-0.5">{claimError}</p>
             </div>
           </div>
@@ -375,13 +380,13 @@ export default function UniversityClaimPage() {
 
         {/* STEP 1: Select University */}
         {step === "select_university" && (
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-3xl border border-ink-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
             <div>
-              <h2 className="text-lg font-black text-[#102C57] flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-[#EA5C2B]" />
+              <h2 className="text-lg font-black text-[#1D5A6C] flex items-center gap-2">
+                <Building2 className="h-5 w-5 text-[#D89A3E]" />
                 Step 1: Select Your Listed University
               </h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-ink-500 mt-1">
                 Search from our directory of global universities
                 {siteStats.countries > 0 &&
                   ` across ${withCount(siteStats.countries, "destinations")}`}
@@ -391,20 +396,20 @@ export default function UniversityClaimPage() {
 
             {/* Search Input */}
             <div className="relative">
-              <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3.5 top-3 h-4 w-4 text-ink-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search university by name (e.g. TUM, Stanford, Oxford, Melbourne, Toronto)..."
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-[#102C57] focus:bg-white focus:outline-none transition"
+                className="w-full rounded-2xl border border-ink-200 bg-ink-50/50 py-2.5 pl-10 pr-4 text-xs font-medium text-ink-800 placeholder-ink-400 focus:border-[#1D5A6C] focus:bg-white focus:outline-none transition"
               />
             </div>
 
             {/* University Grid */}
             {loadingCatalog ? (
-              <div className="py-12 text-center text-xs text-slate-400 flex flex-col items-center">
-                <Loader2 className="h-6 w-6 animate-spin text-[#102C57] mb-2" />
+              <div className="py-12 text-center text-xs text-ink-400 flex flex-col items-center">
+                <Loader2 className="h-6 w-6 animate-spin text-[#1D5A6C] mb-2" />
                 Loading global university catalog...
               </div>
             ) : (
@@ -421,36 +426,36 @@ export default function UniversityClaimPage() {
                       }}
                       className={`cursor-pointer rounded-2xl border p-4 transition text-left flex flex-col justify-between ${
                         isSelected
-                          ? "border-[#102C57] bg-indigo-50/40 ring-2 ring-[#102C57]/20 shadow-xs"
-                          : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60"
+                          ? "border-[#1D5A6C] bg-amethyst-50/40 ring-2 ring-[#1D5A6C]/20 shadow-xs"
+                          : "border-ink-200 bg-white hover:border-ink-300 hover:bg-ink-50/60"
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between">
-                          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                          <span className="rounded-md bg-ink-100 px-2 py-0.5 text-[10px] font-bold text-ink-700">
                             QS Rank {u.rankingGlobal !== null ? `#${u.rankingGlobal}` : "not provided"}
                           </span>
                           {isSelected && (
-                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#102C57] text-white">
+                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1D5A6C] text-white">
                               <Check className="h-3 w-3" />
                             </span>
                           )}
                         </div>
-                        <h4 className="mt-2 text-xs font-bold text-[#102C57] line-clamp-1">
+                        <h4 className="mt-2 text-xs font-bold text-[#1D5A6C] line-clamp-1">
                           {u.name}
                         </h4>
-                        <p className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1.5">
+                        <p className="text-[11px] text-ink-500 mt-0.5 flex items-center gap-1.5">
                           <span>
                             {u.city ? `${u.city}, ` : ""}
                             {u.country}
                           </span>
                         </p>
                       </div>
-                      <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+                      <div className="mt-3 pt-2 border-t border-ink-100 flex items-center justify-between text-[10px] text-ink-400">
                         <span>
                           {u.programsOffered?.length || 3}+ Degree Programs
                         </span>
-                        <span className="font-semibold text-emerald-700">
+                        <span className="font-semibold text-sage-700">
                           Listing Available
                         </span>
                       </div>
@@ -461,9 +466,9 @@ export default function UniversityClaimPage() {
             )}
 
             {/* Or custom university listing */}
-            <div className="pt-4 border-t border-slate-100">
+            <div className="pt-4 border-t border-ink-100">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold text-slate-700">
+                <p className="text-xs font-bold text-ink-700">
                   Can't find your institution in the directory?
                 </p>
                 <button
@@ -472,7 +477,7 @@ export default function UniversityClaimPage() {
                     setIsCustomUni(!isCustomUni);
                     setSelectedUni(null);
                   }}
-                  className="text-xs font-bold text-[#EA5C2B] hover:underline"
+                  className="text-xs font-bold text-[#D89A3E] hover:underline"
                 >
                   {isCustomUni
                     ? "Choose from catalog instead"
@@ -481,9 +486,9 @@ export default function UniversityClaimPage() {
               </div>
 
               {isCustomUni && (
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs animate-in fade-in">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 bg-ink-50 p-4 rounded-2xl border border-ink-200 text-xs animate-in fade-in">
                   <div className="sm:col-span-2">
-                    <label className="block font-semibold text-slate-700 mb-1">
+                    <label className="block font-semibold text-ink-700 mb-1">
                       Institution Full Name
                     </label>
                     <input
@@ -492,18 +497,18 @@ export default function UniversityClaimPage() {
                       value={customUniName}
                       onChange={(e) => setCustomUniName(e.target.value)}
                       placeholder="e.g. Erasmus University Rotterdam"
-                      className="w-full rounded-xl border border-slate-200 bg-white py-2 px-3 focus:outline-none focus:border-[#102C57]"
+                      className="w-full rounded-xl border border-ink-200 bg-white py-2 px-3 focus:outline-none focus:border-[#1D5A6C]"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">
+                    <label className="block font-semibold text-ink-700 mb-1">
                       Country
                     </label>
                     <select
                       required
                       value={customCountry}
                       onChange={(e) => setCustomCountry(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white py-2 px-3 focus:outline-none focus:border-[#102C57]"
+                      className="w-full rounded-xl border border-ink-200 bg-white py-2 px-3 focus:outline-none focus:border-[#1D5A6C]"
                     >
                       <option value="" disabled>
                         Select country
@@ -516,7 +521,7 @@ export default function UniversityClaimPage() {
                     </select>
                   </div>
                   <div className="sm:col-span-3">
-                    <label className="block font-semibold text-slate-700 mb-1">
+                    <label className="block font-semibold text-ink-700 mb-1">
                       City
                     </label>
                     <input
@@ -526,7 +531,7 @@ export default function UniversityClaimPage() {
                       value={customCity}
                       onChange={(e) => setCustomCity(e.target.value)}
                       placeholder="e.g. Rotterdam"
-                      className="w-full rounded-xl border border-slate-200 bg-white py-2 px-3 focus:outline-none focus:border-[#102C57]"
+                      className="w-full rounded-xl border border-ink-200 bg-white py-2 px-3 focus:outline-none focus:border-[#1D5A6C]"
                     />
                     <datalist id="claim-city-options">
                       {customCountryCities.map((c) => (
@@ -539,8 +544,8 @@ export default function UniversityClaimPage() {
             </div>
 
             {/* Bottom Actions */}
-            <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-              <span className="text-xs text-slate-500 font-medium">
+            <div className="flex items-center justify-between pt-4 border-t border-ink-100">
+              <span className="text-xs text-ink-500 font-medium">
                 {selectedUni
                   ? `Selected: ${selectedUni.name}`
                   : isCustomUni
@@ -557,10 +562,10 @@ export default function UniversityClaimPage() {
                     !customCountry ||
                     !customCity.trim())
                 }
-                className="flex items-center gap-2 rounded-xl bg-[#102C57] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#0c2242] transition disabled:opacity-40 cursor-pointer shadow-xs"
+                className="flex items-center gap-2 rounded-xl bg-[#1D5A6C] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] transition disabled:opacity-40 cursor-pointer shadow-xs"
               >
                 <span>Continue to Verification</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#EA5C2B]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#D89A3E]" />
               </button>
             </div>
           </div>
@@ -568,16 +573,16 @@ export default function UniversityClaimPage() {
 
         {/* STEP 2: Representative Info & Document Upload */}
         {step === "representative_info" && (
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="rounded-3xl border border-ink-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="flex items-center justify-between border-b border-ink-100 pb-4">
               <div>
-                <h2 className="text-lg font-black text-[#102C57] flex items-center gap-2">
-                  <ShieldCheck className="h-5 w-5 text-[#EA5C2B]" />
+                <h2 className="text-lg font-black text-[#1D5A6C] flex items-center gap-2">
+                  <ShieldCheck className="h-5 w-5 text-[#D89A3E]" />
                   Step 2: Official Representative Authorization
                 </h2>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-ink-500 mt-1">
                   Claiming listing for:{" "}
-                  <strong className="text-slate-800">
+                  <strong className="text-ink-800">
                     {activeUniName} ({activeUniCountry})
                   </strong>
                 </p>
@@ -585,7 +590,7 @@ export default function UniversityClaimPage() {
               <button
                 type="button"
                 onClick={() => setStep("select_university")}
-                className="text-xs font-semibold text-slate-500 hover:text-slate-700 flex items-center gap-1"
+                className="text-xs font-semibold text-ink-500 hover:text-ink-700 flex items-center gap-1"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Change University
@@ -595,7 +600,7 @@ export default function UniversityClaimPage() {
             <form onSubmit={handleRequestOtp} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">
+                  <label className="block font-bold text-ink-700 mb-1">
                     Representative Full Name *
                   </label>
                   <input
@@ -604,12 +609,12 @@ export default function UniversityClaimPage() {
                     value={applicantName}
                     onChange={(e) => setApplicantName(e.target.value)}
                     placeholder="e.g. Dr. Thomas Weber"
-                    className="w-full rounded-xl border border-slate-200 py-2.5 px-3 text-slate-800 font-medium focus:border-[#102C57] focus:outline-none"
+                    className="w-full rounded-xl border border-ink-200 py-2.5 px-3 text-ink-800 font-medium focus:border-[#1D5A6C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">
+                  <label className="block font-bold text-ink-700 mb-1">
                     Official Designation / Role *
                   </label>
                   <input
@@ -618,14 +623,14 @@ export default function UniversityClaimPage() {
                     value={designation}
                     onChange={(e) => setDesignation(e.target.value)}
                     placeholder="e.g. Director of International Admissions / Dean"
-                    className="w-full rounded-xl border border-slate-200 py-2.5 px-3 text-slate-800 font-medium focus:border-[#102C57] focus:outline-none"
+                    className="w-full rounded-xl border border-ink-200 py-2.5 px-3 text-ink-800 font-medium focus:border-[#1D5A6C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">
+                  <label className="block font-bold text-ink-700 mb-1">
                     Official Institutional Email *
                   </label>
                   <input
@@ -634,9 +639,9 @@ export default function UniversityClaimPage() {
                     value={officialEmail}
                     onChange={(e) => setOfficialEmail(e.target.value)}
                     placeholder="admissions@tum.de or representative@stanford.edu"
-                    className="w-full rounded-xl border border-slate-200 py-2.5 px-3 text-slate-800 font-medium focus:border-[#102C57] focus:outline-none"
+                    className="w-full rounded-xl border border-ink-200 py-2.5 px-3 text-ink-800 font-medium focus:border-[#1D5A6C] focus:outline-none"
                   />
-                  <p className="mt-1 text-[11px] text-slate-400">
+                  <p className="mt-1 text-[11px] text-ink-400">
                     Must use official institutional domain (.edu, .ac.uk, .de,
                     .ca, etc.). Personal email providers (gmail/yahoo) are
                     rejected.
@@ -644,7 +649,7 @@ export default function UniversityClaimPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">
+                  <label className="block font-bold text-ink-700 mb-1">
                     Direct Phone / Office Extension
                   </label>
                   <input
@@ -652,20 +657,20 @@ export default function UniversityClaimPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+49 89 289 01"
-                    className="w-full rounded-xl border border-slate-200 py-2.5 px-3 text-slate-800 font-medium focus:border-[#102C57] focus:outline-none"
+                    className="w-full rounded-xl border border-ink-200 py-2.5 px-3 text-ink-800 font-medium focus:border-[#1D5A6C] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Document Upload & URL proof */}
               <div className="pt-2">
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-700 mb-1">
                   Authorization Proof (Official Document / Faculty Profile URL)
                 </label>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border-2 border-dashed border-slate-200 p-4 text-center hover:border-slate-300 transition bg-slate-50/50">
-                    <Upload className="h-6 w-6 text-slate-400 mx-auto" />
-                    <label className="mt-2 block cursor-pointer text-xs font-bold text-[#102C57] hover:underline">
+                  <div className="rounded-2xl border-2 border-dashed border-ink-200 p-4 text-center hover:border-ink-300 transition bg-ink-50/50">
+                    <Upload className="h-6 w-6 text-ink-400 mx-auto" />
+                    <label className="mt-2 block cursor-pointer text-xs font-bold text-[#1D5A6C] hover:underline">
                       <span>
                         {uploadedFileName
                           ? uploadedFileName
@@ -678,7 +683,7 @@ export default function UniversityClaimPage() {
                         className="hidden"
                       />
                     </label>
-                    <p className="text-[10px] text-slate-400 mt-1">
+                    <p className="text-[10px] text-ink-400 mt-1">
                       PDF, PNG, JPG up to 10MB
                     </p>
                   </div>
@@ -689,7 +694,7 @@ export default function UniversityClaimPage() {
                       value={proofUrl}
                       onChange={(e) => setProofUrl(e.target.value)}
                       placeholder="Or enter Official Staff Directory URL (https://...)"
-                      className="w-full rounded-xl border border-slate-200 py-2.5 px-3 text-slate-800 font-medium focus:border-[#102C57] focus:outline-none h-full"
+                      className="w-full rounded-xl border border-ink-200 py-2.5 px-3 text-ink-800 font-medium focus:border-[#1D5A6C] focus:outline-none h-full"
                     />
                   </div>
                 </div>
@@ -702,23 +707,23 @@ export default function UniversityClaimPage() {
                     type="checkbox"
                     checked={agreementSigned}
                     onChange={(e) => setAgreementSigned(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#102C57] focus:ring-[#102C57]"
+                    className="mt-0.5 h-4 w-4 rounded border-ink-300 text-[#1D5A6C] focus:ring-[#1D5A6C]"
                   />
-                  <span className="text-xs text-slate-600 leading-relaxed">
-                    I declare and confirm that I am an authorized representative
-                    of <strong>{activeUniName}</strong> empowered to manage
-                    course listings, student admissions inquiries, and
-                    partnership terms on AbroadRoute.
+                  <span className="text-xs text-ink-600 leading-relaxed">
+                    <ConsentText
+                      notice={UNIVERSITY_CLAIM_NOTICE}
+                      university={activeUniName}
+                    />
                   </span>
                 </label>
               </div>
 
               {/* Buttons */}
-              <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-between pt-4 border-t border-ink-100">
                 <button
                   type="button"
                   onClick={() => setStep("select_university")}
-                  className="flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2 font-bold text-slate-600 hover:bg-slate-50 transition"
+                  className="flex items-center gap-1.5 rounded-xl border border-ink-200 px-4 py-2 font-bold text-ink-600 hover:bg-ink-50 transition"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Back
@@ -732,16 +737,16 @@ export default function UniversityClaimPage() {
                     !applicantName ||
                     !officialEmail
                   }
-                  className="flex items-center gap-2 rounded-xl bg-[#102C57] px-6 py-2.5 font-bold text-white hover:bg-[#0c2242] transition disabled:opacity-50 shadow-xs cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl bg-[#1D5A6C] px-6 py-2.5 font-bold text-white hover:bg-[#103B47] transition disabled:opacity-50 shadow-xs cursor-pointer"
                 >
                   {sendingOtp ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin text-[#EA5C2B]" />
+                      <Loader2 className="h-4 w-4 animate-spin text-[#D89A3E]" />
                       <span>Verifying Domain & Sending Code...</span>
                     </>
                   ) : (
                     <>
-                      <MailCheck className="h-4 w-4 text-[#EA5C2B]" />
+                      <MailCheck className="h-4 w-4 text-[#D89A3E]" />
                       <span>Send Verification Code to Email</span>
                     </>
                   )}
@@ -753,21 +758,21 @@ export default function UniversityClaimPage() {
 
         {/* STEP 3: OTP Verification */}
         {step === "verify_otp" && (
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6 max-w-xl mx-auto">
+          <div className="rounded-3xl border border-ink-200 bg-white p-6 sm:p-8 shadow-xs space-y-6 max-w-xl mx-auto">
             <div className="text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-[#102C57] mb-3">
-                <KeyRound className="h-6 w-6 text-[#EA5C2B]" />
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amethyst-50 text-[#1D5A6C] mb-3">
+                <KeyRound className="h-6 w-6 text-[#D89A3E]" />
               </div>
-              <h2 className="text-lg font-black text-[#102C57]">
+              <h2 className="text-lg font-black text-[#1D5A6C]">
                 Verify Your Email
               </h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-ink-500 mt-1">
                 {devOtp ? (
                   "Email delivery isn't set up, so the code is shown below for testing."
                 ) : (
                   <>
                     We emailed a 6-digit verification code to{" "}
-                    <strong className="text-slate-800">{officialEmail}</strong>.
+                    <strong className="text-ink-800">{officialEmail}</strong>.
                     Check your inbox (and spam folder).
                   </>
                 )}
@@ -776,14 +781,14 @@ export default function UniversityClaimPage() {
 
             {/* Dev OTP Box */}
             {devOtp && (
-              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3.5 text-center">
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-800">
+              <div className="rounded-2xl border border-gold-300 bg-gold-50 p-3.5 text-center">
+                <span className="text-[10px] font-black uppercase tracking-wider text-gold-800">
                   Verification Code Preview (Sandbox Mode)
                 </span>
-                <div className="mt-1 font-mono text-2xl font-black tracking-[0.4em] text-[#102C57]">
+                <div className="mt-1 font-mono text-2xl font-black tracking-[0.4em] text-[#1D5A6C]">
                   {devOtp}
                 </div>
-                <p className="text-[10px] text-amber-700 mt-0.5">
+                <p className="text-[10px] text-gold-700 mt-0.5">
                   Enter this code below to authenticate official ownership.
                 </p>
               </div>
@@ -791,7 +796,7 @@ export default function UniversityClaimPage() {
 
             <form onSubmit={handleSubmitClaim} className="space-y-4 text-xs">
               <div>
-                <label className="block text-center font-bold text-slate-700 mb-2">
+                <label className="block text-center font-bold text-ink-700 mb-2">
                   Enter the 6-Digit Code from Your Email
                 </label>
                 <input
@@ -805,10 +810,10 @@ export default function UniversityClaimPage() {
                     setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                   }
                   placeholder="000000"
-                  className="w-full rounded-2xl border-2 border-slate-200 py-3 text-center font-mono text-2xl font-black tracking-[0.4em] text-[#102C57] focus:border-[#102C57] focus:outline-none transition"
+                  className="w-full rounded-2xl border-2 border-ink-200 py-3 text-center font-mono text-2xl font-black tracking-[0.4em] text-[#1D5A6C] focus:border-[#1D5A6C] focus:outline-none transition"
                 />
                 <div className="mt-2 flex items-center justify-between text-[11px]">
-                  <span className="text-slate-400">
+                  <span className="text-ink-400">
                     {secondsLeft > 0
                       ? `Code expires in ${mmss}`
                       : "Code expired"}
@@ -817,27 +822,27 @@ export default function UniversityClaimPage() {
                     type="button"
                     onClick={handleRequestOtp}
                     disabled={sendingOtp}
-                    className="font-bold text-[#EA5C2B] hover:underline disabled:opacity-50 cursor-pointer"
+                    className="font-bold text-[#D89A3E] hover:underline disabled:opacity-50 cursor-pointer"
                   >
                     Resend Code
                   </button>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-slate-50 p-3 border border-slate-100 flex items-start gap-2">
-                <Clock className="h-4 w-4 text-indigo-600 shrink-0 mt-0.5" />
-                <p className="text-[11px] text-slate-500 leading-relaxed">
+              <div className="rounded-xl bg-ink-50 p-3 border border-ink-100 flex items-start gap-2">
+                <Clock className="h-4 w-4 text-amethyst-600 shrink-0 mt-0.5" />
+                <p className="text-[11px] text-ink-500 leading-relaxed">
                   Once your email is verified, your claim is submitted to the{" "}
                   <strong>AbroadRoute Institutional Partnerships Team</strong> with a
                   guaranteed <strong>3-Business-Day Review SLA</strong>.
                 </p>
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-between pt-4 border-t border-ink-100">
                 <button
                   type="button"
                   onClick={() => setStep("representative_info")}
-                  className="flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2 font-bold text-slate-600 hover:bg-slate-50 transition"
+                  className="flex items-center gap-1.5 rounded-xl border border-ink-200 px-4 py-2 font-bold text-ink-600 hover:bg-ink-50 transition"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Back
@@ -846,16 +851,16 @@ export default function UniversityClaimPage() {
                 <button
                   type="submit"
                   disabled={submittingClaim || otp.length !== 6}
-                  className="flex items-center gap-2 rounded-xl bg-[#102C57] px-6 py-2.5 font-bold text-white hover:bg-[#0c2242] transition disabled:opacity-50 shadow-xs cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl bg-[#1D5A6C] px-6 py-2.5 font-bold text-white hover:bg-[#103B47] transition disabled:opacity-50 shadow-xs cursor-pointer"
                 >
                   {submittingClaim ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin text-[#EA5C2B]" />
+                      <Loader2 className="h-4 w-4 animate-spin text-[#D89A3E]" />
                       <span>Authenticating Claim...</span>
                     </>
                   ) : (
                     <>
-                      <ShieldCheck className="h-4 w-4 text-[#EA5C2B]" />
+                      <ShieldCheck className="h-4 w-4 text-[#D89A3E]" />
                       <span>Submit Official Claim</span>
                     </>
                   )}
@@ -867,54 +872,54 @@ export default function UniversityClaimPage() {
 
         {/* STEP 4: Confirmed Receipt */}
         {step === "confirmed" && claimSuccessData && (
-          <div className="rounded-3xl border border-emerald-200 bg-white p-6 sm:p-8 shadow-md text-center space-y-6 max-w-xl mx-auto animate-in zoom-in-95 duration-200">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-50 border border-emerald-200 text-emerald-600">
+          <div className="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8 shadow-md text-center space-y-6 max-w-xl mx-auto animate-in zoom-in-95 duration-200">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-sage-50 border border-sage-200 text-sage-600">
               <CheckCircle2 className="h-9 w-9" />
             </div>
 
             <div>
-              <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold text-emerald-800">
+              <span className="rounded-full bg-sage-100 px-3 py-1 text-[11px] font-bold text-sage-800">
                 Claim Verification Ticket Created
               </span>
-              <h2 className="mt-3 text-2xl font-black text-[#102C57]">
+              <h2 className="mt-3 text-2xl font-black text-[#1D5A6C]">
                 Claim Request Submitted Successfully
               </h2>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-ink-500">
                 Ticket Reference:{" "}
-                <strong className="font-mono text-slate-800">
+                <strong className="font-mono text-ink-800">
                   {claimSuccessData.claimId}
                 </strong>
               </p>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-left text-xs space-y-2">
+            <div className="rounded-2xl bg-ink-50 border border-ink-200 p-4 text-left text-xs space-y-2">
               <div className="flex justify-between">
-                <span className="text-slate-500">Institution:</span>
-                <span className="font-bold text-[#102C57]">
+                <span className="text-ink-500">Institution:</span>
+                <span className="font-bold text-[#1D5A6C]">
                   {claimSuccessData.universityName}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Representative:</span>
-                <span className="font-semibold text-slate-700">
+                <span className="text-ink-500">Representative:</span>
+                <span className="font-semibold text-ink-700">
                   {claimSuccessData.applicant}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Official Email:</span>
-                <span className="font-mono font-semibold text-slate-700">
+                <span className="text-ink-500">Official Email:</span>
+                <span className="font-mono font-semibold text-ink-700">
                   {claimSuccessData.email}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Review SLA:</span>
-                <span className="font-bold text-emerald-700">
+                <span className="text-ink-500">Review SLA:</span>
+                <span className="font-bold text-sage-700">
                   3 Business Days (SLA Guaranteed)
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Submitted On:</span>
-                <span className="text-slate-700">
+                <span className="text-ink-500">Submitted On:</span>
+                <span className="text-ink-700">
                   {claimSuccessData.submittedAt}
                 </span>
               </div>
@@ -923,13 +928,13 @@ export default function UniversityClaimPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <Link
                 href="/portal/university"
-                className="w-full sm:w-auto rounded-xl bg-[#102C57] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#0c2242] transition shadow-xs"
+                className="w-full sm:w-auto rounded-xl bg-[#1D5A6C] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] transition shadow-xs"
               >
                 Access Partner Workspace Console →
               </Link>
               <Link
                 href="/"
-                className="w-full sm:w-auto rounded-xl border border-slate-200 px-6 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+                className="w-full sm:w-auto rounded-xl border border-ink-200 px-6 py-2.5 text-xs font-bold text-ink-700 hover:bg-ink-50 transition"
               >
                 Back to Home
               </Link>

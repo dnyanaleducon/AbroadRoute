@@ -1,6 +1,8 @@
 "use client";
 
-import { FormEvent, useCallback, useState } from "react";
+import { FormEvent, useCallback, useRef, useState } from "react";
+import { LeadConsentCheckbox } from "@/components/ui/ConsentText";
+import { LEAD_NOTICE, newSubmissionId } from "@/lib/consent/notices";
 import { ArrowRight, CheckCircle2, Loader2, Mail, Phone, RotateCcw, User } from "lucide-react";
 import type { GeneratedPaper, TestResult } from "@/lib/testPrep/types";
 import { OnlineTestPaper, PaperAnswers } from "./OnlineTestPaper";
@@ -55,6 +57,9 @@ export function OnlineTestRegistration({ exam }: Props) {
   });
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [consent, setConsent] = useState(false);
+  // One id per registration, kept across retries so the server never saves it twice
+  const submissionId = useRef("");
   const [paper, setPaper] = useState<GeneratedPaper | null>(null);
   const [result, setResult] = useState<TestResult | null>(null);
 
@@ -123,14 +128,22 @@ export function OnlineTestRegistration({ exam }: Props) {
       setError(validationError);
       return;
     }
+    if (!consent) {
+      setError("Please accept the consent to continue.");
+      return;
+    }
 
     setError(null);
     setSubmitting(true);
+    submissionId.current ||= newSubmissionId();
     try {
       const res = await fetch("/api/leads/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          consent,
+          submissionId: submissionId.current,
+          formSource: "test-prep-registration",
           fullName: candidate.fullName.trim(),
           phone: candidate.phone,
           email: candidate.email.trim(),
@@ -187,13 +200,13 @@ export function OnlineTestRegistration({ exam }: Props) {
       <div className="mx-auto max-w-xl rounded-3xl border border-[#D9CFB8]/80 bg-white p-8 text-center shadow-sm">
         {error ? (
           <>
-            <p role="alert" className="text-sm font-semibold text-red-600">
+            <p role="alert" className="text-sm font-semibold text-copper-600">
               {error}
             </p>
             <button
               type="button"
               onClick={generatePaper}
-              className="mt-4 min-h-[44px] rounded-xl bg-[#D89A3E] px-5 py-2 text-sm font-bold text-slate-950 inline-flex items-center gap-2"
+              className="mt-4 min-h-[44px] rounded-xl bg-[#D89A3E] px-5 py-2 text-sm font-bold text-ink-950 inline-flex items-center gap-2"
             >
               <RotateCcw className="h-4 w-4" />
               Try Again
@@ -202,10 +215,10 @@ export function OnlineTestRegistration({ exam }: Props) {
         ) : (
           <>
             <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#D89A3E]" />
-            <h1 className="mt-4 font-serif text-xl font-bold text-[#103B47]">
+            <h1 className="mt-4 font-display text-xl font-bold text-[#103B47]">
               Generating your {exam.shortName} paper…
             </h1>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-ink-500">
               Thanks, {candidate.fullName.split(" ")[0]}. Your test will begin in a moment.
             </p>
           </>
@@ -219,16 +232,16 @@ export function OnlineTestRegistration({ exam }: Props) {
       <span className="text-[11px] font-bold uppercase tracking-wider text-[#D89A3E]">
         Free Online Mock Test
       </span>
-      <h1 className="mt-2 font-serif text-2xl font-bold text-[#103B47]">
+      <h1 className="mt-2 font-display text-2xl font-bold text-[#103B47]">
         {exam.name} Online Test
       </h1>
-      <p className="mt-2 text-sm leading-relaxed text-slate-500">
+      <p className="mt-2 text-sm leading-relaxed text-ink-500">
         {exam.questionCount} questions · {exam.durationMinutes} minutes. Fill in
         your details to start. Your paper is generated as soon as you submit.
       </p>
 
       {exam.instructions && (
-        <div className="mt-4 whitespace-pre-line rounded-2xl border border-[#D9CFB8]/70 bg-[#FDFCF7] p-4 text-xs leading-relaxed text-slate-600">
+        <div className="mt-4 whitespace-pre-line rounded-2xl border border-[#D9CFB8]/70 bg-[#FDFCF7] p-4 text-xs leading-relaxed text-ink-600">
           {exam.instructions}
         </div>
       )}
@@ -238,7 +251,7 @@ export function OnlineTestRegistration({ exam }: Props) {
           {exam.sections.map((section) => (
             <li
               key={section}
-              className="rounded-full border border-[#D9CFB8]/70 bg-[#FDFCF7] px-3 py-1 text-[11px] font-semibold text-slate-600"
+              className="rounded-full border border-[#D9CFB8]/70 bg-[#FDFCF7] px-3 py-1 text-[11px] font-semibold text-ink-600"
             >
               {section}
             </li>
@@ -248,11 +261,11 @@ export function OnlineTestRegistration({ exam }: Props) {
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
         <div>
-          <label htmlFor="ot-name" className="text-xs font-bold text-slate-700">
+          <label htmlFor="ot-name" className="text-xs font-bold text-ink-700">
             Full Name
           </label>
           <div className="relative mt-1">
-            <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
             <input
               id="ot-name"
               type="text"
@@ -261,17 +274,17 @@ export function OnlineTestRegistration({ exam }: Props) {
               value={candidate.fullName}
               onChange={(e) => setCandidate({ ...candidate, fullName: e.target.value })}
               placeholder="e.g. Priya Sharma"
-              className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] py-2.5 pl-10 pr-3 text-sm text-slate-900 outline-none focus:border-[#D89A3E] focus:ring-2 focus:ring-[#D89A3E]/20"
+              className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] py-2.5 pl-10 pr-3 text-sm text-ink-900 outline-none focus:border-[#D89A3E] focus:ring-2 focus:ring-[#D89A3E]/20"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="ot-phone" className="text-xs font-bold text-slate-700">
+          <label htmlFor="ot-phone" className="text-xs font-bold text-ink-700">
             Mobile Number
           </label>
           <div className="relative mt-1">
-            <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
             <input
               id="ot-phone"
               type="tel"
@@ -284,17 +297,17 @@ export function OnlineTestRegistration({ exam }: Props) {
                 setCandidate({ ...candidate, phone: e.target.value.replace(/\D/g, "").slice(0, 10) })
               }
               placeholder="10-digit mobile number"
-              className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] py-2.5 pl-10 pr-3 text-sm text-slate-900 outline-none focus:border-[#D89A3E] focus:ring-2 focus:ring-[#D89A3E]/20"
+              className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] py-2.5 pl-10 pr-3 text-sm text-ink-900 outline-none focus:border-[#D89A3E] focus:ring-2 focus:ring-[#D89A3E]/20"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="ot-email" className="text-xs font-bold text-slate-700">
+          <label htmlFor="ot-email" className="text-xs font-bold text-ink-700">
             Email ID
           </label>
           <div className="relative mt-1">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
             <input
               id="ot-email"
               type="email"
@@ -303,16 +316,22 @@ export function OnlineTestRegistration({ exam }: Props) {
               value={candidate.email}
               onChange={(e) => setCandidate({ ...candidate, email: e.target.value })}
               placeholder="you@example.com"
-              className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] py-2.5 pl-10 pr-3 text-sm text-slate-900 outline-none focus:border-[#D89A3E] focus:ring-2 focus:ring-[#D89A3E]/20"
+              className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] bg-[#FDFCF7] py-2.5 pl-10 pr-3 text-sm text-ink-900 outline-none focus:border-[#D89A3E] focus:ring-2 focus:ring-[#D89A3E]/20"
             />
           </div>
-          <p className="mt-1 text-[11px] text-slate-400">
+          <p className="mt-1 text-[11px] text-ink-400">
             We&apos;ll email your test results to this address.
           </p>
         </div>
 
+        <LeadConsentCheckbox
+          notice={LEAD_NOTICE}
+          checked={consent}
+          onChange={setConsent}
+        />
+
         {error && (
-          <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-600">
+          <p role="alert" className="rounded-xl bg-copper-50 px-3 py-2 text-xs font-semibold text-copper-600">
             {error}
           </p>
         )}
@@ -320,7 +339,7 @@ export function OnlineTestRegistration({ exam }: Props) {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full min-h-[44px] rounded-xl bg-[#D89A3E] py-3 text-sm font-bold text-slate-950 shadow-md hover:bg-[#c4872f] transition flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
+          className="w-full min-h-[44px] rounded-xl bg-[#D89A3E] py-3 text-sm font-bold text-ink-950 shadow-md hover:bg-[#EBC783] transition flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
         >
           {submitting ? (
             <>
@@ -335,8 +354,8 @@ export function OnlineTestRegistration({ exam }: Props) {
           )}
         </button>
 
-        <div className="flex items-center gap-2 text-[11px] text-slate-400">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+        <div className="flex items-center gap-2 text-[11px] text-ink-400">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-sage-600" />
           <span>Your details are kept private and DPDP Act 2023 compliant.</span>
         </div>
       </form>

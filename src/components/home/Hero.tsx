@@ -1,4 +1,5 @@
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import { HeroSearchForm } from "./HeroSearchForm";
 import {
   fetchSiteStats,
@@ -25,7 +26,7 @@ export async function Hero() {
     (d) => d.deadlineType === "application" && d.deadlineDate >= today,
   );
   return (
-    <div className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#154654] to-[#1D5A6C] text-white py-16 sm:py-24">
+    <div className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#1D5A6C] to-[#1D5A6C] text-white py-16 sm:py-24">
       {/* Ambient Saffron & Peacock Glows */}
       <div className="pointer-events-none absolute -top-32 left-1/2 -z-0 h-[450px] w-[800px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#D89A3E]/20 via-[#7C6BAE]/15 to-transparent hidden sm:block blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#D89A3E]/40 to-transparent" />
@@ -45,7 +46,7 @@ export async function Hero() {
             {/* Main H1 - Fraunces Display */}
             <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight text-[#FDFCF7] sm:text-5xl lg:text-6xl leading-[1.1]">
               The Clearest Route to{" "}
-              <span className="text-[#D89A3E] italic font-serif">
+              <span className="text-[#D89A3E] italic font-display font-medium">
                 Your Degree Abroad.
               </span>
             </h1>
@@ -68,8 +69,8 @@ export async function Hero() {
               </LeadTriggerButton>
 
               <AICounsellorTriggerButton className="inline-flex items-center gap-2 rounded-full border border-[#D89A3E] bg-[#D89A3E]/10 px-5 py-2.5 text-xs font-bold text-[#FDFCF7] backdrop-blur-sm transition hover:bg-[#D89A3E]/20">
-                <Sparkles className="h-4 w-4 text-[#D89A3E]" />
-                Talk to ✦ Route AI
+                <AIStar className="h-4 w-4 text-[#D89A3E]" />
+                Talk to Study Abroad AI Counsellor
               </AICounsellorTriggerButton>
             </div>
 
@@ -79,7 +80,7 @@ export async function Hero() {
                 <p className="font-mono text-2xl font-bold text-white">
                   {stats.countries || <NotProvided />}
                 </p>
-                <p className="text-[11px] font-medium text-slate-300">
+                <p className="text-[11px] font-medium text-ink-300">
                   Global Destinations
                 </p>
               </div>
@@ -87,7 +88,7 @@ export async function Hero() {
                 <p className="font-mono text-2xl font-bold text-[#D89A3E]">
                   {stats.universities || <NotProvided />}
                 </p>
-                <p className="text-[11px] font-medium text-slate-300">
+                <p className="text-[11px] font-medium text-ink-300">
                   Universities
                 </p>
               </div>
@@ -95,7 +96,7 @@ export async function Hero() {
                 <p className="font-mono text-2xl font-bold text-[#A8CDBD]">
                   {tuitionRange ?? <NotProvided />}
                 </p>
-                <p className="text-[11px] font-medium text-slate-300">
+                <p className="text-[11px] font-medium text-ink-300">
                   Tuition / yr
                 </p>
               </div>
@@ -115,14 +116,14 @@ export async function Hero() {
                     <h3 className="text-xs font-bold text-white">
                       ✦ Study Abroad AI Counsellor
                     </h3>
-                    <span className="text-[10px] text-emerald-400 font-medium flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>{" "}
+                    <span className="text-[10px] text-sage-400 font-medium flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-sage-400 animate-pulse"></span>{" "}
                       Online & Streaming
                     </span>
                   </div>
                 </div>
                 <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-[#EBC783] flex items-center gap-1">
-                  Route AI v5.1
+                  Available 24/7
                 </span>
               </div>
 
@@ -137,13 +138,13 @@ export async function Hero() {
 
                 {/* AI Bubble 1 */}
                 <div className="flex justify-start">
-                  <div className="max-w-[95%] rounded-2xl rounded-tl-none bg-[#0D2F39]/90 border border-[#1D5A6C]/50 p-3.5 text-[#FDFCF7]">
+                  <div className="max-w-[95%] rounded-2xl rounded-tl-none bg-[#103B47]/90 border border-[#1D5A6C]/50 p-3.5 text-[#FDFCF7]">
                     {previewUnis.length > 0 ? (
                       <>
                         <p className="font-semibold text-[#EBC783] mb-1.5">
                           Top-ranked options to start with:
                         </p>
-                        <ul className="space-y-1 font-mono text-[11px] text-slate-200">
+                        <ul className="space-y-1 font-mono text-[11px] text-ink-200">
                           {previewUnis.map((u) => (
                             <li key={u.id}>
                               • <strong>{u.name}</strong> ·{" "}
@@ -155,12 +156,12 @@ export async function Hero() {
                         </ul>
                       </>
                     ) : (
-                      <p className="text-[11px] text-slate-300">
+                      <p className="text-[11px] text-ink-300">
                         Tell me your course, budget and destination and
                         I&apos;ll build your shortlist.
                       </p>
                     )}
-                    <p className="mt-2 text-[11px] text-slate-300 italic">
+                    <p className="mt-2 text-[11px] text-ink-300 italic">
                       Which one should I open first?
                     </p>
                   </div>
@@ -184,7 +185,7 @@ export async function Hero() {
               </div>
 
               {/* Trust Pills under chat */}
-              <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-medium text-slate-300">
+              <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-medium text-ink-300">
                 <span className="rounded-full bg-white/10 px-2.5 py-1">
                   24/7 guidance
                 </span>
@@ -197,9 +198,9 @@ export async function Hero() {
               </div>
 
               {/* Trigger Input Bar */}
-              <AICounsellorTriggerButton className="mt-5 flex w-full items-center justify-between rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-left text-xs text-slate-200 hover:bg-white/15 transition group">
-                <span className="text-slate-300 group-hover:text-white flex items-center gap-1.5">
-                  Ask ✦ Route AI any question...
+              <AICounsellorTriggerButton className="mt-5 flex w-full items-center justify-between rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-left text-xs text-ink-200 hover:bg-white/15 transition group">
+                <span className="text-ink-300 group-hover:text-white flex items-center gap-1.5">
+                  Ask the Study Abroad AI Counsellor anything…
                 </span>
                 <ArrowRight className="h-4 w-4 text-[#D89A3E] group-hover:translate-x-0.5 transition" />
               </AICounsellorTriggerButton>

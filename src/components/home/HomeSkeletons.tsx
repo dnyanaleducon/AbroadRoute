@@ -5,12 +5,12 @@
 // ============================================================
 
 function ShimmerBar({ className }: { className: string }) {
-  return <div className={`rounded bg-slate-200/80 ${className}`} />;
+  return <div className={`rounded bg-ink-200/80 ${className}`} />;
 }
 
 function CountryCardSkeleton() {
   return (
-    <div className="flex animate-pulse flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="flex animate-pulse flex-col justify-between rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
       <div>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -28,7 +28,7 @@ function CountryCardSkeleton() {
           <ShimmerBar className="h-3 w-4/5" />
         </div>
 
-        <div className="mt-5 space-y-2.5 border-t border-slate-100 pt-4">
+        <div className="mt-5 space-y-2.5 border-t border-ink-100 pt-4">
           {[0, 1, 2].map((i) => (
             <div key={i} className="flex items-center justify-between">
               <ShimmerBar className="h-3 w-24" />
@@ -38,7 +38,7 @@ function CountryCardSkeleton() {
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+      <div className="mt-6 flex items-center justify-between border-t border-ink-100 pt-4">
         <ShimmerBar className="h-2.5 w-28" />
         <ShimmerBar className="h-3 w-24" />
       </div>
@@ -62,7 +62,7 @@ export function CountryCardsSkeleton({ count = 6 }: { count?: number }) {
 
 function UniversityCardSkeleton() {
   return (
-    <div className="animate-pulse rounded-2xl border border-slate-200 bg-slate-50/50 p-6">
+    <div className="animate-pulse rounded-2xl border border-ink-200 bg-ink-50/50 p-6">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-2.5">
           <ShimmerBar className="h-10 w-10 rounded-xl" />
@@ -74,7 +74,7 @@ function UniversityCardSkeleton() {
       <ShimmerBar className="mt-4 h-4 w-3/4" />
       <ShimmerBar className="mt-1.5 h-3 w-1/2" />
 
-      <div className="mt-4 space-y-2 border-t border-slate-200/60 pt-3">
+      <div className="mt-4 space-y-2 border-t border-ink-200/60 pt-3">
         {[0, 1, 2].map((i) => (
           <div key={i} className="flex justify-between">
             <ShimmerBar className="h-3 w-20" />

@@ -237,7 +237,7 @@ function ResultCard({
         {result.blockers.length > 0 && (
           <ul className="mt-2 space-y-1">
             {result.blockers.map((b) => (
-              <li key={b} className="text-xs text-[#9B2C2C] flex gap-1.5">
+              <li key={b} className="text-xs text-[#9F4A32] flex gap-1.5">
                 <Ban className="h-3.5 w-3.5 shrink-0 mt-px" />
                 <span>{b}</span>
               </li>
@@ -247,7 +247,7 @@ function ResultCard({
         {result.actions.length > 0 && (
           <ul className="mt-2 space-y-1">
             {result.actions.map((a) => (
-              <li key={a} className="text-xs text-[#8A5A14] flex gap-1.5">
+              <li key={a} className="text-xs text-[#A67E2F] flex gap-1.5">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-px" />
                 <span>{a}</span>
               </li>
@@ -475,7 +475,7 @@ export function EligibilityCheckerClient() {
             <ShieldCheck className="h-3.5 w-3.5 text-[#D89A3E]" />
             <span>Admission Eligibility Checker</span>
           </div>
-          <h1 className="font-serif text-3xl font-black text-[#103B47] sm:text-4xl lg:text-5xl">
+          <h1 className="font-display text-3xl font-black text-[#103B47] sm:text-4xl lg:text-5xl">
             Admission Eligibility Checker
           </h1>
           <p className="mt-3 max-w-3xl text-xs sm:text-sm md:text-base leading-relaxed text-[#6B6B6B]">
@@ -488,7 +488,7 @@ export function EligibilityCheckerClient() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Profile inputs */}
           <div className="lg:col-span-4 rounded-2xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-xs space-y-5 h-fit">
-            <h2 className="text-base font-serif font-bold text-[#103B47] flex items-center gap-2">
+            <h2 className="text-base font-display font-bold text-[#103B47] flex items-center gap-2">
               <FileText className="h-4 w-4 text-[#D89A3E]" />
               <span>Your Profile</span>
             </h2>
@@ -760,7 +760,7 @@ export function EligibilityCheckerClient() {
               type="button"
               disabled={authLoading}
               onClick={requestCounsellorReview}
-              className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3.5 px-6 text-xs sm:text-sm font-bold text-[#103B47] shadow-md hover:bg-[#c4872d] transition cursor-pointer"
+              className="min-h-[44px] w-full flex items-center justify-center gap-2 rounded-xl bg-[#D89A3E] py-3.5 px-6 text-xs sm:text-sm font-bold text-[#103B47] shadow-md hover:bg-[#EBC783] transition cursor-pointer"
             >
               <span>Get a Counsellor to Review My Profile →</span>
             </button>
@@ -836,15 +836,15 @@ export function EligibilityCheckerClient() {
                 })}
 
                 {notEligible.length > 0 && (
-                  <section className="rounded-2xl border border-[#E8C4C4] bg-white p-5 sm:p-6 shadow-xs">
+                  <section className="rounded-2xl border border-[#ECBFB2] bg-white p-5 sm:p-6 shadow-xs">
                     <div className="flex items-center gap-2.5 mb-4">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F8E5E5] text-[#9B2C2C] font-bold">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F6E0D9] text-[#9F4A32] font-bold">
                         <Ban className="h-4 w-4" />
                       </span>
                       <div>
                         <h3 className="text-sm font-bold text-[#103B47] flex items-center gap-2">
                           <span>Not Eligible Yet</span>
-                          <span className="rounded-md border border-[#E8C4C4] bg-[#F8E5E5] px-2 py-0.5 text-[10px] font-mono font-bold text-[#9B2C2C]">
+                          <span className="rounded-md border border-[#ECBFB2] bg-[#F6E0D9] px-2 py-0.5 text-[10px] font-mono font-bold text-[#9F4A32]">
                             {notEligible.length}
                           </span>
                         </h3>
@@ -862,7 +862,7 @@ export function EligibilityCheckerClient() {
                             result={r}
                             countryName={c.name}
                             countryCode={c.code}
-                            cardClass="border-[#E8C4C4]/70 bg-[#FDF7F7]"
+                            cardClass="border-[#ECBFB2]/70 bg-[#FBF1EE]"
                           />
                         );
                       })}

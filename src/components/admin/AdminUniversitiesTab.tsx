@@ -75,18 +75,18 @@ export function AdminUniversitiesTab({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* Header & Controls */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+      <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-100 pb-5">
           <div>
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#102C57]">
-                <Building2 className="h-5 w-5 text-[#102C57]" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-peacock-50 text-[#1D5A6C]">
+                <Building2 className="h-5 w-5 text-[#1D5A6C]" />
               </div>
               <div>
-                <h2 className="text-lg font-black text-[#102C57]">
+                <h2 className="text-lg font-black text-[#1D5A6C]">
                   Master Universities Directory
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink-500">
                   Manage live criteria, QS ranking, tuition fees, minimum IELTS,
                   and post-study work periods.
                 </p>
@@ -98,22 +98,22 @@ export function AdminUniversitiesTab({
             <button
               onClick={handleSyncUniversities}
               disabled={isSyncing}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              className="flex items-center gap-1.5 rounded-xl border border-ink-200 bg-ink-50 px-3.5 py-2 text-xs font-bold text-ink-700 hover:bg-ink-100 transition cursor-pointer"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 text-[#EA5C2B] ${isSyncing ? "animate-spin" : ""}`}
+                className={`h-3.5 w-3.5 text-[#D89A3E] ${isSyncing ? "animate-spin" : ""}`}
               />
               <span>{isSyncing ? "Reloading..." : "Reload"}</span>
             </button>
-            <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-[#102C57]">
+            <span className="rounded-full bg-amethyst-50 px-3 py-1 text-xs font-bold text-[#1D5A6C]">
               {universitiesList.length} Universities
             </span>
           </div>
         </div>
 
         {syncStatus && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-xs font-bold text-emerald-800 border border-emerald-200">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+          <div className="mt-4 flex items-center gap-2 rounded-xl bg-sage-50 p-3 text-xs font-bold text-sage-800 border border-sage-200">
+            <CheckCircle2 className="h-4 w-4 text-sage-600" />
             <span>{syncStatus}</span>
           </div>
         )}
@@ -121,13 +121,13 @@ export function AdminUniversitiesTab({
         {/* Filter & Search Bar */}
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="relative sm:col-span-2">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by university name, city, or destination..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-4 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#102C57] focus:bg-white outline-none"
+              className="w-full rounded-xl border border-ink-200 bg-ink-50/50 pl-10 pr-4 py-2 text-xs text-ink-900 placeholder:text-ink-400 focus:border-[#1D5A6C] focus:bg-white outline-none"
             />
           </div>
 
@@ -135,7 +135,7 @@ export function AdminUniversitiesTab({
             <select
               value={selectedCountry}
               onChange={(e) => setSelectedCountry(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-[#102C57] focus:bg-white outline-none cursor-pointer"
+              className="w-full rounded-xl border border-ink-200 bg-ink-50/50 px-3 py-2 text-xs font-semibold text-ink-800 focus:border-[#1D5A6C] focus:bg-white outline-none cursor-pointer"
             >
               <option value="all">
                 All Destinations ({countriesList.length})
@@ -151,10 +151,10 @@ export function AdminUniversitiesTab({
       </div>
 
       {/* Universities Table / Cards */}
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+      <div className="rounded-2xl border border-ink-200 bg-white shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200">
+            <thead className="bg-ink-50 text-ink-500 font-bold uppercase tracking-wider text-[10px] border-b border-ink-200">
               <tr>
                 <th className="px-5 py-3.5">University & Location</th>
                 <th className="px-4 py-3.5">QS Global Rank</th>
@@ -165,12 +165,12 @@ export function AdminUniversitiesTab({
                 <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-ink-100">
               {filteredUniversities.length === 0 ? (
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-5 py-12 text-center text-slate-500"
+                    className="px-5 py-12 text-center text-ink-500"
                   >
                     No universities match your filter criteria.
                   </td>
@@ -179,7 +179,7 @@ export function AdminUniversitiesTab({
                 filteredUniversities.map((uni) => (
                   <tr
                     key={uni.slug}
-                    className="hover:bg-slate-50/80 transition"
+                    className="hover:bg-ink-50/80 transition"
                   >
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-2.5">
@@ -189,8 +189,8 @@ export function AdminUniversitiesTab({
                           size="sm"
                         />
                         <div>
-                          <p className="font-bold text-[#102C57]">{uni.name}</p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="font-bold text-[#1D5A6C]">{uni.name}</p>
+                          <p className="text-[11px] text-ink-500">
                             {[uni.city, uni.country].filter(Boolean).join(", ") || "—"}
                           </p>
                           {/* Assigned programs (university_programs) */}
@@ -199,7 +199,7 @@ export function AdminUniversitiesTab({
                               {uni.programs!.map((p) => (
                                 <span
                                   key={p.programId}
-                                  className="rounded bg-indigo-50 px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#102C57]"
+                                  className="rounded bg-amethyst-50 px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#1D5A6C]"
                                 >
                                   {p.programId}
                                 </span>
@@ -211,8 +211,8 @@ export function AdminUniversitiesTab({
                     </td>
                     <td className="px-4 py-3.5">
                       {uni.rankingGlobal ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 font-bold text-slate-700">
-                          <Award className="h-3 w-3 text-amber-500" />#
+                        <span className="inline-flex items-center gap-1 rounded-full bg-ink-100 px-2.5 py-0.5 font-bold text-ink-700">
+                          <Award className="h-3 w-3 text-gold-500" />#
                           {uni.rankingGlobal}
                         </span>
                       ) : (
@@ -220,19 +220,19 @@ export function AdminUniversitiesTab({
                       )}
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className="font-semibold text-emerald-800">
+                      <span className="font-semibold text-sage-800">
                         {uni.tuitionFeeRangeINR || "—"}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 font-semibold text-slate-700">
+                    <td className="px-4 py-3.5 font-semibold text-ink-700">
                       {uni.ieltsMinScore ? `${uni.ieltsMinScore} Band` : "—"}
                     </td>
-                    <td className="px-4 py-3.5 font-semibold text-slate-700">
+                    <td className="px-4 py-3.5 font-semibold text-ink-700">
                       {uni.acceptanceRate ? `${uni.acceptanceRate}%` : "—"}
                     </td>
                     <td className="px-4 py-3.5">
                       {uni.postStudyWorkMonths ? (
-                        <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700">
+                        <span className="rounded-md bg-peacock-50 px-2 py-0.5 text-[10px] font-bold text-peacock-700">
                           {uni.postStudyWorkMonths} Mos
                         </span>
                       ) : (
@@ -244,16 +244,16 @@ export function AdminUniversitiesTab({
                         <Link
                           href={`/universities/${uni.slug}`}
                           target="_blank"
-                          className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition"
+                          className="rounded-lg border border-ink-200 p-1.5 text-ink-500 hover:bg-ink-100 hover:text-ink-800 transition"
                           title="View Live Public Profile"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </Link>
                         <button
                           onClick={() => onEditUniversity(uni)}
-                          className="flex items-center gap-1 rounded-lg bg-[#102C57] px-2.5 py-1.5 font-bold text-white hover:bg-[#0c2242] transition cursor-pointer"
+                          className="flex items-center gap-1 rounded-lg bg-[#1D5A6C] px-2.5 py-1.5 font-bold text-white hover:bg-[#103B47] transition cursor-pointer"
                         >
-                          <Pencil className="h-3 w-3 text-[#EA5C2B]" />
+                          <Pencil className="h-3 w-3 text-[#D89A3E]" />
                           <span>Edit</span>
                         </button>
                       </div>

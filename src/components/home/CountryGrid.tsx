@@ -4,6 +4,7 @@ import { ArrowRight, Clock, Banknote, ShieldCheck } from "lucide-react";
 import { CountryGridTabs } from "./CountryGridTabs";
 import { LeadTriggerButton } from "@/components/home/HomeClientContext";
 import { CountryFlag } from "@/components/ui/CountryFlag";
+import { CountryTierBadge } from "@/components/ui/BrandSignatures";
 import { CountryCardsSkeleton } from "./HomeSkeletons";
 import { SectionError } from "@/components/ui/SectionError";
 import { SectionEmpty } from "@/components/ui/SectionEmpty";
@@ -82,8 +83,9 @@ async function CountryCards() {
                       <h3 className="text-lg font-bold text-[#1D5A6C] font-display transition group-hover/link:text-[#D89A3E] group-hover/link:underline">
                         {country.name}
                       </h3>
-                      <span className="text-[11px] font-semibold text-slate-500">
-                        {country.code} • {country.tier}
+                      <span className="mt-1 flex items-center gap-2 text-[11px] font-semibold text-ink-500">
+                        <span className="font-mono">{country.code}</span>
+                        <CountryTierBadge tier={country.tier} />
                       </span>
                     </div>
                   </Link>
@@ -93,15 +95,15 @@ async function CountryCards() {
                 </div>
 
                 <Link href={`/study-in-${country.slug}`} className="block">
-                  <p className="mt-3.5 text-xs leading-relaxed text-slate-600 hover:text-[#1D5A6C] transition">
+                  <p className="mt-3.5 text-xs leading-relaxed text-ink-600 hover:text-[#1D5A6C] transition">
                     {show(country.heroTagline)}
                   </p>
                 </Link>
 
                 {/* Key Metrics */}
                 <div className="mt-5 space-y-2 border-t border-[#D9CFB8]/40 pt-4 text-xs">
-                  <div className="flex items-center justify-between text-slate-700">
-                    <span className="flex items-center gap-1.5 text-slate-500">
+                  <div className="flex items-center justify-between text-ink-700">
+                    <span className="flex items-center gap-1.5 text-ink-500">
                       <Banknote className="h-3.5 w-3.5 text-[#D89A3E]" />
                       Avg. Tuition:
                     </span>
@@ -110,22 +112,22 @@ async function CountryCards() {
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-slate-700">
-                    <span className="flex items-center gap-1.5 text-slate-500">
+                  <div className="flex items-center justify-between text-ink-700">
+                    <span className="flex items-center gap-1.5 text-ink-500">
                       <Clock className="h-3.5 w-3.5 text-[#D89A3E]" />
                       Work Visa (PSW):
                     </span>
-                    <span className="font-semibold text-emerald-700">
+                    <span className="font-semibold text-sage-700">
                       {show(country.postStudyWorkVisa)}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-slate-700">
-                    <span className="flex items-center gap-1.5 text-slate-500">
+                  <div className="flex items-center justify-between text-ink-700">
+                    <span className="flex items-center gap-1.5 text-ink-500">
                       <ShieldCheck className="h-3.5 w-3.5 text-[#D89A3E]" />
                       Top Intakes:
                     </span>
-                    <span className="text-slate-700">
+                    <span className="text-ink-700">
                       {country.topIntakes.join(", ")}
                     </span>
                   </div>
@@ -134,7 +136,7 @@ async function CountryCards() {
 
               {/* Action Button */}
               <div className="mt-6 flex items-center justify-between border-t border-[#D9CFB8]/40 pt-4">
-                <span className="text-[11px] font-mono text-slate-500">
+                <span className="text-[11px] font-mono text-ink-500">
                   {country.exchangeRateToINR !== null
                     ? `${country.currency} (${country.currencySymbol}) ≈ ₹${formatINRRate(country.exchangeRateToINR)}`
                     : "Exchange rate not provided"}
@@ -153,7 +155,7 @@ async function CountryCards() {
       </div>
       <ExchangeRateCredit
         updatedAt={ratesUpdatedAt}
-        className="mt-4 block text-right text-[11px] font-mono text-slate-500"
+        className="mt-4 block text-right text-[11px] font-mono text-ink-500"
       />
     </>
   );
@@ -172,7 +174,7 @@ export async function CountryGrid() {
             <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#103B47] sm:text-4xl">
               Anchor Destinations & {withCount(stats.countries, "Global Countries")}
             </h2>
-            <p className="mt-2 text-sm text-slate-600 max-w-2xl">
+            <p className="mt-2 text-sm text-ink-600 max-w-2xl">
               Explore our anchor study destinations alongside high-ROI
               European and accredited medical countries.
             </p>

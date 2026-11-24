@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   Compass,
   Search,
-  Bot,
   ChevronDown,
   Menu,
   X,
@@ -45,7 +44,7 @@ const TEST_PREP_MENU_GROUPS: {
 import { useAuth } from "@/lib/auth/AuthContext";
 import { useHomeModals } from "@/components/home/HomeClientContext";
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { BrandLogo } from "@/components/ui/BrandSignatures";
+import { BrandLogo, AIStar } from "@/components/ui/BrandSignatures";
 import { NotProvided, show } from "@/components/tools/NotProvided";
 
 
@@ -209,9 +208,9 @@ export function Header({
       ref={headerRef}
       className="sticky top-0 z-40 w-full border-b border-[#D9CFB8]/60 bg-[#FDFCF7]/95 backdrop-blur-md transition-all"
     >
-      <div className="mx-auto flex max-w-7xl h-16 items-center justify-between px-4 sm:px-6 lg:px-8 gap-4">
+      <div className="mx-auto flex max-w-7xl h-[72px] items-center justify-between px-4 sm:px-6 lg:px-8 gap-4">
         {/* Brand Logo */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-5 shrink-0">
           <BrandLogo
             variant="wordmark"
             theme="light"
@@ -237,11 +236,11 @@ export function Header({
             >
               <span>Destinations</span>
               {countriesList.length > 0 && (
-                <span className="text-[10px] text-slate-400 font-normal">
+                <span className="text-[10px] text-ink-400 font-normal">
                   ({countriesList.length})
                 </span>
               )}
-              <ChevronDown className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#1D5A6C] transition duration-150" />
+              <ChevronDown className="h-3.5 w-3.5 text-ink-400 group-hover:text-[#1D5A6C] transition duration-150" />
             </button>
 
             {destinationsOpen && (
@@ -257,12 +256,12 @@ export function Header({
                           <li key={c.id}>
                             <Link
                               href={`/study-in-${c.slug}`}
-                              className="flex items-center gap-2 text-slate-600 hover:text-[#D89A3E]"
+                              className="flex items-center gap-2 text-ink-600 hover:text-[#D89A3E]"
                             >
                               <CountryFlag
                                 code={c.code}
                                 name={c.name}
-                                className="h-3.5 w-5 object-cover rounded-xs shadow-2xs border border-slate-200"
+                                className="h-3.5 w-5 object-cover rounded-xs shadow-2xs border border-ink-200"
                               />
                               <span className="font-medium">{c.name}</span>
                             </Link>
@@ -280,12 +279,12 @@ export function Header({
                           <li key={c.id}>
                             <Link
                               href={`/study-in-${c.slug}`}
-                              className="flex items-center gap-2 text-slate-600 hover:text-[#D89A3E]"
+                              className="flex items-center gap-2 text-ink-600 hover:text-[#D89A3E]"
                             >
                               <CountryFlag
                                 code={c.code}
                                 name={c.name}
-                                className="h-3.5 w-5 object-cover rounded-xs shadow-2xs border border-slate-200"
+                                className="h-3.5 w-5 object-cover rounded-xs shadow-2xs border border-ink-200"
                               />
                               <span className="font-medium">{c.name}</span>
                             </Link>
@@ -303,12 +302,12 @@ export function Header({
                           <li key={c.id}>
                             <Link
                               href={`/study-in-${c.slug}`}
-                              className="flex items-center gap-2 text-slate-600 hover:text-[#D89A3E]"
+                              className="flex items-center gap-2 text-ink-600 hover:text-[#D89A3E]"
                             >
                               <CountryFlag
                                 code={c.code}
                                 name={c.name}
-                                className="h-3.5 w-5 object-cover rounded-xs shadow-2xs border border-slate-200"
+                                className="h-3.5 w-5 object-cover rounded-xs shadow-2xs border border-ink-200"
                               />
                               <span className="font-medium">{c.name}</span>
                             </Link>
@@ -335,18 +334,18 @@ export function Header({
               className="group flex items-center gap-1 py-1.5 text-[13px] font-semibold text-[#103B47] hover:text-[#1D5A6C] transition whitespace-nowrap"
             >
               <span>Universities</span>
-              <span className="text-[10px] text-slate-400 font-normal">
+              <span className="text-[10px] text-ink-400 font-normal">
                 ({universitiesList.length || 18})
               </span>
               <ChevronDown
-                className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-150 ${universitiesOpen ? "rotate-180 text-[#1D5A6C]" : ""}`}
+                className={`h-3.5 w-3.5 text-ink-400 transition-transform duration-150 ${universitiesOpen ? "rotate-180 text-[#1D5A6C]" : ""}`}
               />
             </button>
 
             {universitiesOpen && (
               <div className="absolute -left-10 top-full pt-2">
-                <div className="w-80 rounded-2xl border border-[#D9CFB8]/60 bg-white p-4 shadow-2xl ring-1 ring-slate-900/5">
-                  <div className="mb-2 px-2 pb-2 border-b border-slate-100 flex items-center justify-between">
+                <div className="w-80 rounded-2xl border border-[#D9CFB8]/60 bg-white p-4 shadow-2xl ring-1 ring-ink-900/5">
+                  <div className="mb-2 px-2 pb-2 border-b border-ink-100 flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#103B47]">
                       Featured Institutions
                     </span>
@@ -356,12 +355,12 @@ export function Header({
                       <li key={u.slug || u.id}>
                         <Link
                           href={`/universities/${u.slug}`}
-                          className="block rounded-xl p-2 hover:bg-slate-50 transition group/uni"
+                          className="block rounded-xl p-2 hover:bg-ink-50 transition group/uni"
                         >
                           <p className="text-xs font-bold text-[#103B47] group-hover/uni:text-[#D89A3E] transition">
                             {u.name}
                           </p>
-                          <p className="text-[11px] text-slate-400 mt-0.5">
+                          <p className="text-[11px] text-ink-400 mt-0.5">
                             {show(u.rankingGlobal, (v) => `#${v}`)} Global • {show(u.country)}
                           </p>
                         </Link>
@@ -387,12 +386,12 @@ export function Header({
             >
               <span>Programs</span>
               {programsList.length > 0 && (
-                <span className="text-[10px] text-slate-400 font-normal">
+                <span className="text-[10px] text-ink-400 font-normal">
                   ({programsList.length})
                 </span>
               )}
               <ChevronDown
-                className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-150 ${programsOpen ? "rotate-180 text-[#1D5A6C]" : ""}`}
+                className={`h-3.5 w-3.5 text-ink-400 transition-transform duration-150 ${programsOpen ? "rotate-180 text-[#1D5A6C]" : ""}`}
               />
             </button>
 
@@ -404,12 +403,12 @@ export function Header({
                       <li key={p.id}>
                         <Link
                           href={`/programs/${p.slug}`}
-                          className="block rounded-xl p-2 hover:bg-slate-50 transition"
+                          className="block rounded-xl p-2 hover:bg-ink-50 transition"
                         >
                           <p className="text-xs font-bold text-[#103B47] hover:text-[#D89A3E]">
                             {p.name}
                           </p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-[11px] text-ink-500">
                             {show(p.duration)} • Top:{" "}
                             {p.topDestinations.slice(0, 3).join(", ")}
                           </p>
@@ -436,18 +435,18 @@ export function Header({
             >
               <span>Test Prep</span>
               {testPrepExams.length > 0 && (
-                <span className="text-[10px] text-slate-400 font-normal">
+                <span className="text-[10px] text-ink-400 font-normal">
                   ({testPrepExams.length})
                 </span>
               )}
               <ChevronDown
-                className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-150 ${testPrepOpen ? "rotate-180 text-[#1D5A6C]" : ""}`}
+                className={`h-3.5 w-3.5 text-ink-400 transition-transform duration-150 ${testPrepOpen ? "rotate-180 text-[#1D5A6C]" : ""}`}
               />
             </button>
 
             {testPrepOpen && (
               <div className="absolute -left-20 top-full pt-2">
-                <div className="w-[520px] rounded-2xl border border-[#D9CFB8]/60 bg-white p-5 shadow-2xl ring-1 ring-slate-900/5">
+                <div className="w-[520px] rounded-2xl border border-[#D9CFB8]/60 bg-white p-5 shadow-2xl ring-1 ring-ink-900/5">
                   <div className="grid grid-cols-3 gap-4">
                     {TEST_PREP_MENU_GROUPS.map((group) => {
                       const groupExams = testPrepExams.filter(
@@ -465,7 +464,7 @@ export function Header({
                               <li key={exam.id}>
                                 <Link
                                   href={`/test-prep/${exam.slug}`}
-                                  className="block rounded-lg p-1.5 hover:bg-slate-50 font-medium text-slate-700 hover:text-[#D89A3E]"
+                                  className="block rounded-lg p-1.5 hover:bg-ink-50 font-medium text-ink-700 hover:text-[#D89A3E]"
                                 >
                                   {exam.name}
                                 </Link>
@@ -477,8 +476,8 @@ export function Header({
                     })}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="text-[11px] text-slate-400">
+                  <div className="mt-4 pt-3 border-t border-ink-100 flex items-center justify-between text-xs">
+                    <span className="text-[11px] text-ink-400">
                       All fees in INR & 8-week roadmaps
                     </span>
                     <Link
@@ -507,14 +506,14 @@ export function Header({
             >
               <span>Tools</span>
               <ChevronDown
-                className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-150 ${toolsOpen ? "rotate-180 text-[#1D5A6C]" : ""}`}
+                className={`h-3.5 w-3.5 text-ink-400 transition-transform duration-150 ${toolsOpen ? "rotate-180 text-[#1D5A6C]" : ""}`}
               />
             </button>
 
             {toolsOpen && (
               <div className="absolute -left-8 top-full pt-2">
-                <div className="w-[480px] rounded-2xl border border-[#D9CFB8]/60 bg-white p-3 shadow-2xl ring-1 ring-slate-900/5">
-                  <div className="border-b border-slate-100 bg-[#FDFCF7] p-3 rounded-xl mb-2">
+                <div className="w-[480px] rounded-2xl border border-[#D9CFB8]/60 bg-white p-3 shadow-2xl ring-1 ring-ink-900/5">
+                  <div className="border-b border-ink-100 bg-[#FDFCF7] p-3 rounded-xl mb-2">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#103B47]">
                       Discovery & Decision Engines
                     </span>
@@ -523,16 +522,16 @@ export function Header({
                     <li>
                       <Link
                         href="/cost-calculator"
-                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/tool"
+                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/tool"
                       >
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-[#D89A3E] shrink-0">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gold-50 text-[#D89A3E] shrink-0">
                           <Calculator className="h-3.5 w-3.5" />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-[#D89A3E]">
                             Cost Calculator
                           </p>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             INR Tuition & Living
                           </p>
                         </div>
@@ -541,16 +540,16 @@ export function Header({
                     <li>
                       <Link
                         href="/compare/universities"
-                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/tool"
+                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/tool"
                       >
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-[#1D5A6C] shrink-0">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-peacock-50 text-[#1D5A6C] shrink-0">
                           <Building2 className="h-3.5 w-3.5" />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-[#1D5A6C]">
                             Compare Universities
                           </p>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             Up to 5 side-by-side
                           </p>
                         </div>
@@ -559,16 +558,16 @@ export function Header({
                     <li>
                       <Link
                         href="/compare/courses"
-                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/tool"
+                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/tool"
                       >
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-50 text-[#7C6BAE] shrink-0">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amethyst-50 text-[#7C6BAE] shrink-0">
                           <GraduationCap className="h-3.5 w-3.5" />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-[#7C6BAE]">
                             Compare Courses
                           </p>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             Fees, IELTS & modules
                           </p>
                         </div>
@@ -577,16 +576,16 @@ export function Header({
                     <li>
                       <Link
                         href="/roi-calculator"
-                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/tool"
+                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/tool"
                       >
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 shrink-0">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sage-50 text-sage-700 shrink-0">
                           <TrendingUp className="h-3.5 w-3.5" />
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-emerald-700">
+                          <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-sage-700">
                             EMBA ROI Calculator
                           </p>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             Payback & 10Y Gain
                           </p>
                         </div>
@@ -595,16 +594,16 @@ export function Header({
                     <li>
                       <Link
                         href="/deadline-tracker"
-                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/tool"
+                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/tool"
                       >
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700 shrink-0">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amethyst-50 text-amethyst-700 shrink-0">
                           <Clock className="h-3.5 w-3.5" />
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-indigo-700">
+                          <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-amethyst-700">
                             Deadline Tracker
                           </p>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             90-Day Intake Alerts
                           </p>
                         </div>
@@ -613,16 +612,16 @@ export function Header({
                     <li>
                       <Link
                         href="/scholarships"
-                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/tool"
+                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/tool"
                       >
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-[#D89A3E] shrink-0">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gold-50 text-[#D89A3E] shrink-0">
                           <Award className="h-3.5 w-3.5" />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-[#D89A3E]">
                             Scholarship Finder
                           </p>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             Match grants to your profile
                           </p>
                         </div>
@@ -631,16 +630,16 @@ export function Header({
                     <li>
                       <Link
                         href="/eligibility-checker"
-                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/tool"
+                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/tool"
                       >
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-[#1D5A6C] shrink-0">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-peacock-50 text-[#1D5A6C] shrink-0">
                           <ShieldCheck className="h-3.5 w-3.5" />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-[#1D5A6C]">
                             Eligibility Checker
                           </p>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             Safe, Target & Reach
                           </p>
                         </div>
@@ -649,16 +648,16 @@ export function Header({
                     <li>
                       <Link
                         href="/loan-calculator"
-                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/tool"
+                        className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/tool"
                       >
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-50 text-rose-700 shrink-0">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-copper-50 text-copper-700 shrink-0">
                           <Banknote className="h-3.5 w-3.5" />
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-rose-700">
+                          <p className="text-xs font-bold text-[#103B47] group-hover/tool:text-copper-700">
                             Loan EMI Calculator
                           </p>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             Compare lender rates & EMI
                           </p>
                         </div>
@@ -685,11 +684,11 @@ export function Header({
           <button
             onClick={handleSearch}
             aria-label="Search"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[#D9CFB8] bg-[#FDFCF7] px-3.5 py-1.5 text-xs sm:min-h-0 sm:min-w-0 text-slate-600 hover:border-[#1D5A6C] hover:text-[#103B47] transition cursor-pointer shrink-0 shadow-2xs"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[#D9CFB8] bg-[#FDFCF7] px-3.5 py-1.5 text-xs sm:min-h-0 sm:min-w-0 text-ink-600 hover:border-[#1D5A6C] hover:text-[#103B47] transition cursor-pointer shrink-0 shadow-2xs"
             title="Search universities, courses, programs"
           >
             <Search className="h-3.5 w-3.5 text-[#1D5A6C] shrink-0" />
-            <span className="hidden sm:inline font-medium text-slate-700 text-xs">
+            <span className="hidden sm:inline font-medium text-ink-700 text-xs">
               Search
             </span>
           </button>
@@ -707,7 +706,7 @@ export function Header({
                         ? "/admin"
                         : "/dashboard/student"
                 }
-                className="flex items-center gap-2 rounded-full border border-[#D9CFB8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#103B47] hover:bg-slate-50 transition shrink-0 shadow-2xs"
+                className="flex items-center gap-2 rounded-full border border-[#D9CFB8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#103B47] hover:bg-ink-50 transition shrink-0 shadow-2xs"
                 title={`Logged in as ${user?.name || user?.email}`}
               >
                 <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1D5A6C]/10 text-[#1D5A6C] font-extrabold text-[11px] shrink-0">
@@ -721,7 +720,7 @@ export function Header({
                   {user?.name || user?.email?.split("@")[0] || "My Account"}
                 </span>
                 {user?.role && user.role !== "student" && (
-                  <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 text-[10px] font-extrabold text-indigo-700 capitalize shrink-0 border border-indigo-100/60">
+                  <span className="rounded-md bg-amethyst-50 px-1.5 py-0.5 text-[10px] font-extrabold text-amethyst-700 capitalize shrink-0 border border-amethyst-100/60">
                     {user.role === "buyer" ? "B2B" : user.role}
                   </span>
                 )}
@@ -729,7 +728,7 @@ export function Header({
               <button
                 onClick={logout}
                 aria-label="Sign out"
-                className="rounded-full p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0 cursor-pointer"
+                className="rounded-full p-2 text-ink-400 hover:text-copper-600 hover:bg-copper-50 transition shrink-0 cursor-pointer"
                 title="Sign Out"
               >
                 <LogOut className="h-4 w-4" />
@@ -756,8 +755,8 @@ export function Header({
 
               {authOpen && (
                 <div className="absolute right-0 top-full pt-2">
-                  <div className="w-80 rounded-2xl border border-[#D9CFB8]/60 bg-white p-3 shadow-2xl ring-1 ring-slate-900/5">
-                    <div className="mb-2 px-2 pb-2 border-b border-slate-100 flex items-center justify-between">
+                  <div className="w-80 rounded-2xl border border-[#D9CFB8]/60 bg-white p-3 shadow-2xl ring-1 ring-ink-900/5">
+                    <div className="mb-2 px-2 pb-2 border-b border-ink-100 flex items-center justify-between">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#103B47]">
                         Portals & Sign In
                       </span>
@@ -773,9 +772,9 @@ export function Header({
                       {/* Portal 1: Student Dashboard */}
                       <Link
                         href="/login"
-                        className="flex items-start gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/item"
+                        className="flex items-start gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/item"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-[#D89A3E] mt-0.5">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold-50 text-[#D89A3E] mt-0.5">
                           <User className="h-4 w-4" />
                         </div>
                         <div>
@@ -783,11 +782,11 @@ export function Header({
                             <span className="text-xs font-bold text-[#103B47] group-hover/item:text-[#D89A3E]">
                               Student Dashboard
                             </span>
-                            <span className="rounded bg-amber-100 px-1 py-0.2 text-[9px] font-bold text-[#103B47]">
+                            <span className="rounded bg-gold-100 px-1 py-0.2 text-[9px] font-bold text-[#103B47]">
                               Aspirants
                             </span>
                           </div>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             Shortlists, applications & AI chat history
                           </p>
                         </div>
@@ -796,9 +795,9 @@ export function Header({
                       {/* Portal 2: B2B Consultant Portal */}
                       <Link
                         href="/portal/buyer"
-                        className="flex items-start gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/item"
+                        className="flex items-start gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/item"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#1D5A6C] mt-0.5">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-peacock-50 text-[#1D5A6C] mt-0.5">
                           <Briefcase className="h-4 w-4" />
                         </div>
                         <div>
@@ -806,11 +805,11 @@ export function Header({
                             <span className="text-xs font-bold text-[#103B47] group-hover/item:text-[#1D5A6C]">
                               B2B Consultant Portal
                             </span>
-                            <span className="rounded bg-teal-100 px-1 py-0.2 text-[9px] font-bold text-[#103B47]">
+                            <span className="rounded bg-peacock-100 px-1 py-0.2 text-[9px] font-bold text-[#103B47]">
                               Consultants
                             </span>
                           </div>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             Lead marketplace feed & wallet top-up
                           </p>
                         </div>
@@ -819,28 +818,28 @@ export function Header({
                       {/* Portal 3: University Partner Portal */}
                       <Link
                         href="/portal/university"
-                        className="flex items-start gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition group/item"
+                        className="flex items-start gap-2.5 rounded-xl p-2 hover:bg-ink-50 transition group/item"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 mt-0.5">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage-50 text-sage-700 mt-0.5">
                           <Building2 className="h-4 w-4" />
                         </div>
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-bold text-[#103B47] group-hover/item:text-emerald-700">
+                            <span className="text-xs font-bold text-[#103B47] group-hover/item:text-sage-700">
                               University Portal
                             </span>
-                            <span className="rounded bg-emerald-100 px-1 py-0.2 text-[9px] font-bold text-emerald-700">
+                            <span className="rounded bg-sage-100 px-1 py-0.2 text-[9px] font-bold text-sage-700">
                               Partners
                             </span>
                           </div>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[10px] text-ink-400">
                             Manage listings, programs & analytics
                           </p>
                         </div>
                       </Link>
                     </div>
 
-                    <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs px-2">
+                    <div className="mt-2 pt-2 border-t border-ink-100 flex items-center justify-between text-xs px-2">
                       <Link
                         href="/login"
                         className="font-bold text-[#103B47] hover:underline"
@@ -863,7 +862,7 @@ export function Header({
           {/* Mobile Menu Toggle (44px touch target per NFR-USE-021) */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-200 text-slate-700 lg:hidden cursor-pointer active:scale-95 transition"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-ink-200 text-ink-700 lg:hidden cursor-pointer active:scale-95 transition"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? (
@@ -883,7 +882,7 @@ export function Header({
             {/* Mobile Drawer Top Header */}
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#D9CFB8]/60 bg-[#FDFCF7]/98 px-4 py-3 backdrop-blur-md shadow-xs">
               <div
-                className="flex items-center gap-2"
+                className="flex items-center gap-5"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <BrandLogo
@@ -896,7 +895,7 @@ export function Header({
               </div>
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#D9CFB8] bg-white text-[#103B47] hover:bg-[#F4EFE6] transition active:scale-95 cursor-pointer shadow-2xs"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#D9CFB8] bg-white text-[#103B47] hover:bg-[#F5EFE0] transition active:scale-95 cursor-pointer shadow-2xs"
                 aria-label="Close Mobile Navigation Drawer"
               >
                 <X className="h-5 w-5" />
@@ -911,9 +910,9 @@ export function Header({
                   setMobileMenuOpen(false);
                   handleSearch();
                 }}
-                className="w-full flex items-center gap-2.5 rounded-xl border border-[#D9CFB8] bg-white px-3.5 py-2.5 text-xs text-[#5C6E67] shadow-2xs hover:border-[#1D5A6C] transition text-left"
+                className="w-full flex items-center gap-2.5 rounded-xl border border-[#D9CFB8] bg-white px-3.5 py-2.5 text-xs text-[#6B6B6B] shadow-2xs hover:border-[#1D5A6C] transition text-left"
               >
-                <Search className="h-4 w-4 text-[#8C9B90]" />
+                <Search className="h-4 w-4 text-[#6B6B6B]" />
                 <span className="font-medium text-[#103B47]">
                   Search universities, courses, programs...
                 </span>
@@ -930,14 +929,14 @@ export function Header({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#D89A3E] backdrop-blur-sm border border-white/10">
-                      <Bot className="h-5 w-5" />
+                      <AIStar className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-white font-serif">
+                        <span className="text-sm font-bold text-white font-display">
                           ✦ Study Abroad AI Counsellor
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#D89A3E]/20 px-2 py-0.5 text-[9px] font-bold text-[#E5B56E] border border-[#D89A3E]/30">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#D89A3E]/20 px-2 py-0.5 text-[9px] font-bold text-[#EBC783] border border-[#D89A3E]/30">
                           <span className="h-1.5 w-1.5 rounded-full bg-[#D89A3E] animate-pulse" />
                           24/7 Live
                         </span>
@@ -983,7 +982,7 @@ export function Header({
                         <p className="text-xs font-bold text-[#103B47] truncate">
                           {c.name}
                         </p>
-                        <p className="text-[10px] text-[#5C6E67] truncate">
+                        <p className="text-[10px] text-[#6B6B6B] truncate">
                           {show(c.avgTuitionINR)}
                         </p>
                       </div>
@@ -1023,7 +1022,7 @@ export function Header({
                       key={p.id}
                       href={`/programs/${p.slug}`}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-2 rounded-xl border border-[#D9CFB8]/50 bg-white p-2.5 hover:border-[#1D5A6C] hover:bg-[#F4EFE6]/50 transition"
+                      className="flex items-center gap-2 rounded-xl border border-[#D9CFB8]/50 bg-white p-2.5 hover:border-[#1D5A6C] hover:bg-[#F5EFE0]/50 transition"
                     >
                       <GraduationCap className="h-4 w-4 text-[#1D5A6C] shrink-0" />
                       <span className="font-semibold text-[#103B47] truncate">
@@ -1052,7 +1051,7 @@ export function Header({
                       <p className="font-bold text-[#103B47]">
                         INR Tuition & Living Calculator
                       </p>
-                      <p className="text-[10px] text-[#5C6E67]">
+                      <p className="text-[10px] text-[#6B6B6B]">
                         Living costs, rent & tuition converted to INR
                       </p>
                     </div>
@@ -1070,7 +1069,7 @@ export function Header({
                       <p className="font-bold text-[#103B47]">
                         University Compare Matrix
                       </p>
-                      <p className="text-[10px] text-[#5C6E67]">
+                      <p className="text-[10px] text-[#6B6B6B]">
                         Side-by-side comparison for up to 5 universities
                       </p>
                     </div>
@@ -1088,7 +1087,7 @@ export function Header({
                       <p className="font-bold text-[#103B47]">
                         Course & Degree Compare Matrix
                       </p>
-                      <p className="text-[10px] text-[#5C6E67]">
+                      <p className="text-[10px] text-[#6B6B6B]">
                         Fees, IELTS cutoffs & work permit rights
                       </p>
                     </div>
@@ -1099,14 +1098,14 @@ export function Header({
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 rounded-xl border border-[#D9CFB8]/70 bg-white p-3 shadow-2xs hover:border-[#1D5A6C] transition"
                   >
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sage-50 text-sage-700">
                       <TrendingUp className="h-4 w-4" />
                     </div>
                     <div>
                       <p className="font-bold text-[#103B47]">
                         EMBA ROI Calculator
                       </p>
-                      <p className="text-[10px] text-[#5C6E67]">
+                      <p className="text-[10px] text-[#6B6B6B]">
                         Break-even payback & 10-year cumulative gain
                       </p>
                     </div>
@@ -1117,14 +1116,14 @@ export function Header({
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 rounded-xl border border-[#D9CFB8]/70 bg-white p-3 shadow-2xs hover:border-[#1D5A6C] transition"
                   >
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amethyst-50 text-amethyst-700">
                       <Clock className="h-4 w-4" />
                     </div>
                     <div>
                       <p className="font-bold text-[#103B47]">
                         Intake Deadline Tracker
                       </p>
-                      <p className="text-[10px] text-[#5C6E67]">
+                      <p className="text-[10px] text-[#6B6B6B]">
                         90, 60, 30-day countdowns & reminders
                       </p>
                     </div>
@@ -1142,7 +1141,7 @@ export function Header({
                       <p className="font-bold text-[#103B47]">
                         Scholarship Finder
                       </p>
-                      <p className="text-[10px] text-[#5C6E67]">
+                      <p className="text-[10px] text-[#6B6B6B]">
                         Match scholarships and grants to your profile
                       </p>
                     </div>
@@ -1160,7 +1159,7 @@ export function Header({
                       <p className="font-bold text-[#103B47]">
                         Admission Eligibility Checker
                       </p>
-                      <p className="text-[10px] text-[#5C6E67]">
+                      <p className="text-[10px] text-[#6B6B6B]">
                         Safe, Target & Reach acceptance probability
                       </p>
                     </div>
@@ -1178,7 +1177,7 @@ export function Header({
                       <p className="font-bold text-[#103B47]">
                         Education Loan & EMI Calculator
                       </p>
-                      <p className="text-[10px] text-[#5C6E67]">
+                      <p className="text-[10px] text-[#6B6B6B]">
                         Compare lender interest rates and EMIs
                       </p>
                     </div>
@@ -1209,7 +1208,7 @@ export function Header({
                         logout();
                         setMobileMenuOpen(false);
                       }}
-                      className="text-xs font-bold text-rose-300 hover:underline cursor-pointer"
+                      className="text-xs font-bold text-copper-300 hover:underline cursor-pointer"
                     >
                       Sign Out
                     </button>
@@ -1224,7 +1223,7 @@ export function Header({
                       <span className="font-bold text-[#103B47]">
                         Student Login
                       </span>
-                      <span className="text-[10px] text-[#5C6E67]">
+                      <span className="text-[10px] text-[#6B6B6B]">
                         Dashboard & AI history
                       </span>
                     </Link>
@@ -1236,7 +1235,7 @@ export function Header({
                       <span className="font-bold text-[#1D5A6C]">
                         B2B Consultant
                       </span>
-                      <span className="text-[10px] text-[#5C6E67]">
+                      <span className="text-[10px] text-[#6B6B6B]">
                         Lead marketplace feed
                       </span>
                     </Link>
@@ -1248,7 +1247,7 @@ export function Header({
                       <span className="font-bold text-[#103B47]">
                         University Portal
                       </span>
-                      <span className="text-[10px] text-[#5C6E67]">
+                      <span className="text-[10px] text-[#6B6B6B]">
                         Institution profiles
                       </span>
                     </Link>

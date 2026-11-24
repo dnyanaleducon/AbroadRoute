@@ -62,18 +62,18 @@ export function AdminCountriesTab({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* Header */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+      <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-100 pb-5">
           <div>
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-[#EA5C2B]">
-                <Globe2 className="h-5 w-5 text-[#EA5C2B]" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-copper-50 text-[#D89A3E]">
+                <Globe2 className="h-5 w-5 text-[#D89A3E]" />
               </div>
               <div>
-                <h2 className="text-lg font-black text-[#102C57]">
+                <h2 className="text-lg font-black text-[#1D5A6C]">
                   Global Destinations & Currency Engine
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink-500">
                   Study abroad destinations with their currency exchange rate
                   to INR.
                 </p>
@@ -81,7 +81,7 @@ export function AdminCountriesTab({
             </div>
           </div>
 
-          <span className="rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-800 self-start sm:self-auto">
+          <span className="rounded-full bg-sage-50 px-3.5 py-1 text-xs font-bold text-sage-800 self-start sm:self-auto">
             {countriesList.length} Destinations
           </span>
         </div>
@@ -89,13 +89,13 @@ export function AdminCountriesTab({
         {/* Filter & Search Bar */}
         <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="relative w-full sm:w-96">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search destination, visa rules, or currency..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-4 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#102C57] focus:bg-white outline-none"
+              className="w-full rounded-xl border border-ink-200 bg-ink-50/50 pl-10 pr-4 py-2 text-xs text-ink-900 placeholder:text-ink-400 focus:border-[#1D5A6C] focus:bg-white outline-none"
             />
           </div>
 
@@ -104,8 +104,8 @@ export function AdminCountriesTab({
               onClick={() => setTierFilter("all")}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition cursor-pointer whitespace-nowrap ${
                 tierFilter === "all"
-                  ? "bg-[#102C57] text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-[#1D5A6C] text-white"
+                  : "bg-ink-100 text-ink-600 hover:bg-ink-200"
               }`}
             >
               All Tiers ({countriesList.length})
@@ -114,8 +114,8 @@ export function AdminCountriesTab({
               onClick={() => setTierFilter("tier 1")}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition cursor-pointer whitespace-nowrap ${
                 tierFilter === "tier 1"
-                  ? "bg-[#EA5C2B] text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-[#D89A3E] text-[#103B47]"
+                  : "bg-ink-100 text-ink-600 hover:bg-ink-200"
               }`}
             >
               Tier 1 Core
@@ -124,8 +124,8 @@ export function AdminCountriesTab({
               onClick={() => setTierFilter("tier 2")}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition cursor-pointer whitespace-nowrap ${
                 tierFilter === "tier 2"
-                  ? "bg-indigo-600 text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-amethyst-600 text-white"
+                  : "bg-ink-100 text-ink-600 hover:bg-ink-200"
               }`}
             >
               Tier 2 Europe & Asia
@@ -144,7 +144,7 @@ export function AdminCountriesTab({
           return (
             <div
               key={c.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-slate-300 hover:shadow-md transition"
+              className="flex flex-col justify-between rounded-2xl border border-ink-200 bg-white p-5 shadow-xs hover:border-ink-300 hover:shadow-md transition"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -155,11 +155,11 @@ export function AdminCountriesTab({
                       size="md"
                     />
                     <div>
-                      <h3 className="font-extrabold text-[#102C57] text-sm">
+                      <h3 className="font-extrabold text-[#1D5A6C] text-sm">
                         {c.name}
                       </h3>
                       {c.tier && (
-                        <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                        <span className="text-[10px] font-semibold text-ink-400 uppercase tracking-wider">
                           {c.tier}
                         </span>
                       )}
@@ -168,7 +168,7 @@ export function AdminCountriesTab({
                   <Link
                     href={`/study-in-${c.slug}`}
                     target="_blank"
-                    className="rounded-lg border border-slate-100 p-1.5 text-slate-400 hover:bg-slate-50 hover:text-[#102C57] transition"
+                    className="rounded-lg border border-ink-100 p-1.5 text-ink-400 hover:bg-ink-50 hover:text-[#1D5A6C] transition"
                     title="View Destination Hub"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -176,11 +176,11 @@ export function AdminCountriesTab({
                 </div>
 
                 <div className="mt-4 space-y-2 text-xs">
-                  <div className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5">
-                    <span className="text-slate-500 font-medium">
+                  <div className="flex items-center justify-between rounded-xl bg-ink-50 p-2.5">
+                    <span className="text-ink-500 font-medium">
                       Currency Base
                     </span>
-                    <span className="font-black text-[#102C57]">
+                    <span className="font-black text-[#1D5A6C]">
                       {c.exchangeRateToINR !== null
                         ? `1 ${c.currency} ≈ ₹${formatINRRate(c.exchangeRateToINR)}${
                             c.exchangeRateUpdatedAt ? " (live)" : " (stored)"
@@ -190,31 +190,31 @@ export function AdminCountriesTab({
                   </div>
 
                   <div className="flex items-center justify-between px-1">
-                    <span className="text-slate-500">Post-Study Visa</span>
-                    <span className="font-semibold text-slate-800">
+                    <span className="text-ink-500">Post-Study Visa</span>
+                    <span className="font-semibold text-ink-800">
                       {c.postStudyWorkVisa || "—"}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between px-1">
-                    <span className="text-slate-500">Universities</span>
-                    <span className="font-bold text-indigo-700">
+                    <span className="text-ink-500">Universities</span>
+                    <span className="font-bold text-amethyst-700">
                       {uniCount} Institutions
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+              <div className="mt-4 pt-3 border-t border-ink-100 flex items-center justify-between text-[11px]">
                 <button
                   onClick={() => setEditing(c)}
-                  className="rounded-lg border border-slate-200 px-3 py-1.5 font-bold text-[#102C57] hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-ink-200 px-3 py-1.5 font-bold text-[#1D5A6C] hover:bg-ink-50 cursor-pointer"
                 >
                   Edit Guide & Visa
                 </button>
                 <Link
                   href={`/study-in-${c.slug}`}
-                  className="font-bold text-[#EA5C2B] hover:underline"
+                  className="font-bold text-[#D89A3E] hover:underline"
                 >
                   View Page →
                 </Link>

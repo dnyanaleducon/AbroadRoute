@@ -1,14 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { LeadConsentCheckbox } from "@/components/ui/ConsentText";
+import { LEAD_NOTICE, newSubmissionId } from "@/lib/consent/notices";
 import {
   X,
   CheckCircle,
   ShieldCheck,
   ArrowRight,
   Loader2,
-  Sparkles,
 } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import {
   fetchLiveCountries,
   fetchLivePrograms,
@@ -80,6 +82,9 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [consent, setConsent] = useState(false);
+  // One id per submission, kept across retries so the server never saves it twice
+  const submissionId = useRef("");
 
   useEffect(() => {
     fetchLiveCountries().then((c) => {
@@ -113,10 +118,19 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
       return;
     }
 
+    if (!consent) {
+      setErrorMsg("Please accept the consent to continue.");
+      return;
+    }
+
     setLoading(true);
+    submissionId.current ||= newSubmissionId();
 
     try {
       const payload = {
+        consent,
+        submissionId: submissionId.current,
+        formSource: "lead-modal",
         fullName: String(fullName || ""),
         email: String(email || ""),
         phone: String(phone || ""),
@@ -139,6 +153,8 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
       }
 
       setSubmitted(true);
+      submissionId.current = "";
+      setConsent(false);
     } catch (err: unknown) {
       setErrorMsg(
         err instanceof Error
@@ -151,29 +167,29 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-      <div className="relative w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/60 p-4 backdrop-blur-xs">
+      <div className="relative w-full max-w-lg rounded-3xl border border-ink-200 bg-white p-6 shadow-2xl sm:p-8">
         <button
           onClick={onClose}
-          className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200"
+          className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-ink-100 text-ink-500 hover:bg-ink-200"
         >
           <X className="h-4 w-4" />
         </button>
 
         {submitted ? (
           <div className="py-8 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-sage-50 text-sage-600">
               <CheckCircle className="h-8 w-8" />
             </div>
-            <h3 className="mt-4 text-xl font-extrabold text-[#102C57]">
+            <h3 className="mt-4 text-xl font-extrabold text-[#1D5A6C]">
               Application Profile Received!
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600">
+            <p className="mt-2 text-xs leading-relaxed text-ink-600">
               Thank you,{" "}
-              <span className="font-semibold text-slate-900">{fullName}</span>.
+              <span className="font-semibold text-ink-900">{fullName}</span>.
               A certified university admissions counselor will review your
               profile for{" "}
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-ink-900">
                 {(typeof countryTarget === "string"
                   ? countryTarget
                   : "GERMANY"
@@ -186,7 +202,7 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
                 setSubmitted(false);
                 onClose();
               }}
-              className="mt-6 rounded-xl bg-[#102C57] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#0c2242]"
+              className="mt-6 rounded-xl bg-[#1D5A6C] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#103B47]"
             >
               Done & Return to Site
             </button>
@@ -194,18 +210,18 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
         ) : (
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-orange-100 text-[#EA5C2B]">
-                <Sparkles className="h-3.5 w-3.5" />
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-copper-100 text-[#D89A3E]">
+                <AIStar className="h-3.5 w-3.5" />
               </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#EA5C2B]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#D89A3E]">
                 Fast Track Evaluation
               </span>
             </div>
 
-            <h3 className="mt-2 text-xl font-black text-[#102C57]">
+            <h3 className="mt-2 text-xl font-black text-[#1D5A6C]">
               Get Matched with Top Global Universities
             </h3>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-ink-500">
               Zero fee. Eligibility check across{" "}
               {siteStats.countries > 0 && siteStats.programs > 0
                 ? `${siteStats.countries} destinations & ${siteStats.programs} study streams`
@@ -214,7 +230,7 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
             </p>
 
             {errorMsg && (
-              <div className="mt-3 rounded-xl bg-red-50 p-2.5 text-xs font-medium text-red-700">
+              <div className="mt-3 rounded-xl bg-copper-50 p-2.5 text-xs font-medium text-copper-700">
                 {errorMsg}
               </div>
             )}
@@ -222,7 +238,7 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
             <form onSubmit={handleSubmit} className="mt-5 space-y-3.5 text-xs">
               {/* Name */}
               <div>
-                <label className="block font-bold text-slate-700">
+                <label className="block font-bold text-ink-700">
                   Full Name *
                 </label>
                 <input
@@ -231,14 +247,14 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Rahul Sharma"
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-slate-800 focus:border-[#102C57] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-ink-200 px-3.5 py-2.5 text-ink-800 focus:border-[#1D5A6C] focus:outline-none"
                 />
               </div>
 
               {/* Email & Phone */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block font-bold text-slate-700">
+                  <label className="block font-bold text-ink-700">
                     Email Address *
                   </label>
                   <input
@@ -247,16 +263,16 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-slate-800 focus:border-[#102C57] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-ink-200 px-3.5 py-2.5 text-ink-800 focus:border-[#1D5A6C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700">
+                  <label className="block font-bold text-ink-700">
                     Mobile Number (India) *
                   </label>
-                  <div className="mt-1 flex rounded-xl border border-slate-200 focus-within:border-[#102C57]">
-                    <span className="flex items-center rounded-l-xl bg-slate-50 px-2.5 text-slate-500 font-semibold">
+                  <div className="mt-1 flex rounded-xl border border-ink-200 focus-within:border-[#1D5A6C]">
+                    <span className="flex items-center rounded-l-xl bg-ink-50 px-2.5 text-ink-500 font-semibold">
                       🇮🇳 +91
                     </span>
                     <input
@@ -266,7 +282,7 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="9876543210"
-                      className="w-full rounded-r-xl px-3 py-2 text-slate-800 focus:outline-none"
+                      className="w-full rounded-r-xl px-3 py-2 text-ink-800 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -275,13 +291,13 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
               {/* Target Country & Program */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block font-bold text-slate-700">
+                  <label className="block font-bold text-ink-700">
                     Target Country
                   </label>
                   <select
                     value={countryTarget}
                     onChange={(e) => setCountryTarget(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-slate-800 focus:border-[#102C57] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-ink-800 focus:border-[#1D5A6C] focus:outline-none"
                   >
                     <option value="">Select country</option>
                     {countriesList.map((c) => (
@@ -293,14 +309,14 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700">
+                  <label className="block font-bold text-ink-700">
                     Program / Degree
                   </label>
                   <select
                     required
                     value={programTarget}
                     onChange={(e) => setProgramTarget(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-slate-800 focus:border-[#102C57] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-ink-800 focus:border-[#1D5A6C] focus:outline-none"
                   >
                     <option value="">Select program</option>
                     {programsList.map((p) => (
@@ -315,13 +331,13 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
               {/* Budget & Intake */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block font-bold text-slate-700">
+                  <label className="block font-bold text-ink-700">
                     Estimated Budget
                   </label>
                   <select
                     value={budgetRangeINR}
                     onChange={(e) => setBudgetRangeINR(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-slate-800 focus:border-[#102C57] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-ink-800 focus:border-[#1D5A6C] focus:outline-none"
                   >
                     <option value="">Select budget</option>
                     <option value="under-15Lakhs">Under ₹15 Lakhs</option>
@@ -332,13 +348,13 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700">
+                  <label className="block font-bold text-ink-700">
                     Target Intake
                   </label>
                   <select
                     value={intakeYear}
                     onChange={(e) => setIntakeYear(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-slate-800 focus:border-[#102C57] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-ink-800 focus:border-[#1D5A6C] focus:outline-none"
                   >
                     <option value="">Select intake</option>
                     {upcomingIntakes().map((intake) => (
@@ -350,10 +366,18 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
                 </div>
               </div>
 
+              <div className="pt-1">
+                <LeadConsentCheckbox
+                  notice={LEAD_NOTICE}
+                  checked={consent}
+                  onChange={setConsent}
+                />
+              </div>
+
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#102C57] py-3 text-xs font-bold text-white shadow-md transition hover:bg-[#0c2242] disabled:opacity-50"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D5A6C] py-3 text-xs font-bold text-white shadow-md transition hover:bg-[#103B47] disabled:opacity-50"
               >
                 {loading ? (
                   <>
@@ -363,7 +387,7 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
                 ) : (
                   <>
                     Connect with Certified Counselor
-                    <ArrowRight className="h-4 w-4 text-[#EA5C2B]" />
+                    <ArrowRight className="h-4 w-4 text-[#D89A3E]" />
                   </>
                 )}
               </button>

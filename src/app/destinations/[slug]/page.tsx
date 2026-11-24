@@ -112,24 +112,24 @@ export default async function CountryHubPage({ params }: Props) {
       <main className="flex-1 pb-16">
         {/* Breadcrumbs */}
         <div className="border-b border-[#D9CFB8]/60 bg-[#FDFCF7] py-2.5">
-          <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-slate-500">
+          <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-ink-500">
             <Link href="/" className="hover:text-[#1D5A6C] transition">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
             <Link
               href="/destinations"
               className="hover:text-[#1D5A6C] transition"
             >
               Destinations
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
             <span className="text-[#103B47] font-bold">{country.name}</span>
           </div>
         </div>
 
         {/* 1. Hero with Quick Stats (Brand Guidelines v5.1 Spec) */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#154654] to-[#1D5A6C] text-white py-12 sm:py-16">
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#1D5A6C] to-[#1D5A6C] text-white py-12 sm:py-16">
           <div className="pointer-events-none absolute -top-24 left-1/2 -z-0 h-96 w-96 -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#D89A3E]/20 via-[#7C6BAE]/15 to-transparent blur-3xl" />
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold backdrop-blur-md shadow-inner">
@@ -145,7 +145,7 @@ export default async function CountryHubPage({ params }: Props) {
 
             <h1 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#FDFCF7] leading-tight">
               Study in {country.name} for{" "}
-              <span className="text-[#D89A3E] italic font-serif">
+              <span className="text-[#D89A3E] italic font-display font-medium">
                 Indian Students
               </span>{" "}
               (2026–2027)
@@ -158,7 +158,7 @@ export default async function CountryHubPage({ params }: Props) {
             {/* Quick Stats Grid */}
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
               <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-300 font-mono">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-ink-300 font-mono">
                   Avg Tuition
                 </span>
                 <span className="mt-1 block text-sm sm:text-base font-mono font-bold text-white">
@@ -166,7 +166,7 @@ export default async function CountryHubPage({ params }: Props) {
                 </span>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-300 font-mono">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-ink-300 font-mono">
                   Living Costs
                 </span>
                 <span className="mt-1 block text-sm sm:text-base font-mono font-bold text-white">
@@ -174,7 +174,7 @@ export default async function CountryHubPage({ params }: Props) {
                 </span>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-300 font-mono">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-ink-300 font-mono">
                   Post-Study Visa
                 </span>
                 <span className="mt-1 block text-sm sm:text-base font-mono font-bold text-[#D89A3E]">
@@ -182,7 +182,7 @@ export default async function CountryHubPage({ params }: Props) {
                 </span>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-300 font-mono">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-ink-300 font-mono">
                   Top Intakes
                 </span>
                 <span className="mt-1 block text-xs sm:text-sm font-bold text-white">
@@ -203,7 +203,7 @@ export default async function CountryHubPage({ params }: Props) {
                 <h2 className="text-xl sm:text-2xl font-display font-bold tracking-tight text-[#103B47]">
                   {country.overviewHeading ?? `Why Choose ${country.name}?`}
                 </h2>
-                <div className="mt-4 space-y-3 text-sm text-slate-600 leading-relaxed font-sans">
+                <div className="mt-4 space-y-3 text-sm text-ink-600 leading-relaxed font-sans">
                   {overviewParagraphs.length > 0 ? (
                     overviewParagraphs.map((p, idx) => <p key={idx}>{p}</p>)
                   ) : (
@@ -218,14 +218,14 @@ export default async function CountryHubPage({ params }: Props) {
                     {reasons.map((r) => (
                       <div
                         key={r.id}
-                        className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4"
+                        className="rounded-xl border border-sage-100 bg-sage-50/50 p-4"
                       >
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 mb-2" />
-                        <h4 className="text-xs font-bold text-emerald-900">
+                        <CheckCircle2 className="h-4 w-4 text-sage-600 mb-2" />
+                        <h4 className="text-xs font-bold text-sage-900">
                           {r.title}
                         </h4>
                         {r.description && (
-                          <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+                          <p className="mt-1 text-[11px] text-ink-600 leading-snug">
                             {r.description}
                           </p>
                         )}
@@ -242,7 +242,7 @@ export default async function CountryHubPage({ params }: Props) {
                         Important Trade-Offs & Requirements to Know Upfront
                       </span>
                     </div>
-                    <div className="space-y-2 text-[11px] text-slate-700">
+                    <div className="space-y-2 text-[11px] text-ink-700">
                       {tradeoffs.map((t) => (
                         <p key={t.id}>
                           <strong>{t.title}</strong>
@@ -261,7 +261,7 @@ export default async function CountryHubPage({ params }: Props) {
                     <h2 className="text-xl font-display font-bold text-[#103B47]">
                       Available Programs in {country.name}
                     </h2>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-ink-500">
                       Explore eligible study tracks with Indian qualifications
                     </p>
                   </div>
@@ -271,7 +271,7 @@ export default async function CountryHubPage({ params }: Props) {
                 </div>
 
                 {country.programsOfferedNotes && (
-                  <p className="mt-4 text-xs text-slate-600 leading-relaxed">
+                  <p className="mt-4 text-xs text-ink-600 leading-relaxed">
                     {country.programsOfferedNotes}
                   </p>
                 )}
@@ -293,11 +293,11 @@ export default async function CountryHubPage({ params }: Props) {
                           <span className="text-xs font-bold text-[#103B47] group-hover:text-[#D89A3E] transition-colors">
                             {prog.name}
                           </span>
-                          <span className="rounded-md bg-[#FDFCF7] border border-[#D9CFB8]/50 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                          <span className="rounded-md bg-[#FDFCF7] border border-[#D9CFB8]/50 px-2 py-0.5 text-[10px] font-semibold text-ink-600">
                             {show(prog.duration)}
                           </span>
                         </div>
-                        <p className="mt-1.5 text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                        <p className="mt-1.5 text-[11px] text-ink-500 line-clamp-2 leading-relaxed">
                           {show(prog.summary)}
                         </p>
                       </div>
@@ -318,7 +318,7 @@ export default async function CountryHubPage({ params }: Props) {
                     Cost of Studying in {country.name} (INR Estimates)
                   </h2>
                 </div>
-                <p className="text-xs text-slate-500 mb-6">
+                <p className="text-xs text-ink-500 mb-6">
                   {country.exchangeRateToINR !== null
                     ? `Based on current currency exchange rates (${country.currency} 1 ≈ ₹${formatINRRate(country.exchangeRateToINR)}). `
                     : "Exchange rate not provided. "}
@@ -337,7 +337,7 @@ export default async function CountryHubPage({ params }: Props) {
                         <th className="py-2.5 px-3">Total Annual</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 font-medium font-mono">
+                    <tbody className="divide-y divide-ink-100 font-medium font-mono">
                       {guide.programCosts.length > 0 ? (
                         guide.programCosts.map((c) => (
                           <tr
@@ -347,10 +347,10 @@ export default async function CountryHubPage({ params }: Props) {
                             <td className="py-3 px-3 font-sans font-bold text-[#103B47]">
                               {c.programLabel}
                             </td>
-                            <td className="py-3 px-3 text-slate-600">
+                            <td className="py-3 px-3 text-ink-600">
                               {show(c.tuitionRangeINR)}
                             </td>
-                            <td className="py-3 px-3 text-slate-600">
+                            <td className="py-3 px-3 text-ink-600">
                               {show(c.livingCostINR)}
                             </td>
                             <td className="py-3 px-3 font-bold text-[#1D5A6C]">
@@ -389,14 +389,14 @@ export default async function CountryHubPage({ params }: Props) {
                           key={h.id}
                           className="rounded-lg bg-[#FDFCF7] p-2.5 border border-[#D9CFB8]/60"
                         >
-                          <span className="block text-slate-500 font-sans">
+                          <span className="block text-ink-500 font-sans">
                             {h.item}
                           </span>
                           <span className="font-bold text-[#103B47] font-mono">
                             {show(h.costINR)}
                           </span>
                           {h.frequency && (
-                            <span className="block text-[10px] text-slate-400">
+                            <span className="block text-[10px] text-ink-400">
                               {h.frequency}
                             </span>
                           )}
@@ -422,7 +422,7 @@ export default async function CountryHubPage({ params }: Props) {
                     <h2 className="text-xl font-display font-bold text-[#103B47]">
                       Featured Universities in {country.name}
                     </h2>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-ink-500 mt-1">
                       Institutions actively recruiting Indian candidates
                     </p>
                   </div>
@@ -447,11 +447,11 @@ export default async function CountryHubPage({ params }: Props) {
                         <h3 className="mt-3 text-sm font-bold text-[#103B47] group-hover:text-[#D89A3E] transition font-sans">
                           {uni.name}
                         </h3>
-                        <span className="text-xs text-slate-500">
+                        <span className="text-xs text-ink-500">
                           {[uni.city, country.name].filter(Boolean).join(", ")}
                         </span>
-                        <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                          <span className="text-slate-500 font-mono font-medium">
+                        <div className="mt-3 pt-3 border-t border-ink-100 flex items-center justify-between text-[11px]">
+                          <span className="text-ink-500 font-mono font-medium">
                             {show(uni.tuitionFeeRangeINR)}
                           </span>
                           <span className="font-bold text-[#1D5A6C] group-hover:text-[#D89A3E]">
@@ -462,7 +462,7 @@ export default async function CountryHubPage({ params }: Props) {
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-dashed border-[#D9CFB8] p-6 text-center text-xs text-slate-500">
+                  <div className="rounded-xl border border-dashed border-[#D9CFB8] p-6 text-center text-xs text-ink-500">
                     No universities in {country.name} are listed yet.
                   </div>
                 )}
@@ -479,27 +479,27 @@ export default async function CountryHubPage({ params }: Props) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div className="rounded-xl bg-[#FDFCF7] p-4 border border-[#D9CFB8]/60">
-                    <span className="text-[10px] font-bold uppercase text-slate-400 font-mono">
+                    <span className="text-[10px] font-bold uppercase text-ink-400 font-mono">
                       Visa Classification
                     </span>
                     <p className="mt-1 font-bold text-[#103B47]">
                       {show(country.visaType)}
                     </p>
-                    <span className="mt-2 block text-[10px] font-bold uppercase text-slate-400 font-mono">
+                    <span className="mt-2 block text-[10px] font-bold uppercase text-ink-400 font-mono">
                       Processing Time
                     </span>
-                    <p className="mt-1 font-medium text-slate-700">
+                    <p className="mt-1 font-medium text-ink-700">
                       {show(country.visaProcessingTime)}
                     </p>
                   </div>
                   <div className="rounded-xl bg-[#FDFCF7] p-4 border border-[#D9CFB8]/60">
-                    <span className="text-[10px] font-bold uppercase text-slate-400 font-mono">
+                    <span className="text-[10px] font-bold uppercase text-ink-400 font-mono">
                       Part-Time Work Limit
                     </span>
                     <p className="mt-1 font-bold text-[#103B47]">
                       {show(country.workHoursDuringTerm)}
                     </p>
-                    <span className="mt-2 block text-[10px] font-bold uppercase text-slate-400 font-mono">
+                    <span className="mt-2 block text-[10px] font-bold uppercase text-ink-400 font-mono">
                       Post-Study Work (PSW)
                     </span>
                     <p className="mt-1 font-mono font-bold text-[#D89A3E]">
@@ -510,21 +510,21 @@ export default async function CountryHubPage({ params }: Props) {
 
                 {country.financialProofRequired && (
                   <div className="mt-4 rounded-xl bg-[#FDFCF7] p-4 border border-[#D9CFB8]/60 text-xs">
-                    <span className="text-[10px] font-bold uppercase text-slate-400 font-mono">
+                    <span className="text-[10px] font-bold uppercase text-ink-400 font-mono">
                       Financial Proof Required
                     </span>
-                    <p className="mt-1 text-slate-700 leading-relaxed">
+                    <p className="mt-1 text-ink-700 leading-relaxed">
                       {country.financialProofRequired}
                     </p>
                   </div>
                 )}
 
                 {country.prPathwaySummary && (
-                  <div className="mt-4 rounded-xl bg-indigo-50/60 p-4 border border-indigo-100 text-xs">
-                    <span className="font-bold text-indigo-950">
+                  <div className="mt-4 rounded-xl bg-amethyst-50/60 p-4 border border-amethyst-100 text-xs">
+                    <span className="font-bold text-amethyst-950">
                       Permanent Residency (PR) & Settlement Outlook:
                     </span>
-                    <p className="mt-1 text-slate-600 leading-relaxed">
+                    <p className="mt-1 text-ink-600 leading-relaxed">
                       {country.prPathwaySummary}
                     </p>
                   </div>
@@ -550,7 +550,7 @@ export default async function CountryHubPage({ params }: Props) {
                         <h4 className="text-xs font-bold text-[#103B47]">
                           {faq.question}
                         </h4>
-                        <p className="mt-1.5 text-xs text-slate-600 leading-relaxed font-sans">
+                        <p className="mt-1.5 text-xs text-ink-600 leading-relaxed font-sans">
                           {faq.answer}
                         </p>
                       </div>

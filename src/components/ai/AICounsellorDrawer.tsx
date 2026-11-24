@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import {
   X,
   Send,
-  Sparkles,
   User,
   PhoneCall,
   Lock,
@@ -113,10 +112,10 @@ export function AICounsellorDrawer({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: leadName || "Route AI Student",
+          name: leadName || "Study Abroad AI Counsellor lead",
           email: leadEmail,
           source: "ai_counsellor_drawer_l2",
-          notes: `Lead captured via ✦ Route AI Drawer. Session ID: ${sessionId}`,
+          notes: `Lead captured via Study Abroad AI Counsellor drawer. Session ID: ${sessionId}`,
         }),
       });
       setLevel2Captured(true);
@@ -133,7 +132,7 @@ export function AICounsellorDrawer({
       {
         id: "initial_reset",
         role: "model",
-        text: "Conversation reset. How can ✦ Route AI guide your global education journey today?",
+        text: "Conversation reset. How can the Study Abroad AI Counsellor help with your study abroad plans today?",
         timestamp: "Just now",
       },
     ]);
@@ -309,7 +308,7 @@ export function AICounsellorDrawer({
                 </h3>
                 {isLoggedIn ? (
                   <span
-                    className="flex h-2 w-2 rounded-full bg-emerald-400"
+                    className="flex h-2 w-2 rounded-full bg-sage-400"
                     title="Active & Authenticated"
                   />
                 ) : (
@@ -453,7 +452,7 @@ export function AICounsellorDrawer({
             <div className="flex items-center gap-2 text-[#6B6B6B] text-xs pl-2">
               <span className="flex h-2 w-2 animate-ping rounded-full bg-[#D89A3E]"></span>
               <span>
-                ✦ Route AI is querying verified admissions database...
+                Study Abroad AI Counsellor is checking verified admissions data…
               </span>
             </div>
           )}
@@ -539,7 +538,7 @@ export function AICounsellorDrawer({
                       onClose();
                       onOpenLeadModal?.();
                     }}
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-[#D89A3E] px-3 py-1.5 text-xs font-semibold text-[#103B47] shadow-xs hover:bg-[#c4872d] transition"
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-[#D89A3E] px-3 py-1.5 text-xs font-semibold text-[#103B47] shadow-xs hover:bg-[#EBC783] transition"
                   >
                     Book Free 1-on-1 Session
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -610,7 +609,7 @@ export function AICounsellorDrawer({
               <Link
                 href="/login"
                 onClick={onClose}
-                className="inline-flex items-center gap-1 rounded-md bg-[#D89A3E] px-3 py-1.5 text-[11px] font-semibold text-[#103B47] shadow-xs hover:bg-[#c4872d]"
+                className="inline-flex items-center gap-1 rounded-md bg-[#D89A3E] px-3 py-1.5 text-[11px] font-semibold text-[#103B47] shadow-xs hover:bg-[#EBC783]"
               >
                 Sign In
                 <ArrowRight className="h-3 w-3" />

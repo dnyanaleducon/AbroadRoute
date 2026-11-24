@@ -31,14 +31,14 @@ const MAX_FILE_BYTES = 100 * 1024 * 1024;
 const PAGES_PER_VIEW = 20;
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-[#102C57] focus:outline-none focus:ring-1 focus:ring-[#102C57]";
-const labelClass = "block text-xs font-bold text-slate-700 mb-1";
+  "w-full rounded-xl border border-ink-200 px-3.5 py-2.5 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]";
+const labelClass = "block text-xs font-bold text-ink-700 mb-1";
 
 const STATUS_STYLES: Record<Material["status"], string> = {
-  uploaded: "bg-slate-100 text-slate-700",
-  processing: "bg-amber-100 text-amber-800",
-  completed: "bg-emerald-100 text-emerald-800",
-  failed: "bg-rose-100 text-rose-700",
+  uploaded: "bg-ink-100 text-ink-700",
+  processing: "bg-gold-100 text-gold-800",
+  completed: "bg-sage-100 text-sage-800",
+  failed: "bg-copper-100 text-copper-700",
 };
 
 const EMPTY_FORM = {
@@ -310,8 +310,8 @@ export function AdminStudyDataTab({ programsList }: Props) {
         <div
           className={`flex items-start justify-between gap-3 rounded-2xl border p-4 text-xs font-semibold ${
             statusMessage.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-700"
+              ? "border-sage-200 bg-sage-50 text-sage-800"
+              : "border-copper-200 bg-copper-50 text-copper-700"
           }`}
         >
           <div className="flex items-start gap-2">
@@ -322,7 +322,7 @@ export function AdminStudyDataTab({ programsList }: Props) {
             )}
             <span>{statusMessage.text}</span>
           </div>
-          <button onClick={() => setStatusMessage(null)} className="text-slate-400 hover:text-slate-600">
+          <button onClick={() => setStatusMessage(null)} className="text-ink-400 hover:text-ink-600">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -331,14 +331,14 @@ export function AdminStudyDataTab({ programsList }: Props) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Upload form */}
         <div className="lg:col-span-5">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-            <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4 mb-5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+          <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+            <div className="flex items-center gap-2.5 border-b border-ink-100 pb-4 mb-5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50 text-amethyst-700">
                 <Upload className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Upload Study Material</h3>
-                <p className="text-[11px] text-slate-500">
+                <h3 className="text-sm font-bold text-ink-900">Upload Study Material</h3>
+                <p className="text-[11px] text-ink-500">
                   PDF or TXT up to 100 MB. PDF text is extracted page by page with Gemini OCR; TXT is stored as-is.
                 </p>
               </div>
@@ -347,7 +347,7 @@ export function AdminStudyDataTab({ programsList }: Props) {
             <form onSubmit={handleUpload} className="space-y-4">
               <div>
                 <label className={labelClass}>
-                  PDF / TXT File <span className="text-rose-500">*</span>
+                  PDF / TXT File <span className="text-copper-500">*</span>
                 </label>
                 <label
                   onDragOver={(e) => e.preventDefault()}
@@ -355,15 +355,15 @@ export function AdminStudyDataTab({ programsList }: Props) {
                     e.preventDefault();
                     handleFileChange(e.dataTransfer.files?.[0] ?? null);
                   }}
-                  className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-center hover:border-[#102C57]/40"
+                  className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-ink-200 bg-ink-50 px-4 py-6 text-center hover:border-[#1D5A6C]/40"
                 >
-                  <FileText className="h-6 w-6 text-slate-400" />
+                  <FileText className="h-6 w-6 text-ink-400" />
                   {file ? (
-                    <span className="text-xs font-bold text-slate-800">
+                    <span className="text-xs font-bold text-ink-800">
                       {file.name} · {formatBytes(file.size)}
                     </span>
                   ) : (
-                    <span className="text-xs text-slate-500">Drop a PDF or TXT file here or click to browse</span>
+                    <span className="text-xs text-ink-500">Drop a PDF or TXT file here or click to browse</span>
                   )}
                   <input
                     ref={fileInputRef}
@@ -377,7 +377,7 @@ export function AdminStudyDataTab({ programsList }: Props) {
 
               <div>
                 <label className={labelClass}>
-                  Title <span className="text-rose-500">*</span>
+                  Title <span className="text-copper-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -505,7 +505,7 @@ export function AdminStudyDataTab({ programsList }: Props) {
               <button
                 type="submit"
                 disabled={isUploading}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#102C57] py-3 text-xs font-bold text-white hover:bg-[#0b1f3f] transition disabled:opacity-60"
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#1D5A6C] py-3 text-xs font-bold text-white hover:bg-[#103B47] transition disabled:opacity-60"
               >
                 {isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                 {isUploading ? "Uploading…" : "Upload & Extract Text"}
@@ -516,17 +516,17 @@ export function AdminStudyDataTab({ programsList }: Props) {
 
         {/* Library */}
         <div className="lg:col-span-7">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+          <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-100 pb-4 mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50 text-amethyst-700">
                   <BookMarked className="h-4 w-4" />
                 </div>
-                <h3 className="text-sm font-bold text-slate-900">Study Data ({materials.length})</h3>
+                <h3 className="text-sm font-bold text-ink-900">Study Data ({materials.length})</h3>
               </div>
               <button
                 onClick={fetchMaterials}
-                className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200"
+                className="flex items-center gap-1.5 rounded-lg bg-ink-100 px-3 py-1.5 text-xs font-bold text-ink-600 hover:bg-ink-200"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
                 Refresh
@@ -535,7 +535,7 @@ export function AdminStudyDataTab({ programsList }: Props) {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -563,11 +563,11 @@ export function AdminStudyDataTab({ programsList }: Props) {
             </div>
 
             {loading && materials.length === 0 ? (
-              <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500">
+              <div className="flex items-center justify-center gap-2 py-12 text-xs text-ink-500">
                 <Loader2 className="h-4 w-4 animate-spin" /> Loading materials…
               </div>
             ) : materials.length === 0 ? (
-              <p className="py-12 text-center text-xs text-slate-500">No materials uploaded yet.</p>
+              <p className="py-12 text-center text-xs text-ink-500">No materials uploaded yet.</p>
             ) : (
               <ul className="space-y-3">
                 {materials.map((material) => {
@@ -575,11 +575,11 @@ export function AdminStudyDataTab({ programsList }: Props) {
                   const total = material.page_count ?? 0;
                   const percent = total ? Math.round((material.pages_processed / total) * 100) : 0;
                   return (
-                    <li key={material.id} className="rounded-2xl border border-slate-200 p-4">
+                    <li key={material.id} className="rounded-2xl border border-ink-200 p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-bold text-slate-900">{material.title}</p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="truncate text-sm font-bold text-ink-900">{material.title}</p>
+                          <p className="text-[11px] text-ink-500">
                             {[material.author, material.edition, formatBytes(material.file_size_bytes), total ? `${total} pages` : null]
                               .filter(Boolean)
                               .join(" · ")}
@@ -595,7 +595,7 @@ export function AdminStudyDataTab({ programsList }: Props) {
                       {tagsFor(material).length > 0 && (
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           {tagsFor(material).map((tag) => (
-                            <span key={tag} className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                            <span key={tag} className="rounded-md bg-ink-100 px-2 py-0.5 text-[10px] font-semibold text-ink-600">
                               {tag}
                             </span>
                           ))}
@@ -604,24 +604,24 @@ export function AdminStudyDataTab({ programsList }: Props) {
 
                       {material.status !== "completed" && total > 0 && (
                         <div className="mt-3">
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                            <div className="h-full bg-[#102C57] transition-all" style={{ width: `${percent}%` }} />
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-100">
+                            <div className="h-full bg-[#1D5A6C] transition-all" style={{ width: `${percent}%` }} />
                           </div>
-                          <p className="mt-1 text-[10px] text-slate-500">
+                          <p className="mt-1 text-[10px] text-ink-500">
                             {material.pages_processed} / {total} pages extracted ({percent}%)
                           </p>
                         </div>
                       )}
 
                       {material.status === "failed" && material.error_message && (
-                        <p className="mt-2 text-[11px] font-semibold text-rose-600">{material.error_message}</p>
+                        <p className="mt-2 text-[11px] font-semibold text-copper-600">{material.error_message}</p>
                       )}
 
                       <div className="mt-3 flex flex-wrap items-center gap-2">
                         {material.pages_processed > 0 && (
                           <button
                             onClick={() => openViewer(material)}
-                            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50"
+                            className="flex items-center gap-1.5 rounded-lg border border-ink-200 px-3 py-1.5 text-[11px] font-bold text-ink-700 hover:bg-ink-50"
                           >
                             <FileText className="h-3.5 w-3.5" /> View Text
                           </button>
@@ -630,14 +630,14 @@ export function AdminStudyDataTab({ programsList }: Props) {
                           (running ? (
                             <button
                               onClick={() => setJobActive(material.id, false)}
-                              className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50"
+                              className="flex items-center gap-1.5 rounded-lg border border-ink-200 px-3 py-1.5 text-[11px] font-bold text-ink-700 hover:bg-ink-50"
                             >
                               <Loader2 className="h-3.5 w-3.5 animate-spin" /> Extracting… (Pause)
                             </button>
                           ) : (
                             <button
                               onClick={() => runProcessing(material)}
-                              className="flex items-center gap-1.5 rounded-lg bg-[#102C57] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#0b1f3f]"
+                              className="flex items-center gap-1.5 rounded-lg bg-[#1D5A6C] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#103B47]"
                             >
                               <Play className="h-3.5 w-3.5" />
                               {material.status === "failed" ? "Retry" : material.pages_processed > 0 ? "Resume" : "Start OCR"}
@@ -645,7 +645,7 @@ export function AdminStudyDataTab({ programsList }: Props) {
                           ))}
                         <button
                           onClick={() => handleDelete(material)}
-                          className="ml-auto flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold text-rose-600 hover:bg-rose-50"
+                          className="ml-auto flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold text-copper-600 hover:bg-copper-50"
                         >
                           <Trash2 className="h-3.5 w-3.5" /> Delete
                         </button>
@@ -661,15 +661,15 @@ export function AdminStudyDataTab({ programsList }: Props) {
 
       {/* Extracted text viewer */}
       {viewer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" onClick={() => setViewer(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/60 p-4" onClick={() => setViewer(null)}>
           <div
             className="flex max-h-[90vh] w-full max-w-3xl flex-col rounded-3xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 p-5">
+            <div className="flex items-start justify-between gap-3 border-b border-ink-100 p-5">
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-slate-900">{viewer.material.title}</p>
-                <p className="text-[11px] text-slate-500">
+                <p className="truncate text-sm font-bold text-ink-900">{viewer.material.title}</p>
+                <p className="text-[11px] text-ink-500">
                   {viewer.material.pages_processed} of {viewer.material.page_count ?? "?"} pages extracted
                 </p>
               </div>
@@ -679,12 +679,12 @@ export function AdminStudyDataTab({ programsList }: Props) {
                     href={viewer.pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50"
+                    className="flex items-center gap-1.5 rounded-lg border border-ink-200 px-3 py-1.5 text-[11px] font-bold text-ink-700 hover:bg-ink-50"
                   >
                     <ExternalLink className="h-3.5 w-3.5" /> Open {isTextFile(viewer.material.file_name) ? "TXT" : "PDF"}
                   </a>
                 )}
-                <button onClick={() => setViewer(null)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100">
+                <button onClick={() => setViewer(null)} className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100">
                   <X className="h-4 w-4" />
                 </button>
               </div>
@@ -692,40 +692,40 @@ export function AdminStudyDataTab({ programsList }: Props) {
 
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
               {viewer.loading ? (
-                <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500">
+                <div className="flex items-center justify-center gap-2 py-12 text-xs text-ink-500">
                   <Loader2 className="h-4 w-4 animate-spin" /> Loading pages…
                 </div>
               ) : viewer.pages.length === 0 ? (
-                <p className="py-12 text-center text-xs text-slate-500">No extracted pages in this range.</p>
+                <p className="py-12 text-center text-xs text-ink-500">No extracted pages in this range.</p>
               ) : (
                 viewer.pages.map((page) => (
-                  <div key={page.page_number} className="rounded-2xl border border-slate-200">
-                    <p className="border-b border-slate-100 bg-slate-50 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <div key={page.page_number} className="rounded-2xl border border-ink-200">
+                    <p className="border-b border-ink-100 bg-ink-50 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-ink-500">
                       Page {page.page_number}
                     </p>
-                    <pre className="whitespace-pre-wrap break-words p-4 font-sans text-xs leading-relaxed text-slate-800">
-                      {page.content || <span className="italic text-slate-400">(blank page)</span>}
+                    <pre className="whitespace-pre-wrap break-words p-4 font-sans text-xs leading-relaxed text-ink-800">
+                      {page.content || <span className="italic text-ink-400">(blank page)</span>}
                     </pre>
                   </div>
                 ))
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-slate-100 p-4">
+            <div className="flex items-center justify-between border-t border-ink-100 p-4">
               <button
                 disabled={viewer.from <= 1 || viewer.loading}
                 onClick={() => openViewer(viewer.material, Math.max(1, viewer.from - PAGES_PER_VIEW))}
-                className="flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700 disabled:opacity-40"
+                className="flex items-center gap-1 rounded-lg border border-ink-200 px-3 py-1.5 text-[11px] font-bold text-ink-700 disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" /> Previous
               </button>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-ink-500">
                 Pages {viewer.from}–{viewer.from + Math.max(viewer.pages.length, 1) - 1}
               </span>
               <button
                 disabled={viewer.loading || viewer.pages.length < PAGES_PER_VIEW}
                 onClick={() => openViewer(viewer.material, viewer.from + PAGES_PER_VIEW)}
-                className="flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700 disabled:opacity-40"
+                className="flex items-center gap-1 rounded-lg border border-ink-200 px-3 py-1.5 text-[11px] font-bold text-ink-700 disabled:opacity-40"
               >
                 Next <ChevronRight className="h-3.5 w-3.5" />
               </button>

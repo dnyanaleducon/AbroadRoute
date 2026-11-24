@@ -57,17 +57,17 @@ export function ProfileCompletenessStrip({
     <div
       className={`flex flex-col gap-3 rounded-2xl border px-4 py-3 text-xs transition-colors duration-700 sm:flex-row sm:items-center ${
         gain
-          ? "border-emerald-300 bg-emerald-50"
-          : "border-orange-200 bg-orange-50/60"
+          ? "border-sage-300 bg-sage-50"
+          : "border-copper-200 bg-copper-50/60"
       }`}
     >
       <div className="flex items-center gap-3 sm:w-64 sm:shrink-0">
-        <span className="relative text-lg font-black text-[#102C57]">
+        <span className="relative text-lg font-black text-[#1D5A6C]">
           {percent}%
           {gain && (
             <span
               key={gain.key}
-              className="absolute -top-3 left-full ml-1 whitespace-nowrap rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-black text-white motion-safe:animate-pop-in"
+              className="absolute -top-3 left-full ml-1 whitespace-nowrap rounded-full bg-sage-600 px-1.5 py-0.5 text-[10px] font-black text-white motion-safe:animate-pop-in"
               aria-live="polite"
             >
               +{gain.value}%
@@ -75,11 +75,11 @@ export function ProfileCompletenessStrip({
           )}
         </span>
         <div className="min-w-0 flex-1">
-          <div className="font-bold text-slate-700">
+          <div className="font-bold text-ink-700">
             {level} profile · {nextLevel.min - percent}% to {nextLevel.name}
           </div>
           <div
-            className="relative mt-1 h-1.5 overflow-hidden rounded-full bg-orange-100"
+            className="relative mt-1 h-1.5 overflow-hidden rounded-full bg-copper-100"
             role="progressbar"
             aria-valuenow={percent}
             aria-valuemin={0}
@@ -87,7 +87,7 @@ export function ProfileCompletenessStrip({
             aria-label="Profile completeness"
           >
             <div
-              className="relative h-1.5 overflow-hidden rounded-full bg-[#EA5C2B] transition-[width] duration-1000 ease-out motion-reduce:transition-none"
+              className="relative h-1.5 overflow-hidden rounded-full bg-[#D89A3E] transition-[width] duration-1000 ease-out motion-reduce:transition-none"
               style={{ width: `${barPercent}%` }}
             >
               <span
@@ -99,22 +99,22 @@ export function ProfileCompletenessStrip({
         </div>
       </div>
 
-      <p className="min-w-0 flex-1 text-slate-600">
-        <span className="font-bold text-slate-900">Next: {step.title}</span>{" "}
-        <span className="text-[#B8451C] font-bold">+{step.points}%</span>
+      <p className="min-w-0 flex-1 text-ink-600">
+        <span className="font-bold text-ink-900">Next: {step.title}</span>{" "}
+        <span className="text-[#A67E2F] font-bold">+{step.points}%</span>
         <span className="hidden md:inline"> · {step.why}</span>
       </p>
 
       <div className="flex shrink-0 items-center gap-3">
         <button
           onClick={() => onAction(step.action)}
-          className="rounded-xl bg-[#102C57] px-3.5 py-2 font-bold text-white hover:bg-[#0c2242] cursor-pointer motion-safe:animate-soft-pulse"
+          className="rounded-xl bg-[#1D5A6C] px-3.5 py-2 font-bold text-white hover:bg-[#103B47] cursor-pointer motion-safe:animate-soft-pulse"
         >
           {step.cta}
         </button>
         <button
           onClick={onViewAll}
-          className="group flex items-center gap-1 font-bold text-[#B8451C] hover:underline cursor-pointer"
+          className="group flex items-center gap-1 font-bold text-[#A67E2F] hover:underline cursor-pointer"
         >
           View all{" "}
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

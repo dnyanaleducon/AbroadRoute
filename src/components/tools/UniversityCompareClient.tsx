@@ -12,13 +12,13 @@ import {
   Award,
   ShieldCheck,
   ArrowRight,
-  Sparkles,
   Search,
   Calendar,
   Layers,
   SlidersHorizontal,
   Trees,
 } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import type { CompareUniversity } from "@/lib/compareTypes";
 import { useHomeModals } from "@/components/home/HomeClientContext";
 import { CountryFlag } from "@/components/ui/CountryFlag";
@@ -151,7 +151,7 @@ export function UniversityCompareClient() {
         {/* Header Breadcrumb & Hero */}
         <div className="mb-8 text-center sm:text-left">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D89A3E]/30 bg-[#D89A3E]/10 px-3.5 py-1 text-xs font-bold text-[#103B47]">
-            <Sparkles className="h-3.5 w-3.5 text-[#D89A3E]" />
+            <AIStar className="h-3.5 w-3.5 text-[#D89A3E]" />
             <span>
               Interactive Decision Utility • Compare Up to 5 Global Universities
               Side-by-Side
@@ -160,7 +160,7 @@ export function UniversityCompareClient() {
           <h1 className="font-display text-3xl font-bold tracking-tight text-[#103B47] sm:text-4xl lg:text-5xl">
             University Comparison Matrix
           </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base font-sans font-normal">
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600 sm:text-base font-sans font-normal">
             Compare QS global rankings, annual tuition in INR, degree programs
             offered, intake windows, scholarship schemes, post-study work
             rights and campus life side-by-side.
@@ -168,7 +168,7 @@ export function UniversityCompareClient() {
         </div>
 
         {isLoading || loadError || activeUnis.length === 0 ? (
-          <div className="rounded-3xl border border-[#D9CFB8]/80 bg-white p-10 text-center text-sm text-slate-500 shadow-sm">
+          <div className="rounded-3xl border border-[#D9CFB8]/80 bg-white p-10 text-center text-sm text-ink-500 shadow-sm">
             {isLoading
               ? "Loading universities..."
               : loadError
@@ -193,7 +193,7 @@ export function UniversityCompareClient() {
                   className={`flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 transition cursor-pointer ${
                     highlightDifferences
                       ? "border-[#D89A3E] bg-[#D89A3E]/15 text-[#103B47] font-bold"
-                      : "border-[#D9CFB8] bg-[#FDFCF7] text-slate-700 hover:bg-white"
+                      : "border-[#D9CFB8] bg-[#FDFCF7] text-ink-700 hover:bg-white"
                   }`}
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5 text-[#D89A3E]" />
@@ -220,7 +220,7 @@ export function UniversityCompareClient() {
                 <button
                   disabled={authLoading}
                   onClick={requestShortlistHelp}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#D89A3E] px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#c4872f] cursor-pointer active:scale-98"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#D89A3E] px-4 py-2 text-xs font-bold text-ink-950 transition hover:bg-[#EBC783] cursor-pointer active:scale-98"
                 >
                   <span>Get Expert Shortlist Help</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -230,7 +230,7 @@ export function UniversityCompareClient() {
 
             {/* Modal / Dropdown overlay to Add University */}
             {isSelectorOpen && (
-              <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs">
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/70 p-4 backdrop-blur-xs">
                 <div className="relative w-full max-w-lg rounded-3xl border border-[#D9CFB8] bg-[#FDFCF7] p-6 shadow-2xl animate-in fade-in zoom-in-95">
                   <div className="flex items-center justify-between border-b border-[#D9CFB8]/60 pb-4">
                     <h3 className="text-base font-display font-bold text-[#103B47]">
@@ -238,14 +238,14 @@ export function UniversityCompareClient() {
                     </h3>
                     <button
                       onClick={() => setIsSelectorOpen(false)}
-                      className="rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+                      className="rounded-full p-2 text-ink-400 hover:bg-ink-100 hover:text-ink-700 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
                     >
                       <X className="h-5 w-5" />
                     </button>
                   </div>
 
                   <div className="mt-4 relative">
-                    <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
+                    <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-ink-400" />
                     <input
                       type="text"
                       placeholder="Search university or country..."
@@ -257,7 +257,7 @@ export function UniversityCompareClient() {
 
                   <div className="mt-4 max-h-72 space-y-1.5 overflow-y-auto pr-1">
                     {availableUnis.length === 0 ? (
-                      <p className="py-6 text-center text-xs text-slate-400">
+                      <p className="py-6 text-center text-xs text-ink-400">
                         No matching universities found.
                       </p>
                     ) : (
@@ -271,13 +271,13 @@ export function UniversityCompareClient() {
                             <p className="text-xs font-bold text-[#103B47]">
                               {uni.name}
                             </p>
-                            <p className="text-[11px] text-slate-500">
+                            <p className="text-[11px] text-ink-500">
                               {locationOf(uni) || "Location not provided"}
                               {uni.rankingGlobal !== null &&
                                 ` • Rank #${uni.rankingGlobal}`}
                             </p>
                           </div>
-                          <span className="rounded-lg bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-2.5 py-1 text-[11px] font-bold text-[#103B47] hover:bg-[#D89A3E] hover:text-slate-950 transition">
+                          <span className="rounded-lg bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-2.5 py-1 text-[11px] font-bold text-[#103B47] hover:bg-[#D89A3E] hover:text-ink-950 transition">
                             + Add
                           </span>
                         </button>
@@ -293,7 +293,7 @@ export function UniversityCompareClient() {
               <table className="w-full min-w-[800px] border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#D9CFB8]/70 bg-[#FDFCF7]">
-                    <th className="w-52 p-4 font-bold uppercase tracking-wider text-slate-400">
+                    <th className="w-52 p-4 font-bold uppercase tracking-wider text-ink-400">
                       Criteria / Parameters
                     </th>
                     {activeUnis.map((uni) => (
@@ -308,7 +308,7 @@ export function UniversityCompareClient() {
                                   size="sm"
                                 />
                               )}
-                              <span className="text-[10px] font-bold text-slate-500 uppercase">
+                              <span className="text-[10px] font-bold text-ink-500 uppercase">
                                 {uni.countryName ?? uni.countryId ?? (
                                   <NotProvided />
                                 )}
@@ -320,14 +320,14 @@ export function UniversityCompareClient() {
                             >
                               {uni.name}
                             </Link>
-                            <p className="mt-0.5 text-[11px] text-slate-500 font-normal">
+                            <p className="mt-0.5 text-[11px] text-ink-500 font-normal">
                               {uni.city ?? <NotProvided />}
                             </p>
                           </div>
                           {activeUnis.length > 1 && (
                             <button
                               onClick={() => removeUniversity(uni.slug)}
-                              className="rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition shrink-0 cursor-pointer"
+                              className="rounded-lg p-1 text-ink-400 hover:bg-copper-50 hover:text-copper-600 transition shrink-0 cursor-pointer"
                               title="Remove from comparison"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -338,7 +338,7 @@ export function UniversityCompareClient() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D9CFB8]/40 text-slate-700">
+                <tbody className="divide-y divide-[#D9CFB8]/40 text-ink-700">
                   {/* 1. Global & National Ranking */}
                   <tr className={highlightDifferences ? "bg-[#D89A3E]/10" : ""}>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
@@ -350,7 +350,7 @@ export function UniversityCompareClient() {
                     {activeUnis.map((uni) => (
                       <td
                         key={uni.id}
-                        className="p-4 font-extrabold text-slate-900 text-sm"
+                        className="p-4 font-extrabold text-ink-900 text-sm"
                       >
                         {uni.rankingGlobal !== null ? (
                           <span className="rounded-lg bg-[#D89A3E]/15 border border-[#D89A3E]/30 px-2.5 py-1 text-[#103B47] font-mono font-black">
@@ -360,7 +360,7 @@ export function UniversityCompareClient() {
                           <NotProvided />
                         )}
                         {uni.rankingNational !== null && (
-                          <span className="ml-2 text-[11px] font-semibold text-slate-500 block sm:inline font-mono">
+                          <span className="ml-2 text-[11px] font-semibold text-ink-500 block sm:inline font-mono">
                             (#{uni.rankingNational} National)
                           </span>
                         )}
@@ -372,7 +372,7 @@ export function UniversityCompareClient() {
                   <tr className={highlightDifferences ? "bg-[#D89A3E]/10" : ""}>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
                       <div className="flex items-center gap-1.5">
-                        <DollarSign className="h-4 w-4 text-emerald-600" />
+                        <DollarSign className="h-4 w-4 text-sage-600" />
                         <span>Tuition Fee (Annual INR)</span>
                       </div>
                     </td>
@@ -434,7 +434,7 @@ export function UniversityCompareClient() {
                     {activeUnis.map((uni) => (
                       <td
                         key={uni.id}
-                        className="p-4 text-slate-800 font-semibold"
+                        className="p-4 text-ink-800 font-semibold"
                       >
                         {uni.intakes.length > 0 ? (
                           <div className="flex items-center gap-1.5">
@@ -457,7 +457,7 @@ export function UniversityCompareClient() {
                       </div>
                     </td>
                     {activeUnis.map((uni) => (
-                      <td key={uni.id} className="p-4 text-slate-700 text-xs">
+                      <td key={uni.id} className="p-4 text-ink-700 text-xs">
                         {uni.scholarships.length > 0 ? (
                           <div className="rounded-xl bg-[#FDFCF7] border border-[#D9CFB8]/60 p-2.5 space-y-1.5">
                             {uni.scholarships
@@ -468,7 +468,7 @@ export function UniversityCompareClient() {
                                     {s.name}
                                   </span>
                                   {s.awardSummary && (
-                                    <p className="text-[11px] text-slate-600 leading-relaxed">
+                                    <p className="text-[11px] text-ink-600 leading-relaxed">
                                       {s.awardSummary}
                                     </p>
                                   )}
@@ -520,13 +520,13 @@ export function UniversityCompareClient() {
                   <tr className={highlightDifferences ? "bg-[#D89A3E]/10" : ""}>
                     <td className="bg-[#FDFCF7]/60 p-4 font-bold text-[#103B47]">
                       <div className="flex items-center gap-1.5">
-                        <Trees className="h-4 w-4 text-emerald-600" />
+                        <Trees className="h-4 w-4 text-sage-600" />
                         <span>Campus &amp; Student Life</span>
                       </div>
                     </td>
                     {activeUnis.map((uni) => (
                       <td key={uni.id} className="p-4 space-y-1.5">
-                        <div className="text-[11px] text-slate-600">
+                        <div className="text-[11px] text-ink-600">
                           Hostel / Accommodation:{" "}
                           {uni.accommodationAvailable === null ? (
                             <NotProvided />
@@ -536,7 +536,7 @@ export function UniversityCompareClient() {
                             </strong>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-600">
+                        <div className="text-[11px] text-ink-600">
                           Campus Area:{" "}
                           {uni.campusAreaAcres !== null ? (
                             <strong className="font-mono text-[#103B47]">
@@ -546,7 +546,7 @@ export function UniversityCompareClient() {
                             <NotProvided />
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-600">
+                        <div className="text-[11px] text-ink-600">
                           On-Campus Work:{" "}
                           {uni.onCampusWorkPermitted === null ? (
                             <NotProvided />
@@ -580,7 +580,7 @@ export function UniversityCompareClient() {
                                 uni.countryName ?? undefined,
                               )
                             }
-                            className="block w-full min-h-[40px] rounded-xl bg-[#D89A3E] text-center text-xs font-bold text-slate-950 hover:bg-[#c4872f] transition shadow-2xs cursor-pointer active:scale-98"
+                            className="block w-full min-h-[40px] rounded-xl bg-[#D89A3E] text-center text-xs font-bold text-ink-950 hover:bg-[#EBC783] transition shadow-2xs cursor-pointer active:scale-98"
                           >
                             Apply / Shortlist
                           </button>

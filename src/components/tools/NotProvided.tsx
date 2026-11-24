@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 // Placeholder for a value missing from the database
 export function NotProvided() {
   return (
-    <span className="text-[11px] font-medium italic text-slate-400">
+    <span className="text-[11px] font-medium italic text-ink-400">
       Not provided
     </span>
   );

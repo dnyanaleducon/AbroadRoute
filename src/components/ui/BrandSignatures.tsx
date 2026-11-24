@@ -1,14 +1,40 @@
 import React from "react";
 import Link from "next/link";
 
+/**
+ * Brand Guidelines v5.1 §6 · Logo System
+ * Only the six approved files may be shown. Never re-typeset the wordmark,
+ * never invent a fourth lockup. Web exports live in /public/brand/web
+ * (trimmed + resized from the masters in /public/brand).
+ *
+ *  - symbol    → favicon-scale placements, < 60px (min 32px)
+ *  - wordmark  → symbol + wordmark: header, nav, footer (min 120px wide)
+ *  - full      → symbol + wordmark + tagline: hero / formal (min 220px wide)
+ */
 interface BrandLogoProps {
   variant?: "wordmark" | "full" | "symbol";
   theme?: "light" | "dark";
   size?: "sm" | "md" | "lg" | "xl";
+  /** Shows the tagline lockup (same as variant="full"). */
   showTagline?: boolean;
   className?: string;
-  href?: string;
+  href?: string | null;
 }
+
+// Rendered heights (px). Each keeps the variant at or above its minimum width.
+const HEIGHTS = {
+  symbol: { sm: 32, md: 36, lg: 44, xl: 56 }, // aspect 1.14
+  wordmark: { sm: 60, md: 60, lg: 72, xl: 88 }, // aspect 2.06 → ≥124px wide
+  full: { sm: 128, md: 144, lg: 176, xl: 220 }, // aspect 1.73 → ≥222px wide
+} as const;
+
+const ASPECT = { symbol: 1.14, wordmark: 2.06, full: 1.73 } as const;
+
+const ALT = {
+  symbol: "AbroadRoute",
+  wordmark: "AbroadRoute",
+  full: "AbroadRoute: Study Abroad Simplified",
+} as const;
 
 export function BrandLogo({
   variant = "wordmark",
@@ -18,159 +44,117 @@ export function BrandLogo({
   className = "",
   href = "/",
 }: BrandLogoProps) {
-  const isDark = theme === "dark";
-  const textColor = isDark ? "text-white" : "text-[#103B47]";
-  const accentColor = isDark ? "text-[#D89A3E]" : "text-[#D89A3E]";
+  const lockup = showTagline ? "full" : variant;
+  const height = HEIGHTS[lockup][size] ?? HEIGHTS[lockup].md;
+  const width = Math.round(height * ASPECT[lockup]);
 
-  const iconSizes = {
-    sm: 28,
-    md: 34,
-    lg: 42,
-    xl: 52,
-  };
-
-  const textSizes = {
-    sm: "text-base",
-    md: "text-lg",
-    lg: "text-xl",
-    xl: "text-2xl",
-  };
-
-  const iconDim = iconSizes[size] || 34;
-  const textSize = textSizes[size] || "text-lg";
-
-  const getImageSrc = () => {
-    if (variant === "symbol") {
-      return isDark
-        ? "/brand/logo-symbol-dark.png"
-        : "/brand/logo-symbol-light.png";
-    }
-    if (variant === "full") {
-      return isDark
-        ? "/brand/logo-full-dark.png"
-        : "/brand/logo-full-light.png";
-    }
-    // wordmark / standard
-    return isDark
-      ? "/brand/logo-wordmark-dark.png"
-      : "/brand/logo-wordmark-light.png";
-  };
-
-  const symbolSrc = isDark
-    ? "/brand/logo-symbol-dark.png"
-    : "/brand/logo-symbol-light.png";
-
-  let content;
-
-  if (variant === "symbol") {
-    content = (
-      <div className={`inline-flex items-center select-none ${className}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={symbolSrc}
-          alt="AbroadRoute Logo Symbol"
-          width={iconDim}
-          height={iconDim}
-          className="object-contain"
-        />
-      </div>
-    );
-  } else if (variant === "full" && !showTagline) {
-    // Direct Full Artwork
-    content = (
-      <div className={`inline-flex items-center select-none ${className}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={getImageSrc()}
-          alt="AbroadRoute Logo Full Lockup"
-          height={iconDim}
-          className="h-auto object-contain max-h-[52px]"
-        />
-      </div>
-    );
-  } else {
-    // Crisp Horizontal Lockup: Monogram Symbol + Editorial Typography with generous optical breathing room
-    content = (
-      <div
-        className={`inline-flex items-center gap-3 select-none ${className}`}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={symbolSrc}
-          alt="AbroadRoute Logo Symbol"
-          width={iconDim}
-          height={iconDim}
-          className="object-contain shrink-0"
-        />
-        <div className="flex flex-col justify-center leading-none">
-          <span
-            className={`font-display font-semibold ${textSize} tracking-normal ${textColor}`}
-          >
-            Abroad
-            <span className={`font-serif italic font-normal ${accentColor}`}>
-              Route
-            </span>
-          </span>
-          {showTagline && (
-            <div className="flex items-center gap-1.5 mt-1">
-              <span className="h-px w-2.5 bg-[#D89A3E]" />
-              <span className="text-[9px] tracking-[0.18em] uppercase font-sans font-bold text-[#D89A3E]">
-                Study Abroad Simplified
-              </span>
-              <span className="h-px w-2.5 bg-[#D89A3E]" />
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  }
+  const img = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/brand/web/logo-${lockup}-${theme}.png`}
+      alt={ALT[lockup]}
+      width={width}
+      height={height}
+      className={`block shrink-0 select-none object-contain ${href ? "" : className}`}
+      style={{ height, width: "auto" }}
+      draggable={false}
+    />
+  );
 
   if (href) {
     return (
       <Link
         href={href}
-        className="group inline-flex items-center focus:outline-none"
+        aria-label="AbroadRoute home"
+        className={`inline-flex shrink-0 items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D89A3E] rounded ${className}`}
       >
-        {content}
+        {img}
       </Link>
     );
   }
 
-  return content;
+  return img;
+}
+
+/**
+ * §11 · AI signature mark: the ✦ star (Saffron Gold by brand rule).
+ * Replaces robot avatars and generic AI sparkles ("a librarian, not a
+ * chatbot"). Sizes like a lucide icon via h-/w- classes and inherits the
+ * text colour unless `color` is given; filled by design (brand glyph).
+ */
+export function AIStar({
+  className = "h-4 w-4",
+  color = "currentColor",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={`inline-block shrink-0 ${className}`}
+      fill={color}
+    >
+      <path d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5C11.5 16.9 7.1 12.5 1.5 12 7.1 11.5 11.5 7.1 12 1.5Z" />
+    </svg>
+  );
+}
+
+/**
+ * §10 · Country strategic tier badge
+ * Tier 1 Peacock · Tier 2 Amethyst · Tier 3 Copper.
+ */
+export function CountryTierBadge({
+  tier,
+  className = "",
+}: {
+  tier: string | null | undefined;
+  className?: string;
+}) {
+  if (!tier) return null;
+  const n = tier.match(/[123]/)?.[0];
+  return (
+    <span className={`country-tier-badge ${n ? `tier-${n}` : ""} ${className}`}>
+      {tier}
+    </span>
+  );
 }
 
 /**
  * Signature 1: The Horizon Mark
- * A thin peacock rule broken in the centre by a single Saffron Gold six-point star ✦
+ * A thin Peacock rule broken in the centre by a single Saffron Gold star ✦
  */
 export function HorizonMark({
   size = "normal",
   className = "",
+  onDark = false,
 }: {
   size?: "normal" | "large";
   className?: string;
+  /** Use on Peacock / dark grounds so the rule stays visible. */
+  onDark?: boolean;
 }) {
   const isLarge = size === "large";
+  const rule = `h-px flex-1 ${onDark ? "bg-[#A8CDBD]/60" : "bg-[#1D5A6C]"} ${
+    isLarge ? "max-w-[160px]" : "max-w-[110px]"
+  }`;
   return (
     <div
-      className={`flex items-center justify-center gap-3.5 w-full my-6 select-none ${
-        isLarge ? "opacity-80" : "opacity-60"
-      } ${className}`}
+      className={`my-6 flex w-full select-none items-center justify-center gap-3.5 ${className}`}
+      aria-hidden="true"
     >
-      <div
-        className={`flex-1 h-px bg-gradient-to-r from-transparent via-[#1D5A6C] to-[#1D5A6C] ${isLarge ? "max-w-[140px]" : "max-w-[90px]"}`}
-      />
-      <span className="text-[#D89A3E] font-bold text-sm">✦</span>
-      <div
-        className={`flex-1 h-px bg-gradient-to-l from-transparent via-[#1D5A6C] to-[#1D5A6C] ${isLarge ? "max-w-[140px]" : "max-w-[90px]"}`}
-      />
+      <span className={rule} />
+      <AIStar color="#D89A3E" className={isLarge ? "h-4 w-4" : "h-3.5 w-3.5"} />
+      <span className={rule} />
     </div>
   );
 }
 
 /**
  * Signature 2: The Peacock Eye
- * 3-ring micro emblem (Peacock -> Saffron Gold -> Amethyst)
+ * Three rings: Peacock outer, Saffron Gold middle, Amethyst centre.
+ * Ornament only; never on utility interfaces (calculators, comparators).
  */
 export function PeacockEye({
   size = 14,
@@ -185,20 +169,21 @@ export function PeacockEye({
       height={size}
       viewBox="0 0 48 48"
       fill="none"
+      aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       className={`inline-block shrink-0 ${className}`}
     >
       <circle cx="24" cy="24" r="22" fill="#1D5A6C" />
       <circle cx="24" cy="24" r="14" fill="#D89A3E" />
       <circle cx="24" cy="24" r="6" fill="#7C6BAE" />
-      <circle cx="24" cy="24" r="2" fill="#FDFCF7" />
     </svg>
   );
 }
 
 /**
- * Signature 3: The Compass Marks (Aperture Framing)
- * Four Saffron Gold cardinal L-shaped corner brackets that frame featured content
+ * Signature 3: The Compass Marks
+ * Four Saffron Gold L-brackets at the corners of feature content.
+ * Never a full border. One or two per screen maximum.
  */
 export function CompassAperture({
   children,
@@ -209,10 +194,14 @@ export function CompassAperture({
   tight?: boolean;
   className?: string;
 }) {
+  const arm = tight ? "h-4 w-4" : "h-6 w-6";
+  const corner = `pointer-events-none absolute ${arm} border-[#D89A3E]`;
   return (
-    <div
-      className={`relative ${tight ? "p-4 aperture tight" : "p-6 aperture"} ${className}`}
-    >
+    <div className={`relative ${tight ? "p-4" : "p-6"} ${className}`}>
+      <span aria-hidden="true" className={`${corner} left-0 top-0 border-l-2 border-t-2`} />
+      <span aria-hidden="true" className={`${corner} right-0 top-0 border-r-2 border-t-2`} />
+      <span aria-hidden="true" className={`${corner} bottom-0 left-0 border-b-2 border-l-2`} />
+      <span aria-hidden="true" className={`${corner} bottom-0 right-0 border-b-2 border-r-2`} />
       {children}
     </div>
   );

@@ -28,8 +28,8 @@ import type {
 } from "@/lib/testPrep/types";
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-[#102C57] focus:outline-none focus:ring-1 focus:ring-[#102C57]";
-const labelClass = "block text-[11px] font-bold text-slate-600 mb-1";
+  "w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]";
+const labelClass = "block text-[11px] font-bold text-ink-600 mb-1";
 
 const DIFFICULTY_OPTIONS: { value: BlueprintDifficulty; label: string }[] = [
   { value: "any", label: "Any" },
@@ -152,21 +152,21 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
     });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" onClick={onCancel}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/60 p-4" onClick={onCancel}>
       <div
         className="flex max-h-[92vh] w-full max-w-4xl flex-col rounded-3xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 p-5">
+        <div className="flex items-start justify-between gap-3 border-b border-ink-100 p-5">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Paper Format · {settings.examName}</h3>
-            <p className="text-[11px] text-slate-500">
+            <h3 className="text-sm font-bold text-ink-900">Paper Format · {settings.examName}</h3>
+            <p className="text-[11px] text-ink-500">
               Define each question, its sub-questions, marks and difficulty. Questions are drawn from approved
               Q&amp;A matching the section and type.
             </p>
           </div>
-          <button onClick={onCancel} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100" aria-label="Close">
+          <button onClick={onCancel} className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100" aria-label="Close">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -174,9 +174,9 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
         {/* Groups */}
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
           {groups.length === 0 && (
-            <div className="rounded-2xl border-2 border-dashed border-slate-200 p-8 text-center">
-              <p className="text-xs font-bold text-slate-700">No paper format yet</p>
-              <p className="mt-1 text-[11px] text-slate-500">
+            <div className="rounded-2xl border-2 border-dashed border-ink-200 p-8 text-center">
+              <p className="text-xs font-bold text-ink-700">No paper format yet</p>
+              <p className="mt-1 text-[11px] text-ink-500">
                 Without a format, the test picks {settings.questionsPerPaper} random questions. Add a question to
                 define the paper.
               </p>
@@ -188,20 +188,20 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
             const uniformMarks = group.items.every((i) => i.marks === group.items[0]?.marks);
             const uniformDifficulty = group.items.every((i) => i.difficulty === group.items[0]?.difficulty);
             return (
-              <div key={group.id} className="rounded-2xl border border-slate-200 p-4">
+              <div key={group.id} className="rounded-2xl border border-ink-200 p-4">
                 {/* Group header */}
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-lg bg-[#102C57] px-2.5 py-1 text-[11px] font-bold text-white">
+                  <span className="rounded-lg bg-[#1D5A6C] px-2.5 py-1 text-[11px] font-bold text-white">
                     Q{index + 1}
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-slate-700">
+                    <span className="text-[11px] font-bold text-ink-700">
                       {group.items.length} × sub-questions · {groupMarks(group)} marks
                     </span>
                     <button
                       onClick={() => moveGroup(index, -1)}
                       disabled={index === 0}
-                      className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 disabled:opacity-30"
+                      className="rounded-lg p-1 text-ink-400 hover:bg-ink-100 disabled:opacity-30"
                       aria-label="Move up"
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
@@ -209,7 +209,7 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
                     <button
                       onClick={() => moveGroup(index, 1)}
                       disabled={index === groups.length - 1}
-                      className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 disabled:opacity-30"
+                      className="rounded-lg p-1 text-ink-400 hover:bg-ink-100 disabled:opacity-30"
                       aria-label="Move down"
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
@@ -222,14 +222,14 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
                           ...prev.slice(index + 1),
                         ])
                       }
-                      className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                      className="rounded-lg p-1 text-ink-400 hover:bg-ink-100"
                       aria-label="Duplicate question"
                     >
                       <Copy className="h-3.5 w-3.5" />
                     </button>
                     <button
                       onClick={() => setGroups((prev) => prev.filter((g) => g.id !== group.id))}
-                      className="rounded-lg p-1 text-rose-500 hover:bg-rose-50"
+                      className="rounded-lg p-1 text-copper-500 hover:bg-copper-50"
                       aria-label="Remove question"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -291,7 +291,7 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
                 </div>
 
                 {/* Bulk controls */}
-                <div className="mt-3 grid grid-cols-3 gap-3 rounded-xl bg-slate-50 p-3">
+                <div className="mt-3 grid grid-cols-3 gap-3 rounded-xl bg-ink-50 p-3">
                   <div>
                     <label className={labelClass}>Number of sub-questions</label>
                     <input
@@ -335,24 +335,24 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
                 {/* Sub-questions */}
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {group.items.map((item, i) => (
-                    <div key={i} className="flex items-center gap-2 rounded-xl border border-slate-100 px-2.5 py-1.5">
-                      <span className="w-8 text-[11px] font-bold text-slate-500">{subLabel(i)}</span>
+                    <div key={i} className="flex items-center gap-2 rounded-xl border border-ink-100 px-2.5 py-1.5">
+                      <span className="w-8 text-[11px] font-bold text-ink-500">{subLabel(i)}</span>
                       <input
                         type="number"
                         min={0.25}
                         step={0.25}
                         value={item.marks}
                         onChange={(e) => updateItem(group.id, i, { marks: Number(e.target.value) })}
-                        className="w-16 rounded-lg border border-slate-200 px-2 py-1 text-xs focus:border-[#102C57] focus:outline-none"
+                        className="w-16 rounded-lg border border-ink-200 px-2 py-1 text-xs focus:border-[#1D5A6C] focus:outline-none"
                         aria-label={`Marks for ${subLabel(i)}`}
                       />
-                      <span className="text-[10px] text-slate-400">marks</span>
+                      <span className="text-[10px] text-ink-400">marks</span>
                       <select
                         value={item.difficulty}
                         onChange={(e) =>
                           updateItem(group.id, i, { difficulty: e.target.value as BlueprintDifficulty })
                         }
-                        className="ml-auto rounded-lg border border-slate-200 px-1.5 py-1 text-[11px] focus:border-[#102C57] focus:outline-none"
+                        className="ml-auto rounded-lg border border-ink-200 px-1.5 py-1 text-[11px] focus:border-[#1D5A6C] focus:outline-none"
                         aria-label={`Difficulty for ${subLabel(i)}`}
                       >
                         {DIFFICULTY_OPTIONS.map((d) => (
@@ -368,7 +368,7 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
                 {/* Availability */}
                 <div
                   className={`mt-3 flex items-start gap-2 rounded-xl px-3 py-2 text-[11px] font-semibold ${
-                    shortfalls.length ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-800"
+                    shortfalls.length ? "bg-gold-50 text-gold-800" : "bg-sage-50 text-sage-800"
                   }`}
                 >
                   {shortfalls.length ? (
@@ -389,20 +389,20 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
 
           <button
             onClick={() => setGroups((prev) => [...prev, newGroup(prev[prev.length - 1]?.questionType)])}
-            className="flex w-full items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-slate-200 py-3 text-xs font-bold text-slate-600 hover:border-[#102C57]/40 hover:text-[#102C57]"
+            className="flex w-full items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-ink-200 py-3 text-xs font-bold text-ink-600 hover:border-[#1D5A6C]/40 hover:text-[#1D5A6C]"
           >
             <Plus className="h-4 w-4" /> Add question
           </button>
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 p-5">
-          <div className="text-[11px] text-slate-600">
-            <span className="font-bold text-slate-900">{groups.length}</span> questions ·{" "}
-            <span className="font-bold text-slate-900">{totals.questions}</span> sub-questions ·{" "}
-            <span className="font-bold text-slate-900">{totals.marks}</span> total marks
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 p-5">
+          <div className="text-[11px] text-ink-600">
+            <span className="font-bold text-ink-900">{groups.length}</span> questions ·{" "}
+            <span className="font-bold text-ink-900">{totals.questions}</span> sub-questions ·{" "}
+            <span className="font-bold text-ink-900">{totals.marks}</span> total marks
             {problems.length > 0 && (
-              <span className="ml-2 font-semibold text-amber-700">
+              <span className="ml-2 font-semibold text-gold-700">
                 · {problems.map((p) => `Q${p.index + 1}`).join(", ")} can&apos;t be filled yet
               </span>
             )}
@@ -410,7 +410,7 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
           <div className="flex items-center gap-2">
             <button
               onClick={onCancel}
-              className="rounded-lg px-3 py-1.5 text-[11px] font-bold text-slate-500 hover:bg-slate-100"
+              className="rounded-lg px-3 py-1.5 text-[11px] font-bold text-ink-500 hover:bg-ink-100"
             >
               Cancel
             </button>
@@ -419,7 +419,7 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
                 onSave(groups.map((g) => ({ ...g, title: g.title.trim(), instructions: g.instructions?.trim() || null })))
               }
               disabled={saving || invalid}
-              className="flex items-center gap-1.5 rounded-lg bg-[#102C57] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#0b1f3f] disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-lg bg-[#1D5A6C] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#103B47] disabled:opacity-40"
             >
               {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
               Save paper format

@@ -27,7 +27,7 @@ export default async function BlogDirectoryPage() {
 
       <main className="flex-1 pb-16">
         {/* Hero Section */}
-        <section className="bg-gradient-to-b from-[#103B47] via-[#103B47] to-[#0B2830] text-[#FDFCF7] py-16 sm:py-20 border-b border-[#1D5A6C]/50">
+        <section className="bg-gradient-to-b from-[#103B47] via-[#103B47] to-[#103B47] text-[#FDFCF7] py-16 sm:py-20 border-b border-[#1D5A6C]/50">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#D9CFB8]/40 bg-[#F5EFE0]/10 px-3.5 py-1 text-xs font-semibold text-[#A8CDBD]">

@@ -73,7 +73,7 @@ async function UniversityCards() {
             <h3 className="mt-4 font-display text-base font-bold text-[#1D5A6C]">
               {uni.name}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-500">
               {[uni.city, uni.country].filter(Boolean).join(", ") || (
                 <NotProvided />
               )}
@@ -81,14 +81,14 @@ async function UniversityCards() {
 
             <div className="mt-4 space-y-1.5 border-t border-[#D9CFB8]/40 pt-3 text-xs">
               <div className="flex justify-between">
-                <span className="text-slate-500">Tuition:</span>
+                <span className="text-ink-500">Tuition:</span>
                 <span className="font-mono font-bold text-[#1D5A6C]">
                   {uni.tuitionFeeRangeINR ?? <NotProvided />}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">IELTS Min:</span>
-                <span className="font-mono font-semibold text-slate-700">
+                <span className="text-ink-500">IELTS Min:</span>
+                <span className="font-mono font-semibold text-ink-700">
                   {uni.ieltsMinScore !== null ? (
                     `${uni.ieltsMinScore} Bands`
                   ) : (
@@ -97,8 +97,8 @@ async function UniversityCards() {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Work Visa:</span>
-                <span className="font-mono font-semibold text-emerald-700">
+                <span className="text-ink-500">Work Visa:</span>
+                <span className="font-mono font-semibold text-sage-700">
                   {uni.postStudyWorkMonths !== null ? (
                     `${uni.postStudyWorkMonths} Months`
                   ) : (
@@ -133,7 +133,7 @@ export function FeaturedUniversities() {
             <h2 className="mt-1 font-display text-3xl font-bold text-[#103B47] sm:text-4xl">
               Featured Partner Universities
             </h2>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-ink-600">
               Platinum, Gold, and Silver partner institutions with verified
               curriculum, transparent tuition in ₹ Lakhs, and high post-study
               work visa allowances.

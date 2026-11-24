@@ -27,7 +27,7 @@ export function FooterTestPrepLinks() {
         <li key={exam.id}>
           <Link
             href={`/test-prep/${exam.slug}`}
-            className="text-slate-400 hover:text-white transition"
+            className="text-ink-400 hover:text-white transition"
           >
             {exam.name}
           </Link>

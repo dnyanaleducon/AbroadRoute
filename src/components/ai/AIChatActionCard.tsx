@@ -62,7 +62,7 @@ export function AIChatActionCard({
             <Calculator className="h-4 w-4 text-[#D89A3E]" />
           </div>
           <div>
-            <h5 className="text-xs font-serif font-bold text-[#103B47]">
+            <h5 className="text-xs font-display font-bold text-[#103B47]">
               Estimate Living & Tuition Costs
             </h5>
             <p className="text-[10px] text-[#103B47]/70 font-medium">
@@ -96,7 +96,7 @@ export function AIChatActionCard({
             <Search className="h-4 w-4 text-[#D89A3E]" />
           </div>
           <div>
-            <h5 className="text-xs font-serif font-bold text-[#103B47]">
+            <h5 className="text-xs font-display font-bold text-[#103B47]">
               Explore Matching Programs
             </h5>
             <p className="text-[10px] text-[#103B47]/70 font-medium">
@@ -131,7 +131,7 @@ export function AIChatActionCard({
             <BookmarkPlus className="h-4 w-4 text-[#D89A3E]" />
           </div>
           <div>
-            <h5 className="text-xs font-serif font-bold text-[#103B47]">
+            <h5 className="text-xs font-display font-bold text-[#103B47]">
               Add to Watchlist
             </h5>
             <p className="text-[10px] text-[#103B47]/70 font-medium truncate max-w-[160px] sm:max-w-xs">
@@ -142,7 +142,7 @@ export function AIChatActionCard({
         <button
           onClick={handleSave}
           disabled={shortlistSaved}
-          className="min-h-[44px] inline-flex items-center gap-1 rounded-xl bg-[#D89A3E] px-3.5 py-2 text-[11px] font-bold text-[#103B47] shadow-xs hover:bg-[#EBC783] disabled:bg-emerald-700 disabled:text-white transition cursor-pointer"
+          className="min-h-[44px] inline-flex items-center gap-1 rounded-xl bg-[#D89A3E] px-3.5 py-2 text-[11px] font-bold text-[#103B47] shadow-xs hover:bg-[#EBC783] disabled:bg-sage-700 disabled:text-white transition cursor-pointer"
         >
           {shortlistSaved ? "Saved ✓" : "Save to Shortlist"}
         </button>
@@ -159,8 +159,8 @@ export function AIChatActionCard({
             <PhoneCall className="h-4 w-4" />
           </div>
           <div>
-            <h5 className="text-xs font-serif font-bold text-[#103B47]">
-              Book 1-on-1 Profile Evaluation
+            <h5 className="text-xs font-display font-bold text-[#103B47]">
+              Book a 1-on-1 Counselling Call
             </h5>
             <p className="text-[10px] text-[#103B47]/70 font-medium">
               Connect with an authorized counsellor for {country}

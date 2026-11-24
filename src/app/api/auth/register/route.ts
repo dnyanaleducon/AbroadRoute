@@ -7,6 +7,46 @@ import {
   phoneAccountEmail,
   signupOtpKey,
 } from "@/lib/auth/phoneAccount";
+import { SIGNUP_NOTICE, SIGNUP_UPDATES_NOTICE } from "@/lib/consent/notices";
+import { consentMeta, recordConsent, type Verification } from "@/lib/consent/server";
+
+/**
+ * Records the sign-up consent (SIGNUP_NOTICE, required) and the optional WhatsApp updates box
+ * (granted or denied) against the new account. Returns false if it could not be recorded, in
+ * which case the caller removes the account: no account exists without its consent record.
+ */
+async function recordSignupConsent(
+  request: Request,
+  user: { id: string; phone?: string | null; email?: string | null; role: string },
+  marketingOptIn: boolean,
+  verification: Verification,
+): Promise<boolean> {
+  try {
+    await recordConsent(
+      {
+        type: "account",
+        id: user.id,
+        phone: user.phone ?? null,
+        email: user.email ?? null,
+        actor: user.role === "student" ? "student" : user.role === "buyer" ? "partner" : "university",
+        source: "signup",
+        formSource: "signup",
+        context: { role: user.role },
+      },
+      [
+        { notice: SIGNUP_NOTICE, ticked: true },
+        { notice: SIGNUP_UPDATES_NOTICE, ticked: marketingOptIn },
+      ],
+      consentMeta(request, verification),
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const CONSENT_FAILED =
+  "We couldn't create your account right now. Please try again in a moment.";
 
 const OTP_ERRORS: Record<string, string> = {
   missing: "Please request a verification code first.",
@@ -21,7 +61,7 @@ const OTP_ERRORS: Record<string, string> = {
  * identity, so the account is created confirmed and can sign in at once
  * with the number and password.
  */
-async function registerStudentByPhone(body: any) {
+async function registerStudentByPhone(request: Request, body: any) {
   const { password, name, firstName, lastName, otp, marketingOptIn } = body;
   const mobile = normalizeIndianMobile(body.phone);
 
@@ -89,6 +129,20 @@ async function registerStudentByPhone(body: any) {
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
+  // The number was verified by WhatsApp OTP just above
+  const consentOk = await recordSignupConsent(
+    request,
+    { id: data.user.id, phone: mobile, role: "student" },
+    !!marketingOptIn,
+    "whatsapp_otp",
+  );
+  if (!consentOk) {
+    await supabaseAdmin.auth.admin.deleteUser(data.user.id).catch((err) =>
+      console.error("Could not remove account without consent record:", err),
+    );
+    return NextResponse.json({ error: CONSENT_FAILED }, { status: 500 });
+  }
+
   return NextResponse.json({
     success: true,
     user: {
@@ -121,9 +175,17 @@ export async function POST(request: Request) {
     const SIGNUP_ROLES = ["student", "buyer", "university"];
     const safeRole = SIGNUP_ROLES.includes(role) ? role : "student";
 
+    // The DPDP box is required (SIGNUP_NOTICE); checked here, not only in the browser
+    if (body.dpdpConsent !== true) {
+      return NextResponse.json(
+        { error: "Consent under DPDP Act 2023 is required to continue." },
+        { status: 400 },
+      );
+    }
+
     // Students sign up with a WhatsApp number verified by OTP, not an email
     if (safeRole === "student") {
-      return registerStudentByPhone(body);
+      return registerStudentByPhone(request, body);
     }
 
     if (!email || !password) {
@@ -189,7 +251,35 @@ export async function POST(request: Request) {
       },
     });
 
-    if (data?.user?.id && safeRole === "university" && finalOrg) {
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 400 });
+    }
+
+    // Supabase answers an already-registered email with a placeholder user that has no
+    // identities (so the address is not revealed): no new account, nothing to record.
+    const isNewAccount = Boolean(data.user?.id && data.user.identities?.length);
+    if (isNewAccount) {
+      // The email is not confirmed yet at this point
+      const consentOk = await recordSignupConsent(
+        request,
+        {
+          id: data.user!.id,
+          email: email.trim(),
+          phone: phone && /^d{10}$/.test(String(phone)) ? String(phone) : null,
+          role: safeRole,
+        },
+        !!marketingOptIn,
+        "none",
+      );
+      if (!consentOk) {
+        await supabaseAdmin.auth.admin.deleteUser(data.user!.id).catch((err) =>
+          console.error("Could not remove account without consent record:", err),
+        );
+        return NextResponse.json({ error: CONSENT_FAILED }, { status: 500 });
+      }
+    }
+
+    if (isNewAccount && safeRole === "university" && finalOrg) {
       const uniSlug = finalOrg.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
       // Create claim entry in pending state for admin review
@@ -199,7 +289,7 @@ export async function POST(request: Request) {
           university_id: uniSlug,
           university_name: finalOrg,
           country_id: finalCountrySlug,
-          user_id: data.user.id,
+          user_id: data.user!.id,
           applicant_name: name || `${firstName || ""} ${lastName || ""}`.trim(),
           official_email: email.trim(),
           verification_status: "pending",
@@ -207,10 +297,6 @@ export async function POST(request: Request) {
       if (claimErr) {
         console.warn("university_claims insert error:", claimErr.message);
       }
-    }
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
     }
 
     return NextResponse.json({

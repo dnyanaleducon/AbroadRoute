@@ -8,6 +8,8 @@ import {
   toBuyerTargetingRow,
 } from "@/lib/buyerSchemas";
 import { jsonError } from "@/lib/buyerAuth";
+import { B2B_MSA_NOTICE, B2B_SLA_NOTICE } from "@/lib/consent/notices";
+import { consentMeta, recordConsent } from "@/lib/consent/server";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +29,16 @@ export async function POST(request: Request) {
       return jsonError("This account already has a partner profile", 409);
     }
 
-    const parsed = buyerRegisterSchema.safeParse(await request.json());
+    const raw = await request.json();
+    // Both agreement boxes are required; checked here, not only in the browser
+    if (raw?.acceptedMsa !== true || raw?.acceptedSla !== true) {
+      return jsonError(
+        "You must accept the Master Service Agreement and Data SLA to proceed.",
+        400,
+      );
+    }
+
+    const parsed = buyerRegisterSchema.safeParse(raw);
     if (!parsed.success) {
       return jsonError(parsed.error.issues[0]?.message ?? "Invalid details", 400);
     }
@@ -44,6 +55,33 @@ export async function POST(request: Request) {
       .select("*")
       .single();
     if (error) throw error;
+
+    // Evidence of who accepted which agreement version, when and from where. Without it the
+    // profile is removed again: no partner account exists without its agreement record.
+    try {
+      await recordConsent(
+        {
+          type: "buyer",
+          id: buyer.id,
+          email: user.email,
+          actor: "partner",
+          source: "partner_onboarding",
+          formSource: "partner-with-us",
+          context: { user_id: user.id },
+        },
+        [
+          { notice: B2B_MSA_NOTICE, ticked: true },
+          { notice: B2B_SLA_NOTICE, ticked: true },
+        ],
+        consentMeta(request, "signed_in_confirmed_email"),
+      );
+    } catch {
+      await supabaseAdmin.from("buyers").delete().eq("id", buyer.id);
+      return jsonError(
+        "We couldn't complete onboarding right now. Please try again in a moment.",
+        500,
+      );
+    }
 
     const { error: walletError } = await supabaseAdmin
       .from("wallet_accounts")

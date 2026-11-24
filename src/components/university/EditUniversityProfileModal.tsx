@@ -109,7 +109,7 @@ function SourceTag({ source }: { source?: FieldSource }) {
   if (!source) return null;
   if (source.overridden) {
     return (
-      <span className="ml-1 inline-flex items-center gap-0.5 rounded-sm bg-rose-50 px-1 text-[9px] font-bold text-rose-700">
+      <span className="ml-1 inline-flex items-center gap-0.5 rounded-sm bg-copper-50 px-1 text-[9px] font-bold text-copper-700">
         <Lock className="h-2.5 w-2.5" />
         Set by AbroadRoute
       </span>
@@ -117,7 +117,7 @@ function SourceTag({ source }: { source?: FieldSource }) {
   }
   if (source.source === "admin") {
     return (
-      <span className="ml-1 rounded-sm bg-indigo-50 px-1 text-[9px] font-bold text-indigo-700">
+      <span className="ml-1 rounded-sm bg-amethyst-50 px-1 text-[9px] font-bold text-amethyst-700">
         Added by AbroadRoute
       </span>
     );
@@ -361,26 +361,26 @@ export function EditUniversityProfileModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/70 p-4 backdrop-blur-xs overflow-y-auto">
+      <div className="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl border border-ink-200 bg-white p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="flex items-center justify-between border-b border-ink-100 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-[#102C57]">
-              <Building2 className="h-5 w-5 text-[#EA5C2B]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amethyst-50 text-[#1D5A6C]">
+              <Building2 className="h-5 w-5 text-[#D89A3E]" />
             </div>
             <div>
-              <h2 className="text-base font-black text-[#102C57]">
+              <h2 className="text-base font-black text-[#1D5A6C]">
                 Edit University Profile
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-500">
                 Update official institutional details & criteria
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
+            className="rounded-full p-1.5 text-ink-400 hover:bg-ink-100 hover:text-ink-600 transition"
           >
             <X className="h-4 w-4" />
           </button>
@@ -389,13 +389,13 @@ export function EditUniversityProfileModal({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4 text-xs">
           {errorMsg && (
-            <div className="rounded-xl bg-red-50 p-3 text-red-700 font-bold border border-red-200">
+            <div className="rounded-xl bg-copper-50 p-3 text-copper-700 font-bold border border-copper-200">
               {errorMsg}
             </div>
           )}
 
           {anyLocked && (
-            <div className="flex gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-[11px] text-rose-800">
+            <div className="flex gap-2 rounded-xl border border-copper-200 bg-copper-50 p-3 text-[11px] text-copper-800">
               <Lock className="h-3.5 w-3.5 shrink-0 mt-0.5" />
               <span>
                 Fields marked <strong>Set by AbroadRoute</strong> are managed
@@ -406,8 +406,8 @@ export function EditUniversityProfileModal({
           )}
 
           {success && (
-            <div className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-emerald-800 font-bold border border-emerald-200">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <div className="flex items-center gap-2 rounded-xl bg-sage-50 p-3 text-sage-800 font-bold border border-sage-200">
+              <CheckCircle2 className="h-4 w-4 text-sage-600" />
               <span>
                 University profile updated successfully! Syncing live...
               </span>
@@ -417,10 +417,10 @@ export function EditUniversityProfileModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block font-bold text-slate-700">
+                <label className="block font-bold text-ink-700">
                   University Name
                 </label>
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded-md">
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-ink-400 bg-ink-100 px-1.5 py-0.5 rounded-md">
                   <Lock className="h-2.5 w-2.5" /> Locked
                 </span>
               </div>
@@ -429,10 +429,10 @@ export function EditUniversityProfileModal({
                 value={name}
                 disabled
                 readOnly
-                className="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3 py-2 text-xs text-slate-500 font-semibold cursor-not-allowed select-none outline-none"
+                className="w-full rounded-xl border border-ink-200 bg-ink-100/80 px-3 py-2 text-xs text-ink-500 font-semibold cursor-not-allowed select-none outline-none"
                 placeholder="e.g. Technical University of Munich"
               />
-              <p className="mt-1 text-[10px] text-slate-400">
+              <p className="mt-1 text-[10px] text-ink-400">
                 Locked after verification. Use Change Requests on your
                 Overview tab to ask for a change.
               </p>
@@ -440,10 +440,10 @@ export function EditUniversityProfileModal({
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block font-bold text-slate-700">
+                <label className="block font-bold text-ink-700">
                   City & Location
                 </label>
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded-md">
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-ink-400 bg-ink-100 px-1.5 py-0.5 rounded-md">
                   <Lock className="h-2.5 w-2.5" /> Locked
                 </span>
               </div>
@@ -452,10 +452,10 @@ export function EditUniversityProfileModal({
                 value={city ? `${city}${country ? `, ${country}` : ""}` : ""}
                 disabled
                 readOnly
-                className="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3 py-2 text-xs text-slate-500 font-semibold cursor-not-allowed select-none outline-none"
+                className="w-full rounded-xl border border-ink-200 bg-ink-100/80 px-3 py-2 text-xs text-ink-500 font-semibold cursor-not-allowed select-none outline-none"
                 placeholder="e.g. Munich, Germany"
               />
-              <p className="mt-1 text-[10px] text-slate-400">
+              <p className="mt-1 text-[10px] text-ink-400">
                 Locked after verification. Use Change Requests on your
                 Overview tab to ask for a change.
               </p>
@@ -464,7 +464,7 @@ export function EditUniversityProfileModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 QS Global Rank
               {" "}<SourceTag source={sources["ranking_global"]} /></label>
               <input
@@ -472,13 +472,13 @@ export function EditUniversityProfileModal({
                 value={rankingGlobal}
                 disabled={locked("ranking_global")}
                 onChange={(e) => setRankingGlobal(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                 placeholder="28"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 National Rank
               {" "}<SourceTag source={sources["ranking_national"]} /></label>
               <input
@@ -486,13 +486,13 @@ export function EditUniversityProfileModal({
                 value={rankingNational}
                 disabled={locked("ranking_national")}
                 onChange={(e) => setRankingNational(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                 placeholder="1"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 Min. IELTS (Overall)
               {" "}<SourceTag source={sources["ielts_min_score"]} /></label>
               <input
@@ -500,7 +500,7 @@ export function EditUniversityProfileModal({
                 value={ieltsMinScore}
                 disabled={locked("ielts_min_score")}
                 onChange={(e) => setIeltsMinScore(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                 placeholder="6.5"
               />
             </div>
@@ -508,7 +508,7 @@ export function EditUniversityProfileModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 Tuition Fee Range
               {" "}<SourceTag source={sources["tuition_fee_range_inr"]} /></label>
               <input
@@ -516,13 +516,13 @@ export function EditUniversityProfileModal({
                 value={tuitionFeeRangeINR}
                 disabled={locked("tuition_fee_range_inr")}
                 onChange={(e) => setTuitionFeeRangeINR(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                 placeholder="€0 (Public University) or ₹15-25L/yr"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 Acceptance Rate %
               {" "}<SourceTag source={sources["acceptance_rate"]} /></label>
               <input
@@ -530,13 +530,13 @@ export function EditUniversityProfileModal({
                 value={acceptanceRate}
                 disabled={locked("acceptance_rate")}
                 onChange={(e) => setAcceptanceRate(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                 placeholder="8"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 PSW Visa (Months)
               {" "}<SourceTag source={sources["post_study_work_months"]} /></label>
               <input
@@ -544,14 +544,14 @@ export function EditUniversityProfileModal({
                 value={postStudyWorkMonths}
                 disabled={locked("post_study_work_months")}
                 onChange={(e) => setPostStudyWorkMonths(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                 placeholder="18"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-bold text-slate-700 mb-1">
+            <label className="block font-bold text-ink-700 mb-1">
               Intake Semesters
             {" "}<SourceTag source={sources["intakes"]} /></label>
             <input
@@ -560,18 +560,18 @@ export function EditUniversityProfileModal({
               value={intakes}
               disabled={locked("intakes")}
               onChange={(e) => setIntakes(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+              className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
               placeholder="e.g. Fall, Spring"
             />
-            <p className="mt-1 text-[10px] text-slate-400">
+            <p className="mt-1 text-[10px] text-ink-400">
               Separate intakes with commas. Leave blank if not stated.
             </p>
           </div>
 
           {initialData.id && (
-            <div className="border-t border-slate-100 pt-4">
-              <h3 className="font-black text-[#102C57]">Images</h3>
-              <p className="mt-0.5 mb-2 text-[10px] text-slate-400">
+            <div className="border-t border-ink-100 pt-4">
+              <h3 className="font-black text-[#1D5A6C]">Images</h3>
+              <p className="mt-0.5 mb-2 text-[10px] text-ink-400">
                 Shown on your university page. Images save as soon as they are
                 uploaded or removed.
               </p>
@@ -599,16 +599,16 @@ export function EditUniversityProfileModal({
           )}
 
           {/* About & contact: shown on the public university page */}
-          <div className="border-t border-slate-100 pt-4">
-            <h3 className="font-black text-[#102C57]">About &amp; Contact</h3>
-            <p className="mt-0.5 text-[10px] text-slate-400">
+          <div className="border-t border-ink-100 pt-4">
+            <h3 className="font-black text-[#1D5A6C]">About &amp; Contact</h3>
+            <p className="mt-0.5 text-[10px] text-ink-400">
               Shown on your university page. Leave a field blank if you
               don&apos;t want to share it.
             </p>
           </div>
 
           <div>
-            <label className="block font-bold text-slate-700 mb-1">
+            <label className="block font-bold text-ink-700 mb-1">
               About the University
             {" "}<SourceTag source={sources["about"]} /></label>
             <textarea
@@ -617,7 +617,7 @@ export function EditUniversityProfileModal({
               value={details.about}
               disabled={locked("about")}
               onChange={(e) => setDetail("about", e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+              className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
               placeholder="A short introduction for students: history, strengths, campus life."
             />
           </div>
@@ -625,7 +625,7 @@ export function EditUniversityProfileModal({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {DETAIL_FIELDS.map(([key, field, label, placeholder, type]) => (
               <div key={key}>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-700 mb-1">
                   {label}
                 {" "}<SourceTag source={sources[field]} /></label>
                 <input
@@ -635,7 +635,7 @@ export function EditUniversityProfileModal({
                   value={details[key]}
                   disabled={locked(field)}
                   onChange={(e) => setDetail(key, e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                  className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                   placeholder={placeholder}
                 />
               </div>
@@ -643,7 +643,7 @@ export function EditUniversityProfileModal({
           </div>
 
           <div>
-            <label className="block font-bold text-slate-700 mb-1">
+            <label className="block font-bold text-ink-700 mb-1">
               Campus Address
             {" "}<SourceTag source={sources["address"]} /></label>
             <textarea
@@ -652,22 +652,22 @@ export function EditUniversityProfileModal({
               value={details.address}
               disabled={locked("address")}
               onChange={(e) => setDetail("address", e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+              className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
               placeholder="Main campus postal address"
             />
           </div>
 
           {/* Campus details: shown on the public page and in Compare */}
-          <div className="border-t border-slate-100 pt-4">
-            <h3 className="font-black text-[#102C57]">Campus &amp; Student Life</h3>
-            <p className="mt-0.5 text-[10px] text-slate-400">
+          <div className="border-t border-ink-100 pt-4">
+            <h3 className="font-black text-[#1D5A6C]">Campus &amp; Student Life</h3>
+            <p className="mt-0.5 text-[10px] text-ink-400">
               Shown on your university page and in Compare Universities.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 Campus Area (acres)
               {" "}<SourceTag source={sources["campus_area_acres"]} /></label>
               <input
@@ -677,13 +677,13 @@ export function EditUniversityProfileModal({
                 value={campusAreaAcres}
                 disabled={locked("campus_area_acres")}
                 onChange={(e) => setCampusAreaAcres(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                 placeholder="250"
               />
             </div>
             {CAMPUS_YES_NO_FIELDS.map(([key, field, label]) => (
               <div key={key}>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-700 mb-1">
                   {label}
                 {" "}<SourceTag source={sources[field]} /></label>
                 <select
@@ -695,7 +695,7 @@ export function EditUniversityProfileModal({
                       [key]: e.target.value as YesNo,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                  className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                 >
                   <option value="">Not stated</option>
                   <option value="yes">Yes</option>
@@ -706,9 +706,9 @@ export function EditUniversityProfileModal({
           </div>
 
           {/* Entry requirements: shown in Compare and the Eligibility Checker */}
-          <div className="border-t border-slate-100 pt-4">
-            <h3 className="font-black text-[#102C57]">Entry Requirements</h3>
-            <p className="mt-0.5 text-[10px] text-slate-400">
+          <div className="border-t border-ink-100 pt-4">
+            <h3 className="font-black text-[#1D5A6C]">Entry Requirements</h3>
+            <p className="mt-0.5 text-[10px] text-ink-400">
               Used by Compare Courses and the Eligibility Checker. Leave a
               field blank if you don&apos;t set that requirement.
             </p>
@@ -717,7 +717,7 @@ export function EditUniversityProfileModal({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {SCORE_FIELDS.map(([key, field, label, placeholder, step]) => (
               <div key={key}>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-700 mb-1">
                   {label}
                 {" "}<SourceTag source={sources[field]} /></label>
                 <input
@@ -729,7 +729,7 @@ export function EditUniversityProfileModal({
                   onChange={(e) =>
                     setScores((prev) => ({ ...prev, [key]: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                  className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                   placeholder={placeholder}
                 />
               </div>
@@ -739,7 +739,7 @@ export function EditUniversityProfileModal({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {YES_NO_FIELDS.map(([key, field, label]) => (
               <div key={key}>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-700 mb-1">
                   {label}
                 {" "}<SourceTag source={sources[field]} /></label>
                 <select
@@ -751,7 +751,7 @@ export function EditUniversityProfileModal({
                       [key]: e.target.value as YesNo,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                  className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                 >
                   <option value="">Not stated</option>
                   <option value="yes">Yes</option>
@@ -763,7 +763,7 @@ export function EditUniversityProfileModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 Requirements Source
               {" "}<SourceTag source={sources["requirements_source_url"]} /></label>
               <input
@@ -772,12 +772,12 @@ export function EditUniversityProfileModal({
                 value={sourceUrl}
                 disabled={locked("requirements_source_url")}
                 onChange={(e) => setSourceUrl(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
                 placeholder="https:// your official admissions page"
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-700 mb-1">
                 Last Checked On
               {" "}<SourceTag source={sources["requirements_verified_on"]} /></label>
               <input
@@ -785,32 +785,32 @@ export function EditUniversityProfileModal({
                 value={verifiedOn}
                 disabled={locked("requirements_verified_on")}
                 onChange={(e) => setVerifiedOn(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 font-semibold focus:border-[#102C57] focus:ring-1 focus:ring-[#102C57] outline-none"
+                className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 font-semibold focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C] outline-none"
               />
             </div>
           </div>
 
-          <div className="mt-6 flex justify-end gap-3 pt-3 border-t border-slate-100">
+          <div className="mt-6 flex justify-end gap-3 pt-3 border-t border-ink-100">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-200 px-4 py-2 font-bold text-slate-600 hover:bg-slate-50 transition"
+              className="rounded-xl border border-ink-200 px-4 py-2 font-bold text-ink-600 hover:bg-ink-50 transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-1.5 rounded-xl bg-[#102C57] px-5 py-2 font-bold text-white hover:bg-[#0c2242] transition cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 rounded-xl bg-[#1D5A6C] px-5 py-2 font-bold text-white hover:bg-[#103B47] transition cursor-pointer shadow-sm"
             >
               {saving ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin text-[#EA5C2B]" />
+                  <Loader2 className="h-4 w-4 animate-spin text-[#D89A3E]" />
                   <span>Saving Profile...</span>
                 </>
               ) : (
                 <>
-                  <Save className="h-4 w-4 text-[#EA5C2B]" />
+                  <Save className="h-4 w-4 text-[#D89A3E]" />
                   <span>Save Profile Changes</span>
                 </>
               )}

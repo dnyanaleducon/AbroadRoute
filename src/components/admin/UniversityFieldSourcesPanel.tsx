@@ -15,12 +15,12 @@ import {
 // Badge colours: admin-entered, university-entered, admin override
 export function SourceBadge({ source }: { source: FieldSource | undefined }) {
   const style = !source
-    ? "border-slate-200 bg-slate-50 text-slate-400"
+    ? "border-ink-200 bg-ink-50 text-ink-400"
     : source.overridden
-      ? "border-rose-200 bg-rose-50 text-rose-700"
+      ? "border-copper-200 bg-copper-50 text-copper-700"
       : source.source === "admin"
-        ? "border-indigo-200 bg-indigo-50 text-indigo-700"
-        : "border-emerald-200 bg-emerald-50 text-emerald-700";
+        ? "border-amethyst-200 bg-amethyst-50 text-amethyst-700"
+        : "border-sage-200 bg-sage-50 text-sage-700";
   const Icon = source?.overridden ? Lock : source?.source === "university" ? Building2 : ShieldCheck;
   return (
     <span
@@ -106,42 +106,42 @@ export function UniversityFieldSourcesPanel({ slug }: { slug: string }) {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-900 focus:border-[#102C57] focus:outline-none";
+    "w-full rounded-lg border border-ink-200 px-2.5 py-1.5 text-xs text-ink-900 focus:border-[#1D5A6C] focus:outline-none";
 
   return (
-    <div className="rounded-2xl border border-slate-200">
+    <div className="rounded-2xl border border-ink-200">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between px-4 py-3 text-left"
       >
         <span>
-          <span className="block text-xs font-black text-[#102C57]">
+          <span className="block text-xs font-black text-[#1D5A6C]">
             Data Sources &amp; Overrides
           </span>
-          <span className="block text-[10px] text-slate-500">
+          <span className="block text-[10px] text-ink-500">
             Who entered each field. Override a field to lock it against
             university edits.
           </span>
         </span>
         <ChevronDown
-          className={`h-4 w-4 text-slate-400 transition ${open ? "rotate-180" : ""}`}
+          className={`h-4 w-4 text-ink-400 transition ${open ? "rotate-180" : ""}`}
         />
       </button>
 
       {open && (
-        <div className="border-t border-slate-100 px-4 py-3 space-y-2">
+        <div className="border-t border-ink-100 px-4 py-3 space-y-2">
           {error && (
-            <p className="rounded-lg bg-red-50 p-2 text-[11px] font-bold text-red-700">
+            <p className="rounded-lg bg-copper-50 p-2 text-[11px] font-bold text-copper-700">
               {error}
             </p>
           )}
           {sources === null && !error ? (
-            <p className="flex items-center gap-2 text-[11px] text-slate-500">
+            <p className="flex items-center gap-2 text-[11px] text-ink-500">
               <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-ink-100">
               {TRACKED_FIELDS.map(({ field, label, type }) => {
                 const source = sources?.[field];
                 const current = formatFieldValue(values[field]);
@@ -152,16 +152,16 @@ export function UniversityFieldSourcesPanel({ slug }: { slug: string }) {
                 return (
                   <li key={field} className="py-2 text-[11px]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-bold text-slate-700">{label}</span>
+                      <span className="font-bold text-ink-700">{label}</span>
                       <SourceBadge source={source} />
                     </div>
-                    <p className="mt-0.5 break-words text-slate-600">
-                      {current || <span className="italic text-slate-400">Not provided</span>}
+                    <p className="mt-0.5 break-words text-ink-600">
+                      {current || <span className="italic text-ink-400">Not provided</span>}
                     </p>
                     {source?.overridden &&
                       universityValue !== null &&
                       universityValue !== current && (
-                        <p className="mt-0.5 text-amber-700">
+                        <p className="mt-0.5 text-gold-700">
                           University entered:{" "}
                           {universityValue || <span className="italic">(cleared)</span>}
                         </p>
@@ -210,7 +210,7 @@ export function UniversityFieldSourcesPanel({ slug }: { slug: string }) {
                                 override_fields: [field],
                               });
                             }}
-                            className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-rose-700 disabled:opacity-60"
+                            className="inline-flex items-center gap-1 rounded-lg bg-copper-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-copper-700 disabled:opacity-60"
                           >
                             {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Lock className="h-3 w-3" />}
                             Save override
@@ -218,7 +218,7 @@ export function UniversityFieldSourcesPanel({ slug }: { slug: string }) {
                           <button
                             type="button"
                             onClick={() => setEditing(null)}
-                            className="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-600"
+                            className="rounded-lg border border-ink-200 px-2.5 py-1 text-[11px] font-bold text-ink-600"
                           >
                             Cancel
                           </button>
@@ -229,7 +229,7 @@ export function UniversityFieldSourcesPanel({ slug }: { slug: string }) {
                         <button
                           type="button"
                           onClick={() => setEditing({ field, draft: toDraft(values[field], type) })}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 hover:underline"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-copper-700 hover:underline"
                         >
                           <Lock className="h-3 w-3" />
                           {source?.overridden ? "Change override" : "Override"}
@@ -239,7 +239,7 @@ export function UniversityFieldSourcesPanel({ slug }: { slug: string }) {
                             type="button"
                             disabled={busy}
                             onClick={() => save(field, { release_fields: [field] })}
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:underline disabled:opacity-60"
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-ink-600 hover:underline disabled:opacity-60"
                           >
                             {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Unlock className="h-3 w-3" />}
                             Release

@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
               <h1 className="font-display text-3xl font-bold text-[#1D5A6C] sm:text-4xl">
                 Privacy Policy
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-ink-500">
                 Last Updated: September 2026 | AbroadRoute · Dnyanal Educon Pvt.
                 Ltd.
               </p>
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
             <h2 className="font-display text-lg font-bold text-[#1D5A6C] pt-2">
               2. Data We Collect
             </h2>
-            <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
+            <ul className="list-disc pl-5 space-y-1.5 text-xs text-ink-600">
               <li>
                 <strong>Contact Information:</strong> Name, Email Address,
                 Indian Mobile Number (+91) verified via SMS OTP.

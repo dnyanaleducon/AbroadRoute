@@ -12,9 +12,9 @@ export default function BuyerDashboardRedirect() {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
-      <Loader2 className="h-8 w-8 animate-spin text-[#102C57]" />
-      <p className="mt-3 text-xs font-semibold text-slate-500">
+    <div className="min-h-screen bg-ink-50 flex flex-col items-center justify-center p-4">
+      <Loader2 className="h-8 w-8 animate-spin text-[#1D5A6C]" />
+      <p className="mt-3 text-xs font-semibold text-ink-500">
         Redirecting to B2B Consultant Workspace...
       </p>
     </div>

@@ -176,19 +176,19 @@ export default function ForgotPasswordPage() {
   const finished = method === "email" ? emailSent : resetDone;
 
   const errorAlert = error && (
-    <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-700 flex items-start gap-2">
-      <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+    <div className="mt-4 rounded-xl border border-copper-200 bg-copper-50 p-3 text-xs font-medium text-copper-700 flex items-start gap-2">
+      <AlertCircle className="h-4 w-4 text-copper-600 shrink-0 mt-0.5" />
       <span>{error}</span>
     </div>
   );
 
   const inputBox =
-    "relative rounded-lg border border-slate-200 bg-white transition focus-within:border-[#102C57] focus-within:ring-2 focus-within:ring-[#102C57]/10";
+    "relative rounded-lg border border-ink-200 bg-white transition focus-within:border-[#1D5A6C] focus-within:ring-2 focus-within:ring-[#1D5A6C]/10";
   const inputClass =
-    "w-full rounded-lg py-2.5 px-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none";
-  const labelClass = "block text-[11px] font-semibold text-slate-700 mb-1";
+    "w-full rounded-lg py-2.5 px-3 text-xs text-ink-800 placeholder-ink-400 focus:outline-none";
+  const labelClass = "block text-[11px] font-semibold text-ink-700 mb-1";
   const submitClass =
-    "w-full rounded-xl bg-[#102C57] py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#0c2242] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer";
+    "w-full rounded-xl bg-[#1D5A6C] py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#103B47] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer";
 
   return (
     <div className="min-h-screen bg-[#FDFCF7] flex flex-col justify-between selection:bg-[#D89A3E]/20">
@@ -198,7 +198,7 @@ export default function ForgotPasswordPage() {
           <BrandLogo variant="wordmark" theme="light" size="md" />
           <Link
             href="/login"
-            className="text-xs font-semibold text-slate-500 hover:text-[#1D5A6C] flex items-center gap-1 transition"
+            className="text-xs font-semibold text-ink-500 hover:text-[#1D5A6C] flex items-center gap-1 transition"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Sign In</span>
@@ -208,22 +208,22 @@ export default function ForgotPasswordPage() {
 
       {/* Main Card */}
       <main className="flex-1 flex items-center justify-center py-10 px-4 sm:px-6">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+        <div className="w-full max-w-md rounded-2xl border border-ink-200/80 bg-white p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
           {!finished ? (
             <>
               {/* Header */}
               <div className="text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 border border-orange-200/60 text-[#EA5C2B]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-copper-50 border border-copper-200/60 text-[#D89A3E]">
                   {method === "email" ? (
                     <Mail className="h-6 w-6" />
                   ) : (
                     <MessageCircle className="h-6 w-6" />
                   )}
                 </div>
-                <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
+                <h1 className="mt-3 text-2xl font-bold tracking-tight text-ink-900">
                   Forgot Password?
                 </h1>
-                <p className="mt-1.5 text-xs text-slate-500 leading-relaxed">
+                <p className="mt-1.5 text-xs text-ink-500 leading-relaxed">
                   {method === "email"
                     ? "Enter your registered account email and we'll send you instructions to reset your password."
                     : "Enter your registered WhatsApp number and we'll send you a code to set a new password."}
@@ -231,14 +231,14 @@ export default function ForgotPasswordPage() {
               </div>
 
               {/* Account type */}
-              <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 text-[11px] font-semibold">
+              <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-ink-100 p-1 text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => switchMethod("whatsapp")}
                   className={`rounded-lg py-2 transition cursor-pointer ${
                     method === "whatsapp"
-                      ? "bg-white text-[#102C57] shadow-xs"
-                      : "text-slate-500 hover:text-slate-700"
+                      ? "bg-white text-[#1D5A6C] shadow-xs"
+                      : "text-ink-500 hover:text-ink-700"
                   }`}
                 >
                   Student (WhatsApp)
@@ -248,8 +248,8 @@ export default function ForgotPasswordPage() {
                   onClick={() => switchMethod("email")}
                   className={`rounded-lg py-2 transition cursor-pointer ${
                     method === "email"
-                      ? "bg-white text-[#102C57] shadow-xs"
-                      : "text-slate-500 hover:text-slate-700"
+                      ? "bg-white text-[#1D5A6C] shadow-xs"
+                      : "text-ink-500 hover:text-ink-700"
                   }`}
                 >
                   Partner / Admin (Email)
@@ -301,7 +301,7 @@ export default function ForgotPasswordPage() {
                       Registered WhatsApp Number
                     </label>
                     <div className={`${inputBox} flex`}>
-                      <span className="flex items-center pl-3 pr-2 text-xs font-mono font-semibold text-slate-500 border-r border-slate-200">
+                      <span className="flex items-center pl-3 pr-2 text-xs font-mono font-semibold text-ink-500 border-r border-ink-200">
                         +91
                       </span>
                       <input
@@ -340,7 +340,7 @@ export default function ForgotPasswordPage() {
                 </form>
               ) : (
                 <form onSubmit={handleResetPassword} className="mt-5 space-y-4">
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                  <p className="text-[11px] text-ink-600 leading-relaxed">
                     If an account is registered to{" "}
                     <strong className="font-mono">+91 {codeSentTo}</strong>,
                     we&apos;ve sent a 6-digit code to it on WhatsApp. It expires
@@ -348,13 +348,13 @@ export default function ForgotPasswordPage() {
                     <button
                       type="button"
                       onClick={changeNumber}
-                      className="font-semibold text-[#EA5C2B] hover:underline cursor-pointer"
+                      className="font-semibold text-[#D89A3E] hover:underline cursor-pointer"
                     >
                       Change number
                     </button>
                   </p>
                   {devOtp && (
-                    <p className="text-[11px] font-mono text-amber-700">
+                    <p className="text-[11px] font-mono text-gold-700">
                       Test mode (WhatsApp not configured): your code is{" "}
                       <strong>{devOtp}</strong>
                     </p>
@@ -433,7 +433,7 @@ export default function ForgotPasswordPage() {
                     type="button"
                     onClick={() => handleSendCode()}
                     disabled={loading || codeCooldown > 0}
-                    className="w-full rounded-xl border border-slate-200 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition cursor-pointer"
+                    className="w-full rounded-xl border border-ink-200 py-2 text-xs font-bold text-ink-700 hover:bg-ink-50 disabled:opacity-50 transition cursor-pointer"
                   >
                     {codeCooldown > 0
                       ? `Resend code in ${codeCooldown}s`
@@ -445,21 +445,21 @@ export default function ForgotPasswordPage() {
           ) : method === "email" ? (
             /* Email sent */
             <div className="text-center py-2">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-600">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-sage-50 border border-sage-200/80 text-sage-600">
                 <CheckCircle2 className="h-7 w-7" />
               </div>
 
-              <h2 className="mt-4 text-xl font-black text-slate-900">
+              <h2 className="mt-4 text-xl font-black text-ink-900">
                 Reset Link Verified!
               </h2>
-              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">
                 If an account exists for this email, we&apos;ve sent a password
                 reset link to:
               </p>
-              <p className="mt-1 text-xs font-bold text-[#102C57] bg-slate-100 py-1.5 px-3 rounded-lg font-mono">
+              <p className="mt-1 text-xs font-bold text-[#1D5A6C] bg-ink-100 py-1.5 px-3 rounded-lg font-mono">
                 {email}
               </p>
-              <p className="mt-3 text-[11px] text-slate-500 leading-relaxed">
+              <p className="mt-3 text-[11px] text-ink-500 leading-relaxed">
                 Open the link in that email to choose a new password. It can
                 only be used once and expires after a short time. Check your
                 spam folder if you don&apos;t see it.
@@ -471,7 +471,7 @@ export default function ForgotPasswordPage() {
                 <button
                   onClick={handleEmailSubmit}
                   disabled={loading || emailCooldown > 0}
-                  className="w-full rounded-xl border border-slate-200 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition cursor-pointer"
+                  className="w-full rounded-xl border border-ink-200 py-2 text-xs font-bold text-ink-700 hover:bg-ink-50 disabled:opacity-50 transition cursor-pointer"
                 >
                   {emailCooldown > 0
                     ? `Resend in ${emailCooldown}s`
@@ -480,7 +480,7 @@ export default function ForgotPasswordPage() {
 
                 <Link
                   href="/login"
-                  className="w-full rounded-xl bg-slate-100 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition"
+                  className="w-full rounded-xl bg-ink-100 py-2 text-xs font-semibold text-ink-700 hover:bg-ink-200 transition"
                 >
                   Return to Sign In
                 </Link>
@@ -489,14 +489,14 @@ export default function ForgotPasswordPage() {
           ) : (
             /* WhatsApp reset done */
             <div className="text-center py-2">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-600">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-sage-50 border border-sage-200/80 text-sage-600">
                 <CheckCircle2 className="h-7 w-7" />
               </div>
 
-              <h2 className="mt-4 text-xl font-black text-slate-900">
+              <h2 className="mt-4 text-xl font-black text-ink-900">
                 Password Updated
               </h2>
-              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">
                 Your password has been changed. Sign in with your WhatsApp
                 number and new password.
               </p>
@@ -504,7 +504,7 @@ export default function ForgotPasswordPage() {
               <div className="mt-5">
                 <Link
                   href="/login"
-                  className="block w-full rounded-xl bg-[#102C57] py-2.5 text-xs font-bold text-white hover:bg-[#0c2242] transition"
+                  className="block w-full rounded-xl bg-[#1D5A6C] py-2.5 text-xs font-bold text-white hover:bg-[#103B47] transition"
                 >
                   Sign In →
                 </Link>
@@ -514,11 +514,11 @@ export default function ForgotPasswordPage() {
 
           {/* Footer Back Link */}
           {!finished && (
-            <div className="mt-6 text-center text-xs text-slate-500 border-t border-slate-100 pt-4">
+            <div className="mt-6 text-center text-xs text-ink-500 border-t border-ink-100 pt-4">
               <span>Remembered your password? </span>
               <Link
                 href="/login"
-                className="font-bold text-[#EA5C2B] hover:underline"
+                className="font-bold text-[#D89A3E] hover:underline"
               >
                 Sign in →
               </Link>
@@ -528,8 +528,8 @@ export default function ForgotPasswordPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200/80 bg-white py-3 text-center text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
-        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+      <footer className="border-t border-ink-200/80 bg-white py-3 text-center text-[11px] text-ink-400 flex items-center justify-center gap-1.5">
+        <ShieldCheck className="h-3.5 w-3.5 text-sage-600" />
         <span>
           Secured via Supabase Auth & DPDP Act 2023 End-to-End Encryption
         </span>

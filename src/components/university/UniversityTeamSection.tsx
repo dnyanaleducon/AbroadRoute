@@ -116,14 +116,14 @@ export function UniversityTeamSection({ onLeft }: Props) {
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs text-xs space-y-5">
-      <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50">
-          <Users className="h-4 w-4 text-[#EA5C2B]" />
+    <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs text-xs space-y-5">
+      <div className="flex items-center gap-2.5 border-b border-ink-100 pb-4">
+        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50">
+          <Users className="h-4 w-4 text-[#D89A3E]" />
         </div>
         <div>
-          <h3 className="text-sm font-black text-[#102C57]">Team</h3>
-          <p className="text-[11px] text-slate-500">
+          <h3 className="text-sm font-black text-[#1D5A6C]">Team</h3>
+          <p className="text-[11px] text-ink-500">
             People who can manage this portal. Team members can edit
             everything except the team; only the owner can invite or remove
             people.
@@ -132,18 +132,18 @@ export function UniversityTeamSection({ onLeft }: Props) {
       </div>
 
       {error && (
-        <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 font-semibold text-rose-700">
+        <p className="rounded-xl border border-copper-200 bg-copper-50 px-3 py-2 font-semibold text-copper-700">
           {error}
         </p>
       )}
       {message && (
-        <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 font-semibold text-emerald-800">
+        <p className="rounded-xl border border-sage-200 bg-sage-50 px-3 py-2 font-semibold text-sage-800">
           {message}
         </p>
       )}
 
       {loading ? (
-        <p className="flex items-center gap-2 text-slate-500">
+        <p className="flex items-center gap-2 text-ink-500">
           <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading team…
         </p>
       ) : team ? (
@@ -159,36 +159,36 @@ export function UniversityTeamSection({ onLeft }: Props) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="colleague@university.edu"
-                className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-slate-900 font-semibold focus:border-[#102C57] focus:outline-none"
+                className="flex-1 rounded-xl border border-ink-200 px-3 py-2 text-ink-900 font-semibold focus:border-[#1D5A6C] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={busy}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-[#102C57] px-4 py-2 font-bold text-white hover:bg-[#0c2242] disabled:opacity-50 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2 font-bold text-white hover:bg-[#103B47] disabled:opacity-50 cursor-pointer"
               >
                 {busy ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#EA5C2B]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D89A3E]" />
                 ) : (
-                  <UserPlus className="h-3.5 w-3.5 text-[#EA5C2B]" />
+                  <UserPlus className="h-3.5 w-3.5 text-[#D89A3E]" />
                 )}
                 Send Invite
               </button>
             </form>
           )}
           {team.isOwner && (
-            <p className="-mt-3 text-[11px] text-slate-400">
+            <p className="-mt-3 text-[11px] text-ink-400">
               They get an email and join once they sign in with that address
               and confirm it.
             </p>
           )}
 
-          <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200">
+          <ul className="divide-y divide-ink-100 rounded-2xl border border-ink-200">
             <li className="flex items-center justify-between gap-3 px-4 py-3">
-              <span className="flex items-center gap-2 font-semibold text-slate-900 break-all">
-                <Crown className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+              <span className="flex items-center gap-2 font-semibold text-ink-900 break-all">
+                <Crown className="h-3.5 w-3.5 shrink-0 text-gold-500" />
                 {team.ownerEmail ?? "Owner"}
               </span>
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+              <span className="rounded-full bg-gold-100 px-2 py-0.5 text-[10px] font-bold text-gold-800">
                 Owner
               </span>
             </li>
@@ -200,18 +200,18 @@ export function UniversityTeamSection({ onLeft }: Props) {
                   key={m.id}
                   className="flex items-center justify-between gap-3 px-4 py-3"
                 >
-                  <span className="font-semibold text-slate-900 break-all">
+                  <span className="font-semibold text-ink-900 break-all">
                     {m.email}
                     {isSelf && (
-                      <span className="ml-1 font-normal text-slate-400">(you)</span>
+                      <span className="ml-1 font-normal text-ink-400">(you)</span>
                     )}
                   </span>
                   <span className="flex items-center gap-2 shrink-0">
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                         m.status === "active"
-                          ? "bg-emerald-100 text-emerald-800"
-                          : "bg-slate-100 text-slate-600"
+                          ? "bg-sage-100 text-sage-800"
+                          : "bg-ink-100 text-ink-600"
                       }`}
                     >
                       {m.status === "active" ? "Member" : "Invited"}
@@ -220,7 +220,7 @@ export function UniversityTeamSection({ onLeft }: Props) {
                       <button
                         onClick={() => remove(m, isSelf)}
                         title={isSelf ? "Leave team" : "Remove"}
-                        className="flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-700 cursor-pointer"
+                        className="flex items-center gap-1 rounded-lg border border-ink-200 px-2 py-1 font-bold text-ink-600 hover:bg-copper-50 hover:text-copper-700 cursor-pointer"
                       >
                         <Trash2 className="h-3 w-3" />
                         {isSelf ? "Leave" : m.status === "invited" ? "Cancel" : "Remove"}
@@ -232,7 +232,7 @@ export function UniversityTeamSection({ onLeft }: Props) {
             })}
           </ul>
           {team.members.length === 0 && (
-            <p className="text-slate-500">No team members yet.</p>
+            <p className="text-ink-500">No team members yet.</p>
           )}
         </>
       ) : null}

@@ -19,9 +19,9 @@ import {
 } from "@/lib/universityCourses";
 
 const STATUS_STYLES: Record<CourseStatus, string> = {
-  pending: "bg-amber-100 text-amber-800",
-  approved: "bg-emerald-100 text-emerald-800",
-  rejected: "bg-rose-100 text-rose-700",
+  pending: "bg-gold-100 text-gold-800",
+  approved: "bg-sage-100 text-sage-800",
+  rejected: "bg-copper-100 text-copper-700",
 };
 
 const FILTERS: { value: CourseStatus | "all"; label: string }[] = [
@@ -127,8 +127,8 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
         <div
           className={`flex items-start justify-between gap-3 rounded-2xl border p-4 text-xs font-semibold ${
             statusMessage.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-700"
+              ? "border-sage-200 bg-sage-50 text-sage-800"
+              : "border-copper-200 bg-copper-50 text-copper-700"
           }`}
         >
           <div className="flex items-start gap-2">
@@ -141,24 +141,24 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
           </div>
           <button
             onClick={() => setStatusMessage(null)}
-            className="text-slate-400 hover:text-slate-600"
+            className="text-ink-400 hover:text-ink-600"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
       )}
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+      <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-100 pb-4 mb-5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50 text-amethyst-700">
               <BookOpen className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-ink-900">
                 Course Requests
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-ink-500">
                 Courses proposed by universities from their portal. A course
                 appears on the university&apos;s public profile only after you
                 approve it; edits by the university come back here for review.
@@ -167,7 +167,7 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
           </div>
           <button
             onClick={loadCourses}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-ink-200 px-4 py-2.5 text-xs font-bold text-ink-700 hover:bg-ink-50 cursor-pointer shrink-0"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -181,8 +181,8 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
               onClick={() => setFilter(f.value)}
               className={`rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                 filter === f.value
-                  ? "bg-[#102C57] text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-[#1D5A6C] text-white"
+                  : "bg-ink-100 text-ink-600 hover:bg-ink-200"
               }`}
             >
               {f.label} ({counts[f.value] ?? 0})
@@ -191,12 +191,12 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500">
+          <div className="flex items-center justify-center gap-2 py-12 text-xs text-ink-500">
             <Loader2 className="h-4 w-4 animate-spin" />
             Loading course requests…
           </div>
         ) : visible.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 py-12 text-center text-xs text-slate-500">
+          <div className="rounded-2xl border border-dashed border-ink-200 bg-ink-50 py-12 text-center text-xs text-ink-500">
             No {filter === "all" ? "" : `${FILTERS.find((f) => f.value === filter)?.label.toLowerCase()} `}
             course requests.
           </div>
@@ -205,12 +205,12 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
             {visible.map((c) => (
               <div
                 key={c.id}
-                className="rounded-2xl border border-slate-200 p-4 text-xs"
+                className="rounded-2xl border border-ink-200 p-4 text-xs"
               >
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-slate-900">
+                      <span className="text-sm font-bold text-ink-900">
                         {c.name}
                       </span>
                       <span
@@ -219,10 +219,10 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
                         {COURSE_STATUS_LABELS[c.status]}
                       </span>
                     </div>
-                    <p className="mt-0.5 font-semibold text-slate-700">
+                    <p className="mt-0.5 font-semibold text-ink-700">
                       {c.universityName ?? "Unknown university"}
                     </p>
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-ink-500">
                       {[
                         c.programName ?? "Other stream",
                         c.level,
@@ -240,7 +240,7 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
                         {c.disciplines.map((d) => (
                           <span
                             key={d}
-                            className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700"
+                            className="rounded-md bg-ink-100 px-2 py-0.5 text-[11px] font-semibold text-ink-700"
                           >
                             {d}
                           </span>
@@ -248,7 +248,7 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
                       </div>
                     )}
                     {c.description && (
-                      <p className="mt-2 whitespace-pre-line text-slate-600">
+                      <p className="mt-2 whitespace-pre-line text-ink-600">
                         {c.description}
                       </p>
                     )}
@@ -263,14 +263,14 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
                         setNotes((prev) => ({ ...prev, [c.id]: e.target.value }))
                       }
                       placeholder="Note to the university (required to reject)"
-                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-[#102C57] focus:outline-none"
+                      className="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none"
                     />
                     <div className="flex flex-wrap gap-2">
                       {c.status !== "approved" && (
                         <button
                           onClick={() => review(c, "approved")}
                           disabled={busyId === c.id}
-                          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 font-bold text-white hover:bg-emerald-700 disabled:opacity-50 cursor-pointer"
+                          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-sage-600 px-3 py-2 font-bold text-white hover:bg-sage-700 disabled:opacity-50 cursor-pointer"
                         >
                           {busyId === c.id ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -284,7 +284,7 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
                         <button
                           onClick={() => review(c, "rejected")}
                           disabled={busyId === c.id}
-                          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-50 cursor-pointer"
+                          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-copper-200 bg-copper-50 px-3 py-2 font-bold text-copper-700 hover:bg-copper-100 disabled:opacity-50 cursor-pointer"
                         >
                           <X className="h-3.5 w-3.5" />
                           {c.status === "approved" ? "Unpublish & Reject" : "Reject"}

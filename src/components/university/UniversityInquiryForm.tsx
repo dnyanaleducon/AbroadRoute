@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { LeadConsentCheckbox } from "@/components/ui/ConsentText";
+import { LEAD_NOTICE, newSubmissionId } from "@/lib/consent/notices";
 import { CheckCircle2, ArrowRight, Loader2 } from "lucide-react";
 
 interface UniversityInquiryFormProps {
@@ -24,6 +26,9 @@ export function UniversityInquiryForm({
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [consent, setConsent] = useState(false);
+  // One id per submission, kept across retries so the server never saves it twice
+  const submissionId = useRef("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,13 +39,22 @@ export function UniversityInquiryForm({
       return;
     }
 
+    if (!consent) {
+      setErrorMsg("Please accept the consent to continue.");
+      return;
+    }
+
     setLoading(true);
+    submissionId.current ||= newSubmissionId();
 
     try {
       const res = await fetch("/api/leads/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          consent,
+          submissionId: submissionId.current,
+          formSource: "university-inquiry",
           fullName: fullName.trim(),
           email: email.trim(),
           phone: phone.replace(/\D/g, ""),
@@ -54,6 +68,7 @@ export function UniversityInquiryForm({
       if (!res.ok) throw new Error(data.error || "Submission failed");
 
       setSubmitted(true);
+      submissionId.current = "";
     } catch (err: any) {
       setErrorMsg(err?.message || "Failed to submit request.");
     } finally {
@@ -63,11 +78,11 @@ export function UniversityInquiryForm({
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-emerald-300/80 bg-emerald-50/70 p-6 text-center shadow-md">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
-        <h3 className="mt-2 text-base font-serif font-bold text-[#103B47]">Eligibility Review Requested!</h3>
-        <p className="mt-1 text-xs text-slate-600">
-          Thank you, <strong className="text-slate-900">{fullName}</strong>. An admissions counselor for {universityName} will contact you via WhatsApp/Phone within 24 hours.
+      <div className="rounded-2xl border border-sage-300/80 bg-sage-50/70 p-6 text-center shadow-md">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-sage-600" />
+        <h3 className="mt-2 text-base font-display font-bold text-[#103B47]">Eligibility Review Requested!</h3>
+        <p className="mt-1 text-xs text-ink-600">
+          Thank you, <strong className="text-ink-900">{fullName}</strong>. An admissions counselor for {universityName} will contact you via WhatsApp/Phone within 24 hours.
         </p>
       </div>
     );
@@ -77,43 +92,43 @@ export function UniversityInquiryForm({
     <div className="rounded-2xl border border-[#D9CFB8]/80 bg-white p-6 shadow-sm sticky top-24">
       <div className="flex items-center gap-2 mb-1">
         <span className="h-2 w-2 rounded-full bg-[#D89A3E]" />
-        <h3 className="text-base font-serif font-bold text-[#103B47]">Free Admission Review</h3>
+        <h3 className="text-base font-display font-bold text-[#103B47]">Free Admission Review</h3>
       </div>
-      <p className="text-xs text-slate-500">Check your admission eligibility for {universityName}.</p>
+      <p className="text-xs text-ink-500">Check your admission eligibility for {universityName}.</p>
       
       {errorMsg && (
-        <div className="mt-3 rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs font-semibold text-rose-700">
+        <div className="mt-3 rounded-xl bg-copper-50 border border-copper-200 p-2.5 text-xs font-semibold text-copper-700">
           {errorMsg}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="mt-4 space-y-3.5 text-xs">
         <div>
-          <label className="block text-[11px] font-bold text-slate-700 mb-1">Full Name</label>
+          <label className="block text-[11px] font-bold text-ink-700 mb-1">Full Name</label>
           <input
             type="text"
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="e.g. Rahul Sharma"
-            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:border-[#103B47] focus:ring-1 focus:ring-[#103B47] focus:outline-none bg-[#FDFCF7]/50"
+            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3 py-2 text-xs sm:text-sm text-ink-800 focus:border-[#103B47] focus:ring-1 focus:ring-[#103B47] focus:outline-none bg-[#FDFCF7]/50"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-bold text-slate-700 mb-1">Email Address</label>
+          <label className="block text-[11px] font-bold text-ink-700 mb-1">Email Address</label>
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
-            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:border-[#103B47] focus:ring-1 focus:ring-[#103B47] focus:outline-none bg-[#FDFCF7]/50"
+            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3 py-2 text-xs sm:text-sm text-ink-800 focus:border-[#103B47] focus:ring-1 focus:ring-[#103B47] focus:outline-none bg-[#FDFCF7]/50"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-bold text-slate-700 mb-1">Mobile Number (+91)</label>
+          <label className="block text-[11px] font-bold text-ink-700 mb-1">Mobile Number (+91)</label>
           <input
             type="tel"
             required
@@ -121,17 +136,17 @@ export function UniversityInquiryForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="9876543210"
-            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:border-[#103B47] focus:ring-1 focus:ring-[#103B47] focus:outline-none bg-[#FDFCF7]/50 font-mono"
+            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3 py-2 text-xs sm:text-sm text-ink-800 focus:border-[#103B47] focus:ring-1 focus:ring-[#103B47] focus:outline-none bg-[#FDFCF7]/50 font-mono"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-bold text-slate-700 mb-1">Program</label>
+          <label className="block text-[11px] font-bold text-ink-700 mb-1">Program</label>
           <select
             required
             value={programTarget}
             onChange={(e) => setProgramTarget(e.target.value)}
-            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:border-[#103B47] focus:ring-1 focus:ring-[#103B47] focus:outline-none bg-[#FDFCF7]/50"
+            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3 py-2 text-xs sm:text-sm text-ink-800 focus:border-[#103B47] focus:ring-1 focus:ring-[#103B47] focus:outline-none bg-[#FDFCF7]/50"
           >
             {programs.length === 0 && <option value="">No programs listed</option>}
             {programs.map((p) => (
@@ -141,6 +156,12 @@ export function UniversityInquiryForm({
             ))}
           </select>
         </div>
+
+        <LeadConsentCheckbox
+          notice={LEAD_NOTICE}
+          checked={consent}
+          onChange={setConsent}
+        />
 
         <button
           type="submit"

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { LeadConsentCheckbox } from "@/components/ui/ConsentText";
+import { LEAD_NOTICE, newSubmissionId } from "@/lib/consent/notices";
 import { CheckCircle2, ArrowRight, Loader2, ShieldCheck } from "lucide-react";
 
 interface ProgramOption {
@@ -29,6 +31,9 @@ export function CountryInquiryForm({
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [consent, setConsent] = useState(false);
+  // One id per submission, kept across retries so the server never saves it twice
+  const submissionId = useRef("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,13 +47,22 @@ export function CountryInquiryForm({
       return;
     }
 
+    if (!consent) {
+      setErrorMsg("Please accept the consent to continue.");
+      return;
+    }
+
     setLoading(true);
+    submissionId.current ||= newSubmissionId();
 
     try {
       const res = await fetch("/api/leads/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          consent,
+          submissionId: submissionId.current,
+          formSource: "country-inquiry",
           fullName: fullName.trim(),
           email: email.trim(),
           phone: cleanPhone,
@@ -61,6 +75,7 @@ export function CountryInquiryForm({
       if (!res.ok) throw new Error(data.error || "Submission failed");
 
       setSubmitted(true);
+      submissionId.current = "";
     } catch (err: any) {
       setErrorMsg(err?.message || "Failed to submit guidance request.");
     } finally {
@@ -70,20 +85,19 @@ export function CountryInquiryForm({
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 text-center shadow-lg">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
+      <div className="rounded-2xl border border-sage-200 bg-sage-50/70 p-6 text-center shadow-lg">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-sage-600" />
         <h3 className="mt-2 text-sm font-bold text-[#103B47] font-display">
           Guidance Request Submitted!
         </h3>
-        <p className="mt-1 text-xs text-slate-600 leading-relaxed font-sans">
+        <p className="mt-1 text-xs text-ink-600 leading-relaxed font-sans">
           Thank you, <strong className="text-[#103B47]">{fullName}</strong>. An
           expert advisor for{" "}
           <strong className="text-[#1D5A6C]">{countryName}</strong> will contact
           you via WhatsApp/Phone within 24 hours.
         </p>
-        <div className="mt-4 rounded-xl bg-white p-3 border border-emerald-100 text-[11px] text-slate-500">
-          📍 Lead stored securely in marketplace. You can track your request in
-          your{" "}
+        <div className="mt-4 rounded-xl bg-white p-3 border border-sage-100 text-[11px] text-ink-500">
+          Your request is saved securely. You can track it in your{" "}
           <a
             href="/dashboard/student"
             className="font-bold text-[#D89A3E] underline"
@@ -104,12 +118,12 @@ export function CountryInquiryForm({
           Free {countryName} Counselling
         </h3>
       </div>
-      <p className="mt-1 text-xs text-slate-500 font-sans">
+      <p className="mt-1 text-xs text-ink-500 font-sans">
         Get personalized shortlist, tuition waivers, and visa guidance.
       </p>
 
       {errorMsg && (
-        <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-xs font-semibold text-rose-700">
+        <div className="mt-3 rounded-lg border border-copper-200 bg-copper-50 p-2.5 text-xs font-semibold text-copper-700">
           {errorMsg}
         </div>
       )}
@@ -125,7 +139,7 @@ export function CountryInquiryForm({
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your name"
-            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C]"
+            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3.5 py-2 text-xs text-ink-800 focus:outline-none focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C]"
           />
         </div>
 
@@ -139,7 +153,7 @@ export function CountryInquiryForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="student@example.com"
-            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C]"
+            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3.5 py-2 text-xs text-ink-800 focus:outline-none focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C]"
           />
         </div>
 
@@ -154,7 +168,7 @@ export function CountryInquiryForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="9876543210"
-            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C]"
+            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3.5 py-2 text-xs text-ink-800 focus:outline-none focus:border-[#1D5A6C] focus:ring-1 focus:ring-[#1D5A6C]"
           />
         </div>
 
@@ -165,7 +179,7 @@ export function CountryInquiryForm({
           <select
             value={targetProgram}
             onChange={(e) => setTargetProgram(e.target.value)}
-            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#1D5A6C] bg-white cursor-pointer"
+            className="w-full min-h-[44px] rounded-xl border border-[#D9CFB8] px-3.5 py-2 text-xs text-ink-800 focus:outline-none focus:border-[#1D5A6C] bg-white cursor-pointer"
           >
             {availablePrograms.map((p) => (
               <option key={p.id} value={p.slug}>
@@ -174,6 +188,12 @@ export function CountryInquiryForm({
             ))}
           </select>
         </div>
+
+        <LeadConsentCheckbox
+          notice={LEAD_NOTICE}
+          checked={consent}
+          onChange={setConsent}
+        />
 
         <button
           type="submit"
@@ -194,8 +214,8 @@ export function CountryInquiryForm({
         </button>
       </form>
 
-      <div className="mt-4 pt-4 border-t border-[#D9CFB8]/40 flex items-center justify-center gap-1 text-[10px] text-slate-400">
-        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+      <div className="mt-4 pt-4 border-t border-[#D9CFB8]/40 flex items-center justify-center gap-1 text-[10px] text-ink-400">
+        <ShieldCheck className="h-3.5 w-3.5 text-sage-600" />
         <span>Verified Advisors • No Spam Guarantee</span>
       </div>
     </div>

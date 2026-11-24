@@ -18,15 +18,15 @@ import type { ProfileScoreRow } from "@/app/api/admin/profile-scores/route";
 type LevelFilter = "all" | "Basic" | "Good" | "Complete";
 
 const LEVEL_STYLES: Record<string, string> = {
-  Basic: "bg-rose-100 text-rose-700",
-  Good: "bg-amber-100 text-amber-800",
-  Complete: "bg-emerald-100 text-emerald-800",
+  Basic: "bg-copper-100 text-copper-700",
+  Good: "bg-gold-100 text-gold-800",
+  Complete: "bg-sage-100 text-sage-800",
 };
 
 const BAR_COLORS: Record<string, string> = {
-  Basic: "bg-rose-500",
-  Good: "bg-amber-500",
-  Complete: "bg-emerald-600",
+  Basic: "bg-copper-500",
+  Good: "bg-gold-500",
+  Complete: "bg-sage-600",
 };
 
 // Ready-to-send nudge listing the university's biggest missing items
@@ -110,15 +110,15 @@ export function AdminProfileScoresTab() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+      <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-100 pb-4 mb-5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50 text-amethyst-700">
               <Gauge className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Profile Scores</h3>
-              <p className="text-[11px] text-slate-500">
+              <h3 className="text-sm font-bold text-ink-900">Profile Scores</h3>
+              <p className="text-[11px] text-ink-500">
                 Profile completeness of each university, scored exactly as
                 their portal shows it. Lowest first, so you know whom to
                 follow up with.
@@ -127,7 +127,7 @@ export function AdminProfileScoresTab() {
           </div>
           <button
             onClick={load}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-ink-200 px-4 py-2.5 text-xs font-bold text-ink-700 hover:bg-ink-50 cursor-pointer shrink-0"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -145,9 +145,9 @@ export function AdminProfileScoresTab() {
             { label: "Good", value: summary.Good },
             { label: "Basic", value: summary.Basic },
           ].map((t) => (
-            <div key={t.label} className="rounded-2xl border border-slate-100 bg-slate-50 p-4">
-              <p className="text-[11px] font-bold text-slate-500">{t.label}</p>
-              <p className="mt-1 text-2xl font-black text-[#102C57]">{t.value}</p>
+            <div key={t.label} className="rounded-2xl border border-ink-100 bg-ink-50 p-4">
+              <p className="text-[11px] font-bold text-ink-500">{t.label}</p>
+              <p className="mt-1 text-2xl font-black text-[#1D5A6C]">{t.value}</p>
             </div>
           ))}
         </div>
@@ -161,8 +161,8 @@ export function AdminProfileScoresTab() {
                 onClick={() => setLevel(l)}
                 className={`rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   level === l
-                    ? "bg-[#102C57] text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-[#1D5A6C] text-white"
+                    : "bg-ink-100 text-ink-600 hover:bg-ink-200"
                 }`}
               >
                 {l === "all" ? "All levels" : l}
@@ -170,40 +170,40 @@ export function AdminProfileScoresTab() {
             ))}
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs font-semibold text-ink-600 cursor-pointer">
               <input
                 type="checkbox"
                 checked={claimedOnly}
                 onChange={(e) => setClaimedOnly(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300"
+                className="h-4 w-4 rounded border-ink-300"
               />
               Claimed universities only
             </label>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search university, country, email"
                 aria-label="Search universities"
-                className="w-full rounded-xl border border-slate-200 py-2 pl-8 pr-3 text-xs text-slate-900 focus:border-[#102C57] focus:outline-none sm:w-64"
+                className="w-full rounded-xl border border-ink-200 py-2 pl-8 pr-3 text-xs text-ink-900 focus:border-[#1D5A6C] focus:outline-none sm:w-64"
               />
             </div>
           </div>
         </div>
 
         {error && (
-          <p className="mt-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+          <p className="mt-4 flex items-center gap-2 rounded-xl border border-copper-200 bg-copper-50 px-3 py-2 text-xs font-semibold text-copper-700">
             <AlertCircle className="h-4 w-4 shrink-0" />
             {error}
           </p>
         )}
 
         {/* Table */}
-        <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
+        <div className="mt-5 overflow-x-auto rounded-2xl border border-ink-200">
           <table className="w-full min-w-[860px] text-left text-xs">
-            <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <thead className="bg-ink-50 text-[11px] font-bold uppercase tracking-wider text-ink-500">
               <tr>
                 <th className="px-4 py-3">University</th>
                 <th className="px-4 py-3 w-48">Score</th>
@@ -213,17 +213,17 @@ export function AdminProfileScoresTab() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-ink-100">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-slate-500">
+                  <td colSpan={6} className="px-4 py-12 text-center text-ink-500">
                     <Loader2 className="mx-auto mb-2 h-4 w-4 animate-spin" />
                     Loading scores…
                   </td>
                 </tr>
               ) : visible.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-slate-500">
+                  <td colSpan={6} className="px-4 py-12 text-center text-ink-500">
                     No universities match.
                   </td>
                 </tr>
@@ -231,24 +231,24 @@ export function AdminProfileScoresTab() {
                 visible.map((r) => {
                   const mailto = reminderMailto(r);
                   return (
-                    <tr key={r.id} className="align-top hover:bg-slate-50/60">
+                    <tr key={r.id} className="align-top hover:bg-ink-50/60">
                       <td className="px-4 py-3">
-                        <div className="font-bold text-slate-900">{r.name}</div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="font-bold text-ink-900">{r.name}</div>
+                        <div className="text-[11px] text-ink-500">
                           {r.countryName ?? "No country"}
                           {r.claimedStatus !== "verified" && " · Not claimed"}
                         </div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
-                          <span className="w-10 font-black text-[#102C57]">{r.percent}%</span>
+                          <span className="w-10 font-black text-[#1D5A6C]">{r.percent}%</span>
                           <span
                             className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${LEVEL_STYLES[r.level]}`}
                           >
                             {r.level}
                           </span>
                         </div>
-                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink-100">
                           <div
                             className={`h-1.5 rounded-full ${BAR_COLORS[r.level]}`}
                             style={{ width: `${r.percent}%` }}
@@ -257,29 +257,29 @@ export function AdminProfileScoresTab() {
                       </td>
                       <td className="px-4 py-3">
                         {r.missingCount === 0 ? (
-                          <span className="font-semibold text-emerald-700">Nothing missing</span>
+                          <span className="font-semibold text-sage-700">Nothing missing</span>
                         ) : (
                           <>
-                            <ul className="space-y-0.5 text-slate-700">
+                            <ul className="space-y-0.5 text-ink-700">
                               {r.nextSteps.slice(0, 2).map((s) => (
                                 <li key={s.title}>
                                   {s.title}{" "}
-                                  <span className="font-bold text-[#B8451C]">+{s.points}%</span>
+                                  <span className="font-bold text-[#A67E2F]">+{s.points}%</span>
                                 </li>
                               ))}
                             </ul>
                             {r.missingCount > 2 && (
-                              <span className="text-[11px] text-slate-400">
+                              <span className="text-[11px] text-ink-400">
                                 and {r.missingCount - 2} more
                               </span>
                             )}
                           </>
                         )}
                       </td>
-                      <td className="px-4 py-3 break-all text-slate-600">
-                        {r.contactEmail ?? <span className="text-slate-400">No email on file</span>}
+                      <td className="px-4 py-3 break-all text-ink-600">
+                        {r.contactEmail ?? <span className="text-ink-400">No email on file</span>}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-slate-600">
+                      <td className="px-4 py-3 whitespace-nowrap text-ink-600">
                         {r.updatedAt ? new Date(r.updatedAt).toLocaleDateString() : "Never"}
                       </td>
                       <td className="px-4 py-3">
@@ -287,7 +287,7 @@ export function AdminProfileScoresTab() {
                           <Link
                             href={`/universities/${r.slug}`}
                             target="_blank"
-                            className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-bold text-slate-700 hover:bg-slate-50"
+                            className="flex items-center gap-1 rounded-lg border border-ink-200 px-2.5 py-1.5 font-bold text-ink-700 hover:bg-ink-50"
                           >
                             <ExternalLink className="h-3 w-3" />
                             Page
@@ -295,7 +295,7 @@ export function AdminProfileScoresTab() {
                           {mailto && r.missingCount > 0 && (
                             <a
                               href={mailto}
-                              className="flex items-center gap-1 rounded-lg bg-[#102C57] px-2.5 py-1.5 font-bold text-white hover:bg-[#0c2242]"
+                              className="flex items-center gap-1 rounded-lg bg-[#1D5A6C] px-2.5 py-1.5 font-bold text-white hover:bg-[#103B47]"
                             >
                               <Mail className="h-3 w-3" />
                               Email
@@ -310,7 +310,7 @@ export function AdminProfileScoresTab() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-[11px] text-slate-400">
+        <p className="mt-3 text-[11px] text-ink-400">
           Last edit is the last change to the university&apos;s main details;
           adding programs, scholarships or deadlines doesn&apos;t change it.
         </p>

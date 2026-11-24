@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Globe } from "lucide-react";
 
 interface CountryFlagProps {
   code?: string;
@@ -148,7 +149,7 @@ export function CountryFlag({
     lg: "h-[24px] w-[34px]",
   }[size];
 
-  const containerClasses = `inline-flex items-center justify-center shrink-0 overflow-hidden rounded-[3px] border border-slate-300/80 shadow-[0_1px_2px_rgba(0,0,0,0.1)] align-middle ${sizeClasses} ${className || ""}`;
+  const containerClasses = `inline-flex items-center justify-center shrink-0 overflow-hidden rounded-[3px] border border-ink-300/80 shadow-[0_1px_2px_rgba(0,0,0,0.1)] align-middle ${sizeClasses} ${className || ""}`;
 
   // Embedded SVG Flags for 100% offline & cross-platform rendering
   const renderSVG = () => {
@@ -412,8 +413,8 @@ export function CountryFlag({
         );
       default:
         return (
-          <span className="flex h-full w-full items-center justify-center bg-slate-100 text-[10px] font-bold text-slate-600">
-            {raw ? raw.toUpperCase() : "🌐"}
+          <span className="flex h-full w-full items-center justify-center bg-[#F5EFE0] text-[10px] font-bold text-[#1D5A6C]">
+            {raw ? raw.toUpperCase() : <Globe className="h-3/4 w-3/4" aria-hidden="true" />}
           </span>
         );
     }

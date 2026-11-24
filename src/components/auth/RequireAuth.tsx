@@ -25,7 +25,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   if (isLoading || !user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#FDFCF7]">
-        <p className="flex items-center gap-2 text-sm font-medium text-slate-500">
+        <p className="flex items-center gap-2 text-sm font-medium text-ink-500">
           <Loader2 className="h-4 w-4 animate-spin" />
           {isLoading ? "Checking your session…" : "Redirecting to sign in…"}
         </p>

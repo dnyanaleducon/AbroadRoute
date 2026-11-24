@@ -38,8 +38,8 @@ interface AdminDeadlinesTabProps {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-[#102C57] focus:outline-none focus:ring-1 focus:ring-[#102C57]";
-const labelClass = "block text-xs font-bold text-slate-700 mb-1";
+  "w-full rounded-xl border border-ink-200 px-3.5 py-2.5 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]";
+const labelClass = "block text-xs font-bold text-ink-700 mb-1";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -268,8 +268,8 @@ export function AdminDeadlinesTab({
         <div
           className={`flex items-start justify-between gap-3 rounded-2xl border p-4 text-xs font-semibold ${
             statusMessage.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-700"
+              ? "border-sage-200 bg-sage-50 text-sage-800"
+              : "border-copper-200 bg-copper-50 text-copper-700"
           }`}
         >
           <div className="flex items-start gap-2">
@@ -282,24 +282,24 @@ export function AdminDeadlinesTab({
           </div>
           <button
             onClick={() => setStatusMessage(null)}
-            className="text-slate-400 hover:text-slate-600"
+            className="text-ink-400 hover:text-ink-600"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
       )}
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+      <div className="rounded-3xl border border-ink-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-100 pb-4 mb-5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amethyst-50 text-amethyst-700">
               <CalendarClock className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-ink-900">
                 Application Deadlines
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-ink-500">
                 {university
                   ? `Application, scholarship and other deadlines at ${university.name}. They appear on your profile and the public Deadline Tracker as soon as you save them. Leave program empty for a deadline that applies to all programs.`
                   : "Shown on the public Deadline Tracker. Leave university or program empty for a country-wide or all-program deadline."}
@@ -308,7 +308,7 @@ export function AdminDeadlinesTab({
           </div>
           <button
             onClick={openAdd}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#102C57] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0c2244] cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] cursor-pointer shrink-0"
           >
             <Plus className="h-4 w-4" />
             Add Deadline
@@ -331,33 +331,33 @@ export function AdminDeadlinesTab({
               ))}
             </select>
           )}
-          <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs font-semibold text-ink-600 cursor-pointer">
             <input
               type="checkbox"
               checked={showPast}
               onChange={(e) => setShowPast(e.target.checked)}
-              className="h-3.5 w-3.5 accent-[#102C57]"
+              className="h-3.5 w-3.5 accent-[#1D5A6C]"
             />
             Show past deadlines
           </label>
-          <span className="text-[11px] text-slate-500 sm:ml-auto">
+          <span className="text-[11px] text-ink-500 sm:ml-auto">
             {visibleDeadlines.length} of {deadlines.length} deadlines
           </span>
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500">
+          <div className="flex items-center justify-center gap-2 py-12 text-xs text-ink-500">
             <Loader2 className="h-4 w-4 animate-spin" />
             Loading deadlines…
           </div>
         ) : visibleDeadlines.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 py-12 text-center text-xs text-slate-500">
+          <div className="rounded-2xl border border-dashed border-ink-200 bg-ink-50 py-12 text-center text-xs text-ink-500">
             No deadlines added yet{countryFilter ? " for this country" : ""}.
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-slate-200">
+          <div className="overflow-x-auto rounded-2xl border border-ink-200">
             <table className="w-full text-xs">
-              <thead className="bg-slate-50 text-slate-500">
+              <thead className="bg-ink-50 text-ink-500">
                 <tr>
                   <th className="px-3.5 py-2.5 text-left font-bold">
                     Deadline
@@ -372,17 +372,17 @@ export function AdminDeadlinesTab({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-ink-100">
                 {visibleDeadlines.map((d) => {
                   const days = daysUntil(d.deadlineDate);
                   return (
                     <tr key={d.id} className={d.isActive ? "" : "opacity-50"}>
                       <td className="px-3.5 py-3 whitespace-nowrap">
-                        <div className="font-bold text-slate-900">
+                        <div className="font-bold text-ink-900">
                           {formatDateOnly(d.deadlineDate)}
                         </div>
                         <div
-                          className={`text-[11px] ${days < 0 ? "text-slate-400" : days <= 30 ? "text-rose-600 font-semibold" : "text-slate-500"}`}
+                          className={`text-[11px] ${days < 0 ? "text-ink-400" : days <= 30 ? "text-copper-600 font-semibold" : "text-ink-500"}`}
                         >
                           {days < 0
                             ? "Closed"
@@ -394,26 +394,26 @@ export function AdminDeadlinesTab({
                         </div>
                       </td>
                       <td className="px-3.5 py-3">
-                        <div className="font-semibold text-slate-900">
+                        <div className="font-semibold text-ink-900">
                           {d.universityName ?? "All universities"}
                         </div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-[11px] text-ink-500">
                           {d.countryName ?? d.countryId} ·{" "}
                           {d.programName ?? "All programs"}
                         </div>
                       </td>
                       <td className="px-3.5 py-3 whitespace-nowrap">
-                        <div className="font-semibold text-slate-900">
+                        <div className="font-semibold text-ink-900">
                           {d.intakeTerm} {d.intakeYear}
                         </div>
                         {d.roundName && (
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-[11px] text-ink-500">
                             {d.roundName}
                           </div>
                         )}
                       </td>
                       <td className="px-3.5 py-3">
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                        <span className="rounded-md bg-ink-100 px-2 py-0.5 text-[10px] font-bold text-ink-700">
                           {deadlineTypeLabel(d.deadlineType)}
                         </span>
                       </td>
@@ -424,7 +424,7 @@ export function AdminDeadlinesTab({
                               href={d.sourceUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                              className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 hover:text-ink-700"
                               aria-label="Open source page"
                             >
                               <ExternalLink className="h-3.5 w-3.5" />
@@ -438,14 +438,14 @@ export function AdminDeadlinesTab({
                             <>
                               <button
                                 onClick={() => openEdit(d)}
-                                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#102C57] cursor-pointer"
+                                className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 hover:text-[#1D5A6C] cursor-pointer"
                                 aria-label="Edit deadline"
                               >
                                 <Pencil className="h-3.5 w-3.5" />
                               </button>
                               <button
                                 onClick={() => handleDelete(d)}
-                                className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                                className="rounded-lg p-1.5 text-ink-400 hover:bg-copper-50 hover:text-copper-600 cursor-pointer"
                                 aria-label="Delete deadline"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
@@ -471,22 +471,22 @@ export function AdminDeadlinesTab({
 
       {form && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/60 p-4"
           onClick={closeForm}
         >
           <form
             onSubmit={handleSave}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-ink-200 bg-white p-6 shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
-              <h3 className="text-sm font-bold text-slate-900">
+            <div className="flex items-center justify-between border-b border-ink-100 pb-4 mb-5">
+              <h3 className="text-sm font-bold text-ink-900">
                 {editingId ? "Edit Deadline" : "Add Deadline"}
               </h3>
               <button
                 type="button"
                 onClick={closeForm}
-                className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="text-ink-400 hover:text-ink-600 cursor-pointer"
                 aria-label="Close"
               >
                 <X className="h-4 w-4" />
@@ -499,7 +499,7 @@ export function AdminDeadlinesTab({
                 <>
                   <div>
                     <label className={labelClass}>
-                      Country <span className="text-rose-500">*</span>
+                      Country <span className="text-copper-500">*</span>
                     </label>
                     <select
                       required
@@ -562,7 +562,7 @@ export function AdminDeadlinesTab({
               </div>
               <div>
                 <label className={labelClass}>
-                  Deadline Type <span className="text-rose-500">*</span>
+                  Deadline Type <span className="text-copper-500">*</span>
                 </label>
                 <select
                   value={form.deadlineType}
@@ -583,7 +583,7 @@ export function AdminDeadlinesTab({
               </div>
               <div>
                 <label className={labelClass}>
-                  Intake Term <span className="text-rose-500">*</span>
+                  Intake Term <span className="text-copper-500">*</span>
                 </label>
                 <input
                   required
@@ -596,7 +596,7 @@ export function AdminDeadlinesTab({
               </div>
               <div>
                 <label className={labelClass}>
-                  Intake Year <span className="text-rose-500">*</span>
+                  Intake Year <span className="text-copper-500">*</span>
                 </label>
                 <input
                   required
@@ -642,7 +642,7 @@ export function AdminDeadlinesTab({
               </div>
               <div>
                 <label className={labelClass}>
-                  Deadline <span className="text-rose-500">*</span>
+                  Deadline <span className="text-copper-500">*</span>
                 </label>
                 <input
                   required
@@ -673,33 +673,33 @@ export function AdminDeadlinesTab({
                   className={inputClass}
                 />
               </div>
-              <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs font-semibold text-ink-700 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.isRolling}
                   onChange={(e) => updateForm("isRolling", e.target.checked)}
-                  className="h-3.5 w-3.5 accent-[#102C57]"
+                  className="h-3.5 w-3.5 accent-[#1D5A6C]"
                 />
                 Rolling admission (apply early)
               </label>
-              <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs font-semibold text-ink-700 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.isActive}
                   onChange={(e) => updateForm("isActive", e.target.checked)}
-                  className="h-3.5 w-3.5 accent-[#102C57]"
+                  className="h-3.5 w-3.5 accent-[#1D5A6C]"
                 />
                 Show on the public tracker
               </label>
               {!university && (
-                <label className="flex items-center gap-2 text-xs font-semibold text-rose-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-copper-700 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.adminLocked}
                     onChange={(e) =>
                       updateForm("adminLocked", e.target.checked)
                     }
-                    className="h-3.5 w-3.5 accent-rose-600"
+                    className="h-3.5 w-3.5 accent-copper-600"
                   />
                   Admin override: lock so the university can&apos;t edit or
                   delete this deadline
@@ -707,18 +707,18 @@ export function AdminDeadlinesTab({
               )}
             </div>
 
-            <div className="mt-6 flex items-center justify-end gap-2 border-t border-slate-100 pt-4">
+            <div className="mt-6 flex items-center justify-end gap-2 border-t border-ink-100 pt-4">
               <button
                 type="button"
                 onClick={closeForm}
-                className="rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                className="rounded-xl border border-ink-200 px-4 py-2.5 text-xs font-bold text-ink-600 hover:bg-ink-50 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="flex items-center gap-1.5 rounded-xl bg-[#102C57] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0c2244] disabled:opacity-60 cursor-pointer"
+                className="flex items-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] disabled:opacity-60 cursor-pointer"
               >
                 {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 {editingId ? "Save Changes" : "Add Deadline"}

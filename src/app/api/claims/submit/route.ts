@@ -4,6 +4,8 @@ import { checkClaimEmailDomain } from "@/lib/claims/domainCheck";
 import { verifyOtp, otpKey, MAX_ATTEMPTS } from "@/lib/claims/otpStore";
 import { getRequestUser, hasConfirmedEmail } from "@/lib/supabase/requestAuth";
 import { notify, sendClaimReceived } from "@/lib/email/sendEmail";
+import { UNIVERSITY_CLAIM_NOTICE } from "@/lib/consent/notices";
+import { consentMeta, recordConsent } from "@/lib/consent/server";
 
 const OTP_ERRORS: Record<string, string> = {
   missing:
@@ -44,6 +46,8 @@ export async function POST(request: Request) {
       designation,
       proofDocumentUrl,
       otp,
+      agreementSigned,
+      formSource,
     } = body;
 
     if (!officialEmail || !applicantName || !universityName) {
@@ -51,6 +55,18 @@ export async function POST(request: Request) {
         {
           error:
             "Applicant name, official email, and university name are required.",
+        },
+        { status: 400 },
+      );
+    }
+
+    // The authorised-representative declaration (UNIVERSITY_CLAIM_NOTICE) is required.
+    // Checked before the emailed code is used up.
+    if (agreementSigned !== true) {
+      return NextResponse.json(
+        {
+          error:
+            "Please confirm you are an authorized representative of this university.",
         },
         { status: 400 },
       );
@@ -107,6 +123,39 @@ export async function POST(request: Request) {
       .single();
     if (error || !data) {
       console.error("Claim insert failed:", error);
+      return NextResponse.json(
+        {
+          error:
+            "We couldn't save your claim. Please request a new code and try again.",
+        },
+        { status: 500 },
+      );
+    }
+
+    // Evidence of the declaration: who made it, for which university, when and from where.
+    // Without it the claim is withdrawn again rather than kept unrecorded.
+    try {
+      await recordConsent(
+        {
+          type: "university_claim",
+          id: data.id,
+          email: String(officialEmail),
+          actor: "university",
+          source: "university_claim",
+          formSource:
+            formSource === "claim-modal" ? "claim-modal" : "claim-page",
+          context: {
+            university_id: universityId ?? null,
+            university_name: String(universityName),
+            user_id: user.id,
+          },
+        },
+        [{ notice: UNIVERSITY_CLAIM_NOTICE, ticked: true }],
+        // The official email was just verified with the emailed code
+        consentMeta(request, "email_otp"),
+      );
+    } catch {
+      await supabaseAdmin.from("university_claims").delete().eq("id", data.id);
       return NextResponse.json(
         {
           error:

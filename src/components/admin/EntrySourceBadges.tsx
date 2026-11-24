@@ -20,19 +20,19 @@ export function EntrySourceBadges({
     <span className="inline-flex flex-wrap items-center gap-1">
       {source.enteredBy && (
         <span
-          className={`${badge} ${source.enteredBy === "admin" ? "border-indigo-200 bg-indigo-50 text-indigo-700" : "border-emerald-200 bg-emerald-50 text-emerald-700"}`}
+          className={`${badge} ${source.enteredBy === "admin" ? "border-amethyst-200 bg-amethyst-50 text-amethyst-700" : "border-sage-200 bg-sage-50 text-sage-700"}`}
         >
           Added by {who(source.enteredBy)}
         </span>
       )}
       {source.lastEditedBy && source.lastEditedBy !== source.enteredBy && (
-        <span className={`${badge} border-slate-200 bg-slate-50 text-slate-600`}>
+        <span className={`${badge} border-ink-200 bg-ink-50 text-ink-600`}>
           Edited by {who(source.lastEditedBy)}
         </span>
       )}
       {source.adminLocked && (
         <span
-          className={`${badge} inline-flex items-center gap-0.5 border-rose-200 bg-rose-50 text-rose-700`}
+          className={`${badge} inline-flex items-center gap-0.5 border-copper-200 bg-copper-50 text-copper-700`}
         >
           <Lock className="h-2.5 w-2.5" />
           {portal ? "Managed by AbroadRoute" : "Admin override"}

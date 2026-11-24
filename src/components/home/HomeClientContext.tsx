@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Bot, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
 
 import { AICounsellorDrawer } from "@/components/ai/AICounsellorDrawer";
@@ -97,7 +97,7 @@ export function HomeModalProvider({ children }: { children: ReactNode }) {
       {children}
 
       {/* Sticky Mobile CTA Bar - Hidden on /studio, /admin, /portal.
-          On mobile the Route AI button lives inside this bar instead of floating,
+          On mobile the Study Abroad AI Counsellor button lives inside this bar instead of floating,
           so it never covers page content. Body padding for this bar is in globals.css. */}
       {!isStudioOrAdmin && (
         <div className="mobile-cta-bar fixed bottom-0 left-0 right-0 z-30 flex items-center gap-2 border-t border-[#D9CFB8] bg-[#FDFCF7]/95 px-3 pt-3 backdrop-blur-md shadow-lg sm:hidden">
@@ -110,7 +110,7 @@ export function HomeModalProvider({ children }: { children: ReactNode }) {
           {!isDNDActive && (
             <button
               onClick={() => openAICounsellor()}
-              aria-label="Talk to Route AI counsellor"
+              aria-label="Talk to Study Abroad AI Counsellor"
               className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#103B47] to-[#1D5A6C] border border-[#7C6BAE]/40 text-[#D89A3E] font-bold shadow-md active:scale-95 cursor-pointer"
             >
               ✦
@@ -128,7 +128,7 @@ export function HomeModalProvider({ children }: { children: ReactNode }) {
         <div className="fixed bottom-[24px] right-[24px] z-40 hidden sm:block">
           <button
             onClick={() => openAICounsellor()}
-            aria-label="Talk to Route AI counsellor"
+            aria-label="Talk to Study Abroad AI Counsellor"
             className="group flex min-h-[44px] min-w-[44px] items-center gap-2.5 rounded-full bg-gradient-to-r from-[#103B47] to-[#1D5A6C] border border-[#7C6BAE]/40 p-2.5 sm:px-4 sm:py-2.5 text-white shadow-2xl transition-all duration-200 hover:scale-105 hover:border-[#D89A3E] active:scale-95 cursor-pointer"
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#7C6BAE]/25 text-[#D89A3E] font-bold text-sm shadow-inner">

@@ -252,7 +252,7 @@ function LoginForm() {
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F5EFE0] border border-[#D9CFB8] text-[#103B47]">
               <Compass className="h-6 w-6 text-[#D89A3E]" />
             </div>
-            <h1 className="mt-3 font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#103B47]">
+            <h1 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#103B47]">
               Sign In to Your Portal
             </h1>
             <p className="mt-1 text-xs text-[#6B6B6B]">
@@ -307,18 +307,18 @@ function LoginForm() {
             <span className="font-semibold text-[#103B47]">Logging into: </span>
             <strong className="text-[#103B47] font-mono">
               {activeRoleTab === "university"
-                ? "🏛️ University Partner Portal (/portal/university)"
+                ? "University Partner Portal (/portal/university)"
                 : activeRoleTab === "buyer"
-                  ? "🏢 B2B Consultant Lead Portal (/portal/buyer)"
+                  ? "B2B Consultant Lead Portal (/portal/buyer)"
                   : activeRoleTab === "admin"
-                    ? "🛡️ Admin Zone (/admin)"
-                    : "🎓 Student Dashboard (/dashboard/student)"}
+                    ? "Admin Zone (/admin)"
+                    : "Student Dashboard (/dashboard/student)"}
             </strong>
           </div>
 
           {/* Error notice */}
           {error && (
-            <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-xs font-medium text-rose-700">
+            <div className="mt-3 rounded-xl border border-copper-200 bg-copper-50 p-2.5 text-xs font-medium text-copper-700">
               {error}
             </div>
           )}
@@ -419,7 +419,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="min-h-[44px] mt-2 w-full rounded-xl bg-[#103B47] py-3 text-xs sm:text-sm font-bold text-white shadow-md transition hover:bg-[#0B2830] active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+              className="min-h-[44px] mt-2 w-full rounded-xl bg-[#103B47] py-3 text-xs sm:text-sm font-bold text-white shadow-md transition hover:bg-[#103B47] active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
             >
               <span>
                 {loading

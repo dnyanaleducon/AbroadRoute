@@ -7,13 +7,13 @@ import {
   HelpCircle,
   ShieldCheck,
   ArrowRight,
-  Sparkles,
   BookOpen,
   DollarSign,
   Calendar,
   Globe2,
   GraduationCap,
 } from "lucide-react";
+import { AIStar } from "@/components/ui/BrandSignatures";
 import { fetchTestPrepExams } from "@/lib/supabase/dataFetchers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -86,32 +86,32 @@ export default async function TestPrepHubPage() {
         <main className="flex-1 pb-16">
           {/* Breadcrumbs */}
           <div className="border-b border-[#D9CFB8]/60 bg-white/70 backdrop-blur-xs py-2.5">
-            <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-slate-500">
+            <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-ink-500">
               <Link href="/" className="hover:text-[#103B47] transition">
                 Home
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+              <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
               <span className="text-[#103B47] font-bold">Test Prep Hub</span>
             </div>
           </div>
 
           {/* Hero Section */}
-          <section className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#0E323D] to-[#0A242C] text-white py-14 sm:py-20">
+          <section className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#103B47] to-[#103B47] text-white py-14 sm:py-20">
             <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
-                <Sparkles className="h-4 w-4 text-[#D89A3E]" />
+                <AIStar className="h-4 w-4 text-[#D89A3E]" />
                 <span>Phase 1 Standardized Exam Intelligence (2026-2027)</span>
               </div>
 
               <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-medium text-white tracking-tight leading-tight">
                 Global Test Prep Hub{" "}
                 <br className="hidden sm:inline" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-[#D89A3E]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-ink-100 to-[#D89A3E]">
                   for Indian Students
                 </span>
               </h1>
 
-              <p className="mt-4 font-sans text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed font-normal">
+              <p className="mt-4 font-sans text-sm sm:text-base text-ink-200 max-w-3xl leading-relaxed font-normal">
                 Clear all admissions cutoffs with zero guesswork. Compare
                 official examination fees converted to INR, test durations,
                 scoring benchmarks{" "}
@@ -125,29 +125,29 @@ export default async function TestPrepHubPage() {
                   <p className="text-2xl font-black font-mono text-[#D89A3E]">
                     {withCount(exams.length, "Tests")}
                   </p>
-                  <p className="text-xs text-slate-300 font-sans">
+                  <p className="text-xs text-ink-300 font-sans">
                     English & Graduate
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-                  <p className="text-2xl font-black font-mono text-emerald-300">
+                  <p className="text-2xl font-black font-mono text-sage-300">
                     100% Free
                   </p>
-                  <p className="text-xs text-slate-300 font-sans">8-Week Roadmaps</p>
+                  <p className="text-xs text-ink-300 font-sans">8-Week Roadmaps</p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-                  <p className="text-2xl font-black font-mono text-amber-200">
+                  <p className="text-2xl font-black font-mono text-gold-200">
                     INR Fees
                   </p>
-                  <p className="text-xs text-slate-300 font-sans">
+                  <p className="text-xs text-ink-300 font-sans">
                     Live Converted Pricing
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-                  <p className="text-2xl font-black font-mono text-sky-200">
+                  <p className="text-2xl font-black font-mono text-peacock-200">
                     {withCount(stats.countries, "Nations")}
                   </p>
-                  <p className="text-xs text-slate-300 font-sans">Global Score Cutoffs</p>
+                  <p className="text-xs text-ink-300 font-sans">Global Score Cutoffs</p>
                 </div>
               </div>
             </div>
@@ -168,7 +168,7 @@ export default async function TestPrepHubPage() {
                 <h2 className="mt-1 text-2xl sm:text-3xl font-display font-medium text-[#103B47]">
                   Which Examination Should You Take?
                 </h2>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600">
+                <p className="mt-2 text-xs sm:text-sm text-ink-600">
                   Select your career goal below to determine your mandatory test
                   combinations:
                 </p>
@@ -182,17 +182,17 @@ export default async function TestPrepHubPage() {
                         <GraduationCap className="h-5 w-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900">
+                        <h3 className="text-sm font-bold text-ink-900">
                           MS in STEM / CS
                         </h3>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-ink-500">
                           USA, Germany, Canada
                         </p>
                       </div>
                     </div>
                     <div className="mt-4 space-y-2 text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-slate-800">
-                        <span className="text-slate-500">1. Aptitude:</span>
+                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-ink-800">
+                        <span className="text-ink-500">1. Aptitude:</span>
                         <Link
                           href="/test-prep/gre"
                           className="text-[#D89A3E] hover:underline font-bold"
@@ -200,8 +200,8 @@ export default async function TestPrepHubPage() {
                           {examLabel("gre")}
                         </Link>
                       </div>
-                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-slate-800">
-                        <span className="text-slate-500">2. Language:</span>
+                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-ink-800">
+                        <span className="text-ink-500">2. Language:</span>
                         <Link
                           href="/test-prep/ielts"
                           className="text-[#103B47] hover:underline font-bold"
@@ -220,17 +220,17 @@ export default async function TestPrepHubPage() {
                         <Award className="h-5 w-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900">
+                        <h3 className="text-sm font-bold text-ink-900">
                           Global MBA & Mgmt
                         </h3>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-ink-500">
                           USA, UK, France, Singapore
                         </p>
                       </div>
                     </div>
                     <div className="mt-4 space-y-2 text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-slate-800">
-                        <span className="text-slate-500">1. Business:</span>
+                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-ink-800">
+                        <span className="text-ink-500">1. Business:</span>
                         <Link
                           href="/test-prep/gmat"
                           className="text-[#D89A3E] hover:underline font-bold"
@@ -238,8 +238,8 @@ export default async function TestPrepHubPage() {
                           {examLabel("gmat")}
                         </Link>
                       </div>
-                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-slate-800">
-                        <span className="text-slate-500">2. Language:</span>
+                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-ink-800">
+                        <span className="text-ink-500">2. Language:</span>
                         <Link
                           href="/test-prep/toefl"
                           className="text-[#103B47] hover:underline font-bold"
@@ -258,17 +258,17 @@ export default async function TestPrepHubPage() {
                         <Globe2 className="h-5 w-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900">
+                        <h3 className="text-sm font-bold text-ink-900">
                           Fast-Track English
                         </h3>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-ink-500">
                           Australia & UK Visas
                         </p>
                       </div>
                     </div>
                     <div className="mt-4 space-y-2 text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-slate-800">
-                        <span className="text-slate-500">
+                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-ink-800">
+                        <span className="text-ink-500">
                           1. Computer Test:
                         </span>
                         <Link
@@ -278,9 +278,9 @@ export default async function TestPrepHubPage() {
                           {examLabel("pte")}
                         </Link>
                       </div>
-                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-slate-800">
-                        <span className="text-slate-500">2. Turnaround:</span>
-                        <span className="text-slate-900 font-bold font-mono">
+                      <div className="flex flex-wrap items-center justify-between gap-1 rounded-xl bg-white p-2.5 border border-[#D9CFB8]/60 font-semibold text-ink-800">
+                        <span className="text-ink-500">2. Turnaround:</span>
+                        <span className="text-ink-900 font-bold font-mono">
                           Within 48 Hours
                         </span>
                       </div>
@@ -292,26 +292,26 @@ export default async function TestPrepHubPage() {
                   <div>
                     <div className="flex items-center gap-3">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D89A3E]/15 text-[#D89A3E]">
-                        <Sparkles className="h-5 w-5" />
+                        <AIStar className="h-5 w-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900">
+                        <h3 className="text-sm font-bold text-ink-900">
                           Need Custom Advice?
                         </h3>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-ink-500">
                           AI Admissions Evaluation
                         </p>
                       </div>
                     </div>
-                    <p className="mt-3 text-xs text-slate-600 leading-relaxed">
+                    <p className="mt-3 text-xs text-ink-600 leading-relaxed">
                       Get personalized cutoff estimates and test recommendations
                       tailored to your profile.
                     </p>
                   </div>
                   <div className="mt-4">
                     <AICounsellorTriggerButton className="w-full min-h-[44px] rounded-xl bg-[#103B47] py-2.5 px-3 text-xs font-bold text-white shadow-2xs hover:bg-[#1D5A6C] transition flex items-center justify-center gap-1.5 cursor-pointer">
-                      <Sparkles className="h-3.5 w-3.5 text-[#D89A3E]" />
-                      <span>Ask AI Counsellor</span>
+                      <AIStar className="h-3.5 w-3.5 text-[#D89A3E]" />
+                      <span>Ask Study Abroad AI Counsellor</span>
                     </AICounsellorTriggerButton>
                   </div>
                 </div>
@@ -331,8 +331,8 @@ export default async function TestPrepHubPage() {
                     Master Test Comparison for Indian Applicants
                   </h2>
                 </div>
-                <LeadTriggerButton className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#D89A3E] px-5 py-2.5 text-xs font-sans font-semibold text-[#103B47] shadow-2xs hover:bg-[#c4872f] transition cursor-pointer active:scale-98">
-                  <span>Get Free Profile Evaluation</span>
+                <LeadTriggerButton className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#D89A3E] px-5 py-2.5 text-xs font-sans font-semibold text-[#103B47] shadow-2xs hover:bg-[#EBC783] transition cursor-pointer active:scale-98">
+                  <span>Get Free Counselling</span>
                   <ArrowRight className="h-4 w-4" />
                 </LeadTriggerButton>
               </div>
@@ -340,7 +340,7 @@ export default async function TestPrepHubPage() {
               <div className="mt-8 overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-[#D9CFB8]/70 bg-[#FDFCF7] text-slate-700">
+                    <tr className="border-b border-[#D9CFB8]/70 bg-[#FDFCF7] text-ink-700">
                       <th className="p-3.5 font-bold font-sans">Exam</th>
                       <th className="p-3.5 font-bold font-sans">Category</th>
                       <th className="p-3.5 font-bold font-sans">Fee (INR)</th>
@@ -372,12 +372,12 @@ export default async function TestPrepHubPage() {
                             {exam.category.split(" ")[0]}
                           </span>
                         </td>
-                        <td className="p-3.5 font-bold font-mono text-slate-900">
+                        <td className="p-3.5 font-bold font-mono text-ink-900">
                           {show(exam.feeINR)}
                         </td>
                         <td className="p-3.5 font-mono">{show(exam.duration)}</td>
                         <td className="p-3.5 font-mono">{show(exam.scoringScale)}</td>
-                        <td className="p-3.5 font-bold font-mono text-emerald-700">
+                        <td className="p-3.5 font-bold font-mono text-sage-700">
                           {show(exam.targetCutoffIndianStudents)}
                         </td>
                         <td className="p-3.5">
@@ -418,7 +418,7 @@ export default async function TestPrepHubPage() {
                     <div className="flex items-start gap-3">
                       <HelpCircle className="h-5 w-5 text-[#D89A3E] shrink-0 mt-0.5" />
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900 font-sans">
+                        <h3 className="text-sm font-bold text-ink-900 font-sans">
                           {faq.question}
                         </h3>
                         <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#3A3A3A] font-sans">
@@ -434,7 +434,7 @@ export default async function TestPrepHubPage() {
 
           {/* Bottom Lead Banner */}
           <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-16">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#103B47] to-[#0A242C] p-8 sm:p-12 text-white shadow-xl">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#103B47] to-[#103B47] p-8 sm:p-12 text-white shadow-xl">
               <div className="relative z-10 max-w-2xl">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold text-[#D89A3E] font-sans">
                   <CheckCircle2 className="h-3.5 w-3.5" />
@@ -443,17 +443,17 @@ export default async function TestPrepHubPage() {
                 <h2 className="mt-4 text-2xl sm:text-4xl font-display font-medium text-white">
                   Not Sure Which Test Scores Your Target University Needs?
                 </h2>
-                <p className="mt-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <p className="mt-3 text-xs sm:text-sm text-ink-200 leading-relaxed">
                   Connect with our certified admissions mentors. We will
                   evaluate your GPA, target country, program requirements, and
                   build your customized test prep timeline.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <LeadTriggerButton className="min-h-[44px] rounded-xl bg-[#D89A3E] px-6 py-3 text-xs sm:text-sm font-bold text-slate-950 shadow-md hover:bg-[#c4872f] transition cursor-pointer active:scale-98">
+                  <LeadTriggerButton className="min-h-[44px] rounded-xl bg-[#D89A3E] px-6 py-3 text-xs sm:text-sm font-bold text-ink-950 shadow-md hover:bg-[#EBC783] transition cursor-pointer active:scale-98">
                     Book Free 1-on-1 Profile Strategy
                   </LeadTriggerButton>
                   <AICounsellorTriggerButton className="min-h-[44px] rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-xs sm:text-sm font-bold text-white hover:bg-white/20 transition cursor-pointer">
-                    Ask AI Admissions Bot
+                    Ask Study Abroad AI Counsellor
                   </AICounsellorTriggerButton>
                 </div>
               </div>

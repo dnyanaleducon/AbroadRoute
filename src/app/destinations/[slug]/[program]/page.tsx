@@ -200,24 +200,24 @@ export default async function CountryProgramPage({ params }: Props) {
       <main className="flex-1 pb-16">
         {/* Breadcrumb Navigation */}
         <div className="border-b border-[#D9CFB8]/60 bg-[#FDFCF7] py-2.5">
-          <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-slate-500">
+          <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8 text-xs font-semibold text-ink-500">
             <Link href="/" className="hover:text-[#1D5A6C] transition">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
             <Link
               href={`/study-in-${country.slug}`}
               className="hover:text-[#1D5A6C] transition"
             >
               {country.name}
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-ink-400" />
             <span className="text-[#103B47] font-bold">{prog.name}</span>
           </div>
         </div>
 
         {/* Hero Conversion Header */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#154654] to-[#1D5A6C] text-white py-12 sm:py-16">
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#103B47] via-[#1D5A6C] to-[#1D5A6C] text-white py-12 sm:py-16">
           <div className="pointer-events-none absolute -top-24 left-1/2 -z-0 h-96 w-96 -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#D89A3E]/20 via-[#7C6BAE]/15 to-transparent blur-3xl" />
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold backdrop-blur-md shadow-inner">
@@ -229,7 +229,7 @@ export default async function CountryProgramPage({ params }: Props) {
 
             <h1 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#FDFCF7] leading-tight">
               {prog.name} in {country.name} for{" "}
-              <span className="text-[#D89A3E] italic font-serif">
+              <span className="text-[#D89A3E] italic font-display font-medium">
                 Indian Students
               </span>
             </h1>
@@ -243,7 +243,7 @@ export default async function CountryProgramPage({ params }: Props) {
             {/* Program Quick Specs */}
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 max-w-4xl">
               <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
-                <span className="text-[10px] uppercase font-bold text-slate-300 font-mono">
+                <span className="text-[10px] uppercase font-bold text-ink-300 font-mono">
                   Typical Duration
                 </span>
                 <span className="mt-1 block text-sm font-bold text-white font-mono">
@@ -251,7 +251,7 @@ export default async function CountryProgramPage({ params }: Props) {
                 </span>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
-                <span className="text-[10px] uppercase font-bold text-slate-300 font-mono">
+                <span className="text-[10px] uppercase font-bold text-ink-300 font-mono">
                   Est. Tuition
                 </span>
                 <span className="mt-1 block text-sm font-bold text-white font-mono">
@@ -259,7 +259,7 @@ export default async function CountryProgramPage({ params }: Props) {
                 </span>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
-                <span className="text-[10px] uppercase font-bold text-slate-300 font-mono">
+                <span className="text-[10px] uppercase font-bold text-ink-300 font-mono">
                   Post-Study Visa
                 </span>
                 <span className="mt-1 block text-sm font-bold text-[#D89A3E] font-mono">
@@ -279,7 +279,7 @@ export default async function CountryProgramPage({ params }: Props) {
                 <h2 className="text-xl font-display font-bold text-[#103B47]">
                   High-Demand Specializations
                 </h2>
-                <p className="mt-1 text-xs text-slate-500 font-sans">
+                <p className="mt-1 text-xs text-ink-500 font-sans">
                   Popular tracks Indian students pursue in {country.name}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -315,7 +315,7 @@ export default async function CountryProgramPage({ params }: Props) {
                               {show(uni.rankingGlobal, (v) => `QS #${v}`)}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-500 mt-1 font-sans">
+                          <p className="text-[11px] text-ink-500 mt-1 font-sans">
                             {[uni.city, country.name]
                               .filter(Boolean)
                               .join(", ")}{" "}
@@ -337,7 +337,7 @@ export default async function CountryProgramPage({ params }: Props) {
                       </div>
                     ))
                   ) : (
-                    <div className="rounded-xl bg-[#FDFCF7] border border-dashed border-[#D9CFB8] p-6 text-center text-xs text-slate-500">
+                    <div className="rounded-xl bg-[#FDFCF7] border border-dashed border-[#D9CFB8] p-6 text-center text-xs text-ink-500">
                       No universities in {country.name} are listed for{" "}
                       {prog.name} yet.
                     </div>
@@ -350,10 +350,10 @@ export default async function CountryProgramPage({ params }: Props) {
                 <h2 className="text-xl font-display font-bold text-[#103B47]">
                   Entry Requirements for Indian Students
                 </h2>
-                <p className="mt-1 text-[11px] text-slate-500">
+                <p className="mt-1 text-[11px] text-ink-500">
                   Range across the universities listed above.
                 </p>
-                <div className="mt-4 space-y-2.5 text-xs text-slate-600 font-sans">
+                <div className="mt-4 space-y-2.5 text-xs text-ink-600 font-sans">
                   {[
                     {
                       label: "Academic Background",
@@ -387,7 +387,7 @@ export default async function CountryProgramPage({ params }: Props) {
                     },
                   ].map((row) => (
                     <div key={row.label} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-sage-600 shrink-0 mt-0.5" />
                       <span>
                         <strong>{row.label}:</strong> {row.value}
                       </span>
