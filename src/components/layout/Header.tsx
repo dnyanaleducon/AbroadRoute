@@ -208,9 +208,9 @@ export function Header({
       ref={headerRef}
       className="sticky top-0 z-40 w-full border-b border-[#D9CFB8]/60 bg-[#FDFCF7]/95 backdrop-blur-md transition-all"
     >
-      <div className="mx-auto flex max-w-7xl h-[72px] items-center justify-between px-4 sm:px-6 lg:px-8 gap-4">
+      <div className="mx-auto flex max-w-7xl h-16 items-center justify-between px-4 sm:px-6 lg:px-8 gap-4">
         {/* Brand Logo */}
-        <div className="flex items-center gap-5 shrink-0">
+        <div className="flex items-center gap-3 shrink-0">
           <BrandLogo
             variant="wordmark"
             theme="light"
@@ -446,8 +446,14 @@ export function Header({
 
             {testPrepOpen && (
               <div className="absolute -left-20 top-full pt-2">
-                <div className="w-[520px] rounded-2xl border border-[#D9CFB8]/60 bg-white p-5 shadow-2xl ring-1 ring-ink-900/5">
-                  <div className="grid grid-cols-3 gap-4">
+                <div className="w-[460px] rounded-2xl border border-[#D9CFB8]/60 bg-white p-5 shadow-2xl ring-1 ring-ink-900/5">
+                  {/* One column per exam group, so removing a group leaves no gap */}
+                  <div
+                    className="grid gap-4"
+                    style={{
+                      gridTemplateColumns: `repeat(${TEST_PREP_MENU_GROUPS.length}, minmax(0, 1fr))`,
+                    }}
+                  >
                     {TEST_PREP_MENU_GROUPS.map((group) => {
                       const groupExams = testPrepExams.filter(
                         (e) => e.category === group.category,
@@ -882,7 +888,7 @@ export function Header({
             {/* Mobile Drawer Top Header */}
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#D9CFB8]/60 bg-[#FDFCF7]/98 px-4 py-3 backdrop-blur-md shadow-xs">
               <div
-                className="flex items-center gap-5"
+                className="flex items-center gap-3"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <BrandLogo

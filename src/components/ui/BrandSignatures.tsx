@@ -2,38 +2,32 @@ import React from "react";
 import Link from "next/link";
 
 /**
- * Brand Guidelines v5.1 §6 · Logo System
- * Only the six approved files may be shown. Never re-typeset the wordmark,
- * never invent a fourth lockup. Web exports live in /public/brand/web
- * (trimmed + resized from the masters in /public/brand).
+ * Site logo: the compass-a symbol beside the "AbroadRoute" wordmark set in
+ * type: "Abroad" in Fraunces semibold, "Route" in Instrument Serif italic
+ * (Saffron Gold). This typeset wordmark is a deliberate product choice and
+ * replaces the guideline's image wordmark on the site; keep its fonts.
+ * The symbol is the approved file, trimmed (/public/brand/web).
  *
- *  - symbol    → favicon-scale placements, < 60px (min 32px)
- *  - wordmark  → symbol + wordmark: header, nav, footer (min 120px wide)
- *  - full      → symbol + wordmark + tagline: hero / formal (min 220px wide)
+ *  - symbol    → the symbol alone
+ *  - wordmark  → symbol + typeset wordmark (header, footer, page bars)
+ *  - full      → same, with the "Study Abroad Simplified" tagline
  */
 interface BrandLogoProps {
   variant?: "wordmark" | "full" | "symbol";
   theme?: "light" | "dark";
   size?: "sm" | "md" | "lg" | "xl";
-  /** Shows the tagline lockup (same as variant="full"). */
+  /** Adds the tagline under the wordmark (same as variant="full"). */
   showTagline?: boolean;
   className?: string;
   href?: string | null;
 }
 
-// Rendered heights (px). Each keeps the variant at or above its minimum width.
-const HEIGHTS = {
-  symbol: { sm: 32, md: 36, lg: 44, xl: 56 }, // aspect 1.14
-  wordmark: { sm: 60, md: 60, lg: 72, xl: 88 }, // aspect 2.06 → ≥124px wide
-  full: { sm: 128, md: 144, lg: 176, xl: 220 }, // aspect 1.73 → ≥222px wide
-} as const;
-
-const ASPECT = { symbol: 1.14, wordmark: 2.06, full: 1.73 } as const;
-
-const ALT = {
-  symbol: "AbroadRoute",
-  wordmark: "AbroadRoute",
-  full: "AbroadRoute: Study Abroad Simplified",
+const ICON_SIZES = { sm: 28, md: 34, lg: 42, xl: 52 } as const;
+const TEXT_SIZES = {
+  sm: "text-base",
+  md: "text-lg",
+  lg: "text-xl",
+  xl: "text-2xl",
 } as const;
 
 export function BrandLogo({
@@ -44,36 +38,70 @@ export function BrandLogo({
   className = "",
   href = "/",
 }: BrandLogoProps) {
-  const lockup = showTagline ? "full" : variant;
-  const height = HEIGHTS[lockup][size] ?? HEIGHTS[lockup].md;
-  const width = Math.round(height * ASPECT[lockup]);
+  const isDark = theme === "dark";
+  const iconDim = ICON_SIZES[size] ?? ICON_SIZES.md;
+  const withTagline = showTagline || variant === "full";
 
-  const img = (
+  const symbol = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/brand/web/logo-${lockup}-${theme}.png`}
-      alt={ALT[lockup]}
-      width={width}
-      height={height}
-      className={`block shrink-0 select-none object-contain ${href ? "" : className}`}
-      style={{ height, width: "auto" }}
+      src={`/brand/web/logo-symbol-${theme}.png`}
+      alt={variant === "symbol" ? "AbroadRoute" : ""}
+      width={iconDim}
+      height={iconDim}
+      className="shrink-0 object-contain"
+      style={{ height: iconDim, width: "auto" }}
       draggable={false}
     />
   );
+
+  const content =
+    variant === "symbol" ? (
+      <span className={`inline-flex select-none items-center ${href ? "" : className}`}>
+        {symbol}
+      </span>
+    ) : (
+      <span
+        className={`inline-flex select-none items-center gap-3 ${href ? "" : className}`}
+      >
+        {symbol}
+        <span className="flex flex-col justify-center leading-none">
+          <span
+            className={`font-display font-semibold tracking-normal ${TEXT_SIZES[size] ?? TEXT_SIZES.md} ${
+              isDark ? "text-white" : "text-[#103B47]"
+            }`}
+          >
+            Abroad
+            <span className="font-serif font-normal italic text-[#D89A3E]">
+              Route
+            </span>
+          </span>
+          {withTagline && (
+            <span className="mt-1 flex items-center gap-1.5">
+              <span className="h-px w-2.5 bg-[#D89A3E]" />
+              <span className="font-sans text-[9px] font-bold uppercase tracking-[0.18em] text-[#D89A3E]">
+                Study Abroad Simplified
+              </span>
+              <span className="h-px w-2.5 bg-[#D89A3E]" />
+            </span>
+          )}
+        </span>
+      </span>
+    );
 
   if (href) {
     return (
       <Link
         href={href}
         aria-label="AbroadRoute home"
-        className={`inline-flex shrink-0 items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D89A3E] rounded ${className}`}
+        className={`group inline-flex shrink-0 items-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D89A3E] ${className}`}
       >
-        {img}
+        {content}
       </Link>
     );
   }
 
-  return img;
+  return content;
 }
 
 /**
