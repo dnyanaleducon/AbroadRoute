@@ -26,17 +26,15 @@ interface LeadModalProps {
 
 function safeJsonStringify(obj: Record<string, any>): string {
   try {
-    const clean: Record<string, string> = {};
+    // Strings and numbers as text, booleans kept as booleans (the API checks
+    // consent === true, so "true" would be refused); anything else is left out.
+    const clean: Record<string, string | boolean> = {};
     for (const k in obj) {
       const v = obj[k];
-      if (
-        typeof v === "string" ||
-        typeof v === "number" ||
-        typeof v === "boolean"
-      ) {
+      if (typeof v === "boolean") {
+        clean[k] = v;
+      } else if (typeof v === "string" || typeof v === "number") {
         clean[k] = String(v);
-      } else {
-        clean[k] = "";
       }
     }
     return JSON.stringify(clean);
