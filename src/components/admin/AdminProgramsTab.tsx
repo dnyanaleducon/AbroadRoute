@@ -9,12 +9,17 @@ import {
 import { AIStar } from "@/components/ui/BrandSignatures";
 import { Program } from "@/types";
 import { NotProvided, show } from "@/components/tools/NotProvided";
+import { ExcelImportExport } from "@/components/admin/ExcelImportExport";
+import { IMPORT_SPECS, toImportRefs } from "@/lib/excelImport/specs";
 
 interface AdminProgramsTabProps {
   programsList: Program[];
+  /** Re-reads the programs after an import */
+  onRefreshPrograms?: () => void;
 }
 
-export function AdminProgramsTab({ programsList }: AdminProgramsTabProps) {
+export function AdminProgramsTab({ programsList, onRefreshPrograms }: AdminProgramsTabProps) {
+  const importRefs = useMemo(() => toImportRefs({ programs: programsList }), [programsList]);
   const [searchQuery, setSearchQuery] = useState("");
   const [levelFilter, setLevelFilter] = useState<string>("all");
 
@@ -60,9 +65,16 @@ export function AdminProgramsTab({ programsList }: AdminProgramsTabProps) {
             </div>
           </div>
 
-          <span className="rounded-full bg-amethyst-50 px-3.5 py-1 text-xs font-bold text-amethyst-800 self-start sm:self-auto">
-            {programsList.length} Programs
-          </span>
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            <ExcelImportExport
+              spec={IMPORT_SPECS.programs}
+              refs={importRefs}
+              onImported={onRefreshPrograms}
+            />
+            <span className="rounded-full bg-amethyst-50 px-3.5 py-1 text-xs font-bold text-amethyst-800">
+              {programsList.length} Programs
+            </span>
+          </div>
         </div>
 
         {/* Filter & Search Bar */}

@@ -1,6 +1,8 @@
 "use client";
 
 import { EntrySourceBadges } from "@/components/admin/EntrySourceBadges";
+import { ExcelImportExport } from "@/components/admin/ExcelImportExport";
+import { IMPORT_SPECS, toImportRefs } from "@/lib/excelImport/specs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
@@ -393,6 +395,18 @@ export function AdminScholarshipsTab({
               </p>
             </div>
           </div>
+          <div className="flex flex-wrap items-center gap-2">
+          {!university && (
+            <ExcelImportExport
+              spec={IMPORT_SPECS.scholarships}
+              refs={toImportRefs({
+                countries: countriesList,
+                programs,
+                universities: universitiesList,
+              })}
+              onImported={fetchScholarships}
+            />
+          )}
           <button
             onClick={() => {
               setEditingId(null);
@@ -404,6 +418,7 @@ export function AdminScholarshipsTab({
             <Plus className="h-4 w-4" />
             Add Scholarship
           </button>
+          </div>
         </div>
 
         {loading ? (

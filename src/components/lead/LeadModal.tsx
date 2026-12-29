@@ -86,7 +86,19 @@ export function LeadModal({ isOpen, onClose, defaultCountry }: LeadModalProps) {
 
   useEffect(() => {
     fetchLiveCountries().then((c) => {
-      if (c && c.length > 0) setCountriesList(c);
+      if (c && c.length > 0) {
+        setCountriesList(c);
+        // A default given by name ("United Kingdom") becomes that country's slug; one we
+        // don't list is dropped rather than sent (leads.country_target must be a country id)
+        setCountryTarget((current) => {
+          if (!current) return current;
+          const key = current.trim().toLowerCase();
+          const match = c.find(
+            (country) => country.slug === key || country.name.toLowerCase() === key,
+          );
+          return match?.slug ?? "";
+        });
+      }
     });
     fetchLivePrograms().then((p) => {
       if (p && p.length > 0) setProgramsList(p);

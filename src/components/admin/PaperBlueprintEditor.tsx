@@ -19,12 +19,13 @@ import {
   QUESTION_TYPES,
   type QuestionType,
 } from "@/lib/studyMaterials/questionTypes";
-import type {
-  BlueprintDifficulty,
-  PaperBlueprintGroup,
-  PaperBlueprintItem,
-  QuestionPoolCount,
-  TestModuleSettings,
+import {
+  sameTopic,
+  type BlueprintDifficulty,
+  type PaperBlueprintGroup,
+  type PaperBlueprintItem,
+  type QuestionPoolCount,
+  type TestModuleSettings,
 } from "@/lib/testPrep/types";
 
 const inputClass =
@@ -64,7 +65,10 @@ function newGroup(questionType: QuestionType = "short_answer"): PaperBlueprintGr
 /** Checks a group's sub-questions against the approved questions available for its section/type. */
 function checkAvailability(group: PaperBlueprintGroup, pool: QuestionPoolCount[]) {
   const matching = pool.filter(
-    (p) => p.questionType === group.questionType && (!group.sectionId || p.sectionId === group.sectionId),
+    (p) =>
+      p.questionType === group.questionType &&
+      (!group.sectionId || p.sectionId === group.sectionId) &&
+      (!group.topic?.trim() || sameTopic(p.topic, group.topic)),
   );
   const available = (d: BlueprintDifficulty) =>
     matching.filter((p) => d === "any" || p.difficulty === d).reduce((sum, p) => sum + p.count, 0);
@@ -177,8 +181,8 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
             <div className="rounded-2xl border-2 border-dashed border-ink-200 p-8 text-center">
               <p className="text-xs font-bold text-ink-700">No paper format yet</p>
               <p className="mt-1 text-[11px] text-ink-500">
-                Without a format, the test picks {settings.questionsPerPaper} random questions. Add a question to
-                define the paper.
+                Without a format, students see &ldquo;Coming soon&rdquo; when they start the test. Add a question
+                to define the paper.
               </p>
             </div>
           )}
@@ -277,6 +281,16 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
                         </option>
                       ))}
                     </select>
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className={labelClass}>Question topic (optional)</label>
+                    <input
+                      type="text"
+                      value={group.topic ?? ""}
+                      onChange={(e) => updateGroup(group.id, { topic: e.target.value || null })}
+                      placeholder="e.g., Task 1 — only questions tagged with this topic; leave empty for any"
+                      className={inputClass}
+                    />
                   </div>
                   <div className="md:col-span-2">
                     <label className={labelClass}>Instructions (optional)</label>

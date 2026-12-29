@@ -23,6 +23,13 @@ const blueprintGroupSchema = z.object({
     .transform((v) => (v ? v : null)),
   sectionId: z.string().uuid().nullable(),
   questionType: z.enum(QUESTION_TYPES as [string, ...string[]]),
+  topic: z
+    .string()
+    .trim()
+    .max(120)
+    .nullable()
+    .optional()
+    .transform((v) => (v ? v : null)),
   items: z.array(blueprintItemSchema).min(1, "Every question needs at least one sub-question").max(100),
 });
 
@@ -42,7 +49,7 @@ const settingsSchema = z.object({
   blueprint: z.array(blueprintGroupSchema).max(30).default([]),
 });
 
-/** GET /api/admin/test-settings: settings for every exam with a question bank. */
+/** GET /api/admin/test-settings: settings for every exam in test_prep_exams. */
 export async function GET(req: Request) {
   const denied = await requireAdmin(req);
   if (denied) return denied;
@@ -81,14 +88,6 @@ export async function PUT(req: NextRequest) {
           { status: 400 },
         );
       }
-    } else if (input.questionsPerPaper > current.bankSize) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: `Only ${current.bankSize} questions are in this exam's bank.`,
-        },
-        { status: 400 },
-      );
     }
 
     const { error } = await saveTestSettings({

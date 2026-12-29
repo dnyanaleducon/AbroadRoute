@@ -8,6 +8,11 @@ import {
   sendCourseDecision,
   universityContactEmail,
 } from "@/lib/email/sendEmail";
+import {
+  notifyWhatsApp,
+  sendCourseDecisionWhatsApp,
+} from "@/lib/whatsapp/templates";
+import { universityAlertWhatsApp } from "@/lib/whatsapp/universityAlerts";
 
 export const dynamic = "force-dynamic";
 
@@ -89,6 +94,18 @@ export async function PATCH(request: Request, { params }: Params) {
           sendCourseDecision(
             contact.email,
             contact.universityName,
+            course.name,
+            course.status === "approved",
+            course.adminNote,
+          ),
+        );
+      }
+      const alert = await universityAlertWhatsApp(course.universityId);
+      if (alert) {
+        await notifyWhatsApp("Course decision WhatsApp", () =>
+          sendCourseDecisionWhatsApp(
+            alert.phone,
+            alert.universityName,
             course.name,
             course.status === "approved",
             course.adminNote,

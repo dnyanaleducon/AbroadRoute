@@ -287,19 +287,19 @@ export default async function Home() {
                     <TrendingUp className="h-6 w-6" />
                   </div>
                   <h3 className="mt-4 text-base font-black text-[#103B47] group-hover:text-[#D89A3E] transition">
-                    EMBA / Masters ROI Calculator
+                    EMBA ROI Calculator
                   </h3>
                   <p className="mt-2 text-xs text-ink-500 leading-relaxed">
-                    Model 5-year career payback timelines, pre- vs post-degree
-                    salary bumps, and tax-adjusted take-home earnings across
-                    Tier 1 countries.
+                    Compare gross salary paths with and without an Executive
+                    MBA under your own assumptions: month-by-month break-even
+                    and a 10-year net position, with research sources shown.
                   </p>
                 </div>
                 <Link
                   href="/roi-calculator"
                   className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#D89A3E] group-hover:translate-x-0.5 transition text-left"
                 >
-                  Model 5-Year ROI →
+                  Model 10-Year ROI →
                 </Link>
               </div>
 

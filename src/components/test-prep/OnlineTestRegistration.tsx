@@ -3,8 +3,9 @@
 import { FormEvent, useCallback, useRef, useState } from "react";
 import { LeadConsentCheckbox } from "@/components/ui/ConsentText";
 import { LEAD_NOTICE, newSubmissionId } from "@/lib/consent/notices";
-import { ArrowRight, CheckCircle2, Loader2, Mail, Phone, RotateCcw, User } from "lucide-react";
-import type { GeneratedPaper, TestResult } from "@/lib/testPrep/types";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Clock, Loader2, Mail, Phone, User } from "lucide-react";
+import type { GeneratedPaper, PaperResponse, TestResult } from "@/lib/testPrep/types";
 import { OnlineTestPaper, PaperAnswers } from "./OnlineTestPaper";
 import { OnlineTestResult } from "./OnlineTestResult";
 
@@ -13,10 +14,12 @@ export interface OnlineTestExam {
   name: string;
   shortName: string;
   fullName: string;
-  targetCountry?: string;
   sections: string[];
   durationMinutes: number;
-  questionCount: number;
+  /** Sub-questions in the paper format; null when no format is set. */
+  questionCount: number | null;
+  /** Total marks of the paper format; null when no format is set. */
+  totalMarks: number | null;
   instructions: string | null;
 }
 
@@ -30,7 +33,7 @@ interface Props {
   exam: OnlineTestExam;
 }
 
-type Stage = "register" | "generating" | "test" | "result";
+type Stage = "register" | "coming-soon" | "test" | "result";
 
 const PHONE_REGEX = /^[6-9]\d{9}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,26 +64,35 @@ export function OnlineTestRegistration({ exam }: Props) {
   // One id per registration, kept across retries so the server never saves it twice
   const submissionId = useRef("");
   const [paper, setPaper] = useState<GeneratedPaper | null>(null);
+  const [comingSoonMessage, setComingSoonMessage] = useState("");
   const [result, setResult] = useState<TestResult | null>(null);
 
-  const generatePaper = async () => {
-    setStage("generating");
-    setError(null);
-    try {
-      const res = await fetch("/api/test-prep/paper", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ examSlug: exam.slug }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Could not generate your paper. Please try again.");
-      }
-      setPaper(data as GeneratedPaper);
-      setStage("test");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not generate your paper. Please try again.");
+  /** Draws a paper from the exam's format; null when the test is coming soon. */
+  const drawPaper = async (): Promise<GeneratedPaper | null> => {
+    const res = await fetch("/api/test-prep/paper", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ examSlug: exam.slug }),
+    });
+    const data = (await res.json()) as PaperResponse & { error?: string };
+    if (!res.ok) {
+      throw new Error(data.error || "Could not prepare your paper. Please try again.");
     }
+    if ("comingSoon" in data) {
+      setComingSoonMessage(data.message);
+      setStage("coming-soon");
+      return null;
+    }
+    // Never open the test on a reply that isn't a complete paper
+    if (
+      typeof data.paperId !== "string" ||
+      !Array.isArray(data.groups) ||
+      !Array.isArray(data.questions) ||
+      data.questions.length === 0
+    ) {
+      throw new Error("Could not prepare your paper. Please refresh the page and try again.");
+    }
+    return data;
   };
 
   const submitTest = useCallback(
@@ -94,15 +106,18 @@ export function OnlineTestRegistration({ exam }: Props) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             examSlug: exam.slug,
+            paperId: paper.paperId,
             candidate: {
               fullName: candidate.fullName.trim(),
               phone: candidate.phone,
               email: candidate.email.trim(),
             },
-            answers: paper.questions.map((q) => ({
-              questionId: q.id,
-              selectedIndex: answers[q.id] ?? null,
-            })),
+            answers: paper.questions.map((q) => {
+              const answer = answers[q.id];
+              return typeof answer === "number"
+                ? { questionId: q.id, selectedIndex: answer }
+                : { questionId: q.id, text: answer ?? null };
+            }),
           }),
         });
         const data = await res.json();
@@ -135,8 +150,15 @@ export function OnlineTestRegistration({ exam }: Props) {
 
     setError(null);
     setSubmitting(true);
-    submissionId.current ||= newSubmissionId();
     try {
+      // Check the paper format and draw the paper first: if the test isn't ready, say
+      // "coming soon" instead of registering the student for a test that can't start.
+      // A paper drawn on an earlier try (when saving the details failed) is reused.
+      const drawn = paper ?? (await drawPaper());
+      if (!drawn) return;
+      setPaper(drawn);
+
+      submissionId.current ||= newSubmissionId();
       const res = await fetch("/api/leads/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -147,8 +169,8 @@ export function OnlineTestRegistration({ exam }: Props) {
           fullName: candidate.fullName.trim(),
           phone: candidate.phone,
           email: candidate.email.trim(),
-          countryTarget: exam.targetCountry,
-          programTarget: `${exam.shortName} Online Test`,
+          // The form asks no program or destination: record only the exam taken
+          testPrepExam: exam.slug,
         }),
       });
       const data = await res.json();
@@ -165,10 +187,11 @@ export function OnlineTestRegistration({ exam }: Props) {
         // Storage can be unavailable (private mode); the in-memory state is enough.
       }
 
-      setSubmitting(false);
-      await generatePaper();
+      setStage("test");
+      window.scrollTo({ top: 0 });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed. Please try again.");
+    } finally {
       setSubmitting(false);
     }
   };
@@ -195,37 +218,39 @@ export function OnlineTestRegistration({ exam }: Props) {
     );
   }
 
-  if (stage === "generating") {
+  if (stage === "coming-soon") {
     return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-[#D9CFB8]/80 bg-white p-8 text-center shadow-sm">
-        {error ? (
-          <>
-            <p role="alert" className="text-sm font-semibold text-copper-600">
-              {error}
-            </p>
-            <button
-              type="button"
-              onClick={generatePaper}
-              className="mt-4 min-h-[44px] rounded-xl bg-[#D89A3E] px-5 py-2 text-sm font-bold text-ink-950 inline-flex items-center gap-2"
-            >
-              <RotateCcw className="h-4 w-4" />
-              Try Again
-            </button>
-          </>
-        ) : (
-          <>
-            <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#D89A3E]" />
-            <h1 className="mt-4 font-display text-xl font-bold text-[#103B47]">
-              Generating your {exam.shortName} paper…
-            </h1>
-            <p className="mt-2 text-sm text-ink-500">
-              Thanks, {candidate.fullName.split(" ")[0]}. Your test will begin in a moment.
-            </p>
-          </>
-        )}
+      <div
+        role="status"
+        className="mx-auto max-w-xl rounded-3xl border border-[#D9CFB8]/80 bg-white p-8 text-center shadow-sm"
+      >
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#D89A3E]/15">
+          <Clock className="h-6 w-6 text-[#D89A3E]" />
+        </span>
+        <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-[#D89A3E]">
+          Coming Soon
+        </p>
+        <h1 className="mt-1 font-display text-xl font-bold text-[#103B47]">
+          {exam.shortName} Online Test
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-ink-500">{comingSoonMessage}</p>
+        <Link
+          href={`/test-prep/${exam.slug}`}
+          className="mt-6 inline-flex min-h-[44px] items-center rounded-xl bg-[#D89A3E] px-5 py-2 text-sm font-bold text-ink-950"
+        >
+          Back to {exam.shortName} Guide
+        </Link>
       </div>
     );
   }
+
+  const paperSummary = [
+    exam.questionCount !== null ? `${exam.questionCount} questions` : null,
+    exam.totalMarks !== null ? `${exam.totalMarks} marks` : null,
+    `${exam.durationMinutes} minutes`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <div className="mx-auto max-w-xl rounded-3xl border border-[#D9CFB8]/80 bg-white p-6 sm:p-8 shadow-sm">
@@ -236,8 +261,8 @@ export function OnlineTestRegistration({ exam }: Props) {
         {exam.name} Online Test
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-ink-500">
-        {exam.questionCount} questions · {exam.durationMinutes} minutes. Fill in
-        your details to start. Your paper is generated as soon as you submit.
+        {exam.questionCount !== null ? `${paperSummary}. ` : ""}Fill in your details to start.
+        Your paper is generated as soon as you submit.
       </p>
 
       {exam.instructions && (
@@ -344,7 +369,7 @@ export function OnlineTestRegistration({ exam }: Props) {
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              <span>Submitting…</span>
+              <span>Preparing your paper…</span>
             </>
           ) : (
             <>

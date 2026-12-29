@@ -6,7 +6,7 @@ import { ROICalculatorClient } from "@/components/tools/ROICalculatorClient";
 export const metadata: Metadata = {
   title: "Executive MBA (EMBA) ROI & Career Gain Calculator | AbroadRoute",
   description:
-    "Calculate your post-EMBA salary leap, break-even payback period in years, and 10-year cumulative career wealth gain across top international business schools.",
+    "Model illustrative Executive MBA scenarios: compare gross salary paths with and without an EMBA, see month-by-month break-even and a 10-year net position, with research sources and methodology shown.",
   alternates: {
     canonical: "/roi-calculator",
   },

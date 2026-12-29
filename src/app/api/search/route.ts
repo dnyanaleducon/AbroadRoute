@@ -141,9 +141,9 @@ const SITE_TOOLS = [
   },
   {
     id: "tool-roi-calculator",
-    title: "EMBA ROI & Payback Calculator",
+    title: "EMBA ROI & Break-Even Calculator",
     subtitle:
-      "Calculate payback years and 10-year career wealth gain for Executive MBA",
+      "Model illustrative Executive MBA scenarios: break-even and 10-year net position, with sources",
     badge: "ROI Calculator",
     url: "/roi-calculator",
     keywords: [

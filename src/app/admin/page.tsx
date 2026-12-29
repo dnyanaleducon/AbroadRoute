@@ -25,6 +25,7 @@ import {
   Award,
   FileText,
   Briefcase,
+  MapPin,
 } from "lucide-react";
 import { Country, University, Program } from "@/types";
 import { useAuth } from "@/lib/auth/AuthContext";
@@ -54,12 +55,15 @@ import { AdminTestModuleTab, type TestModuleSection } from "@/components/admin/A
 import { AdminCourseRequestsTab } from "@/components/admin/AdminCourseRequestsTab";
 import { AdminChangeRequestsTab } from "@/components/admin/AdminChangeRequestsTab";
 import { AdminProfileScoresTab } from "@/components/admin/AdminProfileScoresTab";
+import { AdminCitiesTab } from "@/components/admin/AdminCitiesTab";
+import { MasterExcelImport } from "@/components/admin/MasterExcelImport";
 
 type AdminTab =
   | "overview"
   | "claims"
   | "universities"
   | "countries"
+  | "cities"
   | "programs"
   | "course-requests"
   | "change-requests"
@@ -132,6 +136,7 @@ function AdminPortalContent() {
         "claims",
         "universities",
         "countries",
+        "cities",
         "programs",
         "course-requests",
         "change-requests",
@@ -444,6 +449,12 @@ function AdminPortalContent() {
       badgeColor: "bg-ink-100 text-ink-700",
     },
     {
+      id: "cities" as AdminTab,
+      label: "Cities",
+      icon: MapPin,
+      badge: null,
+    },
+    {
       id: "programs" as AdminTab,
       label: "Programs & Streams",
       icon: BookOpen,
@@ -573,6 +584,16 @@ function AdminPortalContent() {
               authorization, and catalog infrastructure.
             </p>
           </div>
+          <MasterExcelImport
+            countriesList={countriesList}
+            programsList={programsList}
+            universitiesList={universitiesList}
+            onImported={() => {
+              fetchLiveCountries().then((res) => setCountriesList(res));
+              fetchLiveUniversities().then((res) => setUniversitiesList(res));
+              fetchLivePrograms().then((res) => setProgramsList(res));
+            }}
+          />
         </div>
 
         {/* Navigation Tabs */}
@@ -639,6 +660,7 @@ function AdminPortalContent() {
             <AdminUniversitiesTab
               universitiesList={universitiesList}
               countriesList={countriesList}
+              programsList={programsList}
               onEditUniversity={(uni) => {
                 setSelectedUniToEdit(uni);
                 setIsEditModalOpen(true);
@@ -651,15 +673,31 @@ function AdminPortalContent() {
             <AdminCountriesTab
               countriesList={countriesList}
               universitiesList={universitiesList}
+              onRefreshCountries={() =>
+                fetchLiveCountries().then((res) => setCountriesList(res))
+              }
             />
           )}
 
+          {activeTab === "cities" && (
+            <AdminCitiesTab countriesList={countriesList} />
+          )}
+
           {activeTab === "programs" && (
-            <AdminProgramsTab programsList={programsList} />
+            <AdminProgramsTab
+              programsList={programsList}
+              onRefreshPrograms={() =>
+                fetchLivePrograms().then((res) => setProgramsList(res))
+              }
+            />
           )}
 
           {activeTab === "course-requests" && (
-            <AdminCourseRequestsTab onReviewed={refreshPendingCourses} />
+            <AdminCourseRequestsTab
+              onReviewed={refreshPendingCourses}
+              universitiesList={universitiesList}
+              programsList={programsList}
+            />
           )}
 
           {activeTab === "change-requests" && (

@@ -21,6 +21,10 @@ import {
   formatRateRange,
   lenderTypeLabel,
 } from "@/lib/loanLenders";
+import { ExcelImportExport } from "@/components/admin/ExcelImportExport";
+import { IMPORT_SPECS, toImportRefs } from "@/lib/excelImport/specs";
+
+const NO_REFS = toImportRefs({});
 
 const inputClass =
   "w-full rounded-xl border border-ink-200 px-3.5 py-2.5 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]";
@@ -265,16 +269,23 @@ export function AdminLoanLendersTab() {
               </p>
             </div>
           </div>
-          <button
-            onClick={() => {
-              setEditingId(null);
-              setForm(emptyForm());
-            }}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] cursor-pointer shrink-0"
-          >
-            <Plus className="h-4 w-4" />
-            Add Lender
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <ExcelImportExport
+              spec={IMPORT_SPECS.loanLenders}
+              refs={NO_REFS}
+              onImported={fetchLenders}
+            />
+            <button
+              onClick={() => {
+                setEditingId(null);
+                setForm(emptyForm());
+              }}
+              className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] cursor-pointer shrink-0"
+            >
+              <Plus className="h-4 w-4" />
+              Add Lender
+            </button>
+          </div>
         </div>
 
         {loading ? (

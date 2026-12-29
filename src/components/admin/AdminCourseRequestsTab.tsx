@@ -7,16 +7,50 @@ import {
   Check,
   CheckCircle2,
   Loader2,
+  Plus,
   RefreshCw,
   X,
 } from "lucide-react";
 import { getAuthHeaders } from "@/lib/supabase/client";
 import { formatCurrency } from "@/lib/utils";
 import {
+  COURSE_LEVELS,
   COURSE_STATUS_LABELS,
   type CourseStatus,
   type UniversityCourse,
 } from "@/lib/universityCourses";
+import type { Program, University } from "@/types";
+import { ExcelImportExport } from "@/components/admin/ExcelImportExport";
+import { IMPORT_SPECS, toImportRefs } from "@/lib/excelImport/specs";
+
+const inputClass =
+  "w-full rounded-xl border border-ink-200 px-3.5 py-2.5 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]";
+const labelClass = "block text-xs font-bold text-ink-700 mb-1";
+
+// Add-course form as typed; empty string = not set
+interface CourseForm {
+  universityId: string;
+  name: string;
+  programId: string;
+  level: string;
+  duration: string;
+  yearlyTuitionINR: string;
+  disciplines: string;
+  description: string;
+}
+
+const emptyCourseForm = (): CourseForm => ({
+  universityId: "",
+  name: "",
+  programId: "",
+  level: "",
+  duration: "",
+  yearlyTuitionINR: "",
+  disciplines: "",
+  description: "",
+});
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const STATUS_STYLES: Record<CourseStatus, string> = {
   pending: "bg-gold-100 text-gold-800",
@@ -34,9 +68,32 @@ const FILTERS: { value: CourseStatus | "all"; label: string }[] = [
 interface Props {
   /** Called after a review so the tab badge can refresh */
   onReviewed?: () => void;
+  /** For adding courses: the university and program pickers */
+  universitiesList?: University[];
+  programsList?: Program[];
 }
 
-export function AdminCourseRequestsTab({ onReviewed }: Props) {
+export function AdminCourseRequestsTab({
+  onReviewed,
+  universitiesList = [],
+  programsList = [],
+}: Props) {
+  const [addForm, setAddForm] = useState<CourseForm | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [addError, setAddError] = useState<string | null>(null);
+
+  // Catalog universities (database ids) for the picker, by name
+  const universityOptions = useMemo(
+    () =>
+      universitiesList
+        .filter((u) => UUID_RE.test(u.id))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [universitiesList],
+  );
+  const importRefs = useMemo(
+    () => toImportRefs({ programs: programsList, universities: universitiesList }),
+    [programsList, universitiesList],
+  );
   const [courses, setCourses] = useState<UniversityCourse[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<CourseStatus | "all">("pending");
@@ -121,6 +178,54 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
     }
   };
 
+  const updateAdd = <K extends keyof CourseForm>(key: K, value: CourseForm[K]) =>
+    setAddForm((prev) => (prev ? { ...prev, [key]: value } : prev));
+
+  const addCourse = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!addForm) return;
+    setAdding(true);
+    setAddError(null);
+    try {
+      const tuition = addForm.yearlyTuitionINR.trim();
+      const res = await fetch("/api/admin/course-requests", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(await getAuthHeaders()),
+        },
+        body: JSON.stringify({
+          universityId: addForm.universityId,
+          name: addForm.name,
+          programId: addForm.programId || null,
+          level: addForm.level || null,
+          duration: addForm.duration || null,
+          yearlyTuitionINR: tuition === "" ? null : Number(tuition),
+          disciplines: addForm.disciplines
+            .split(",")
+            .map((d) => d.trim())
+            .filter(Boolean),
+          description: addForm.description || null,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) {
+        setAddError(data.error);
+        return;
+      }
+      setCourses((prev) => [data.course, ...prev]);
+      setStatusMessage({
+        type: "success",
+        text: `"${data.course.name}" is now live on ${data.course.universityName ?? "the university"}'s profile.`,
+      });
+      setAddForm(null);
+    } catch {
+      setAddError("Failed to add course");
+    } finally {
+      setAdding(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {statusMessage && (
@@ -156,22 +261,40 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
             </div>
             <div>
               <h3 className="text-sm font-bold text-ink-900">
-                Course Requests
+                Courses & Requests
               </h3>
               <p className="text-[11px] text-ink-500">
-                Courses proposed by universities from their portal. A course
-                appears on the university&apos;s public profile only after you
-                approve it; edits by the university come back here for review.
+                Courses proposed by universities from their portal appear on
+                the public profile only after you approve them; their edits come
+                back here for review. Courses you add yourself go live straight
+                away.
               </p>
             </div>
           </div>
-          <button
-            onClick={loadCourses}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-ink-200 px-4 py-2.5 text-xs font-bold text-ink-700 hover:bg-ink-50 cursor-pointer shrink-0"
-          >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-            Refresh
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <ExcelImportExport
+              spec={IMPORT_SPECS.courses}
+              refs={importRefs}
+              onImported={loadCourses}
+            />
+            <button
+              onClick={loadCourses}
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-ink-200 px-4 py-2.5 text-xs font-bold text-ink-700 hover:bg-ink-50 cursor-pointer shrink-0"
+            >
+              <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+              Refresh
+            </button>
+            <button
+              onClick={() => {
+                setAddError(null);
+                setAddForm(emptyCourseForm());
+              }}
+              className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] cursor-pointer shrink-0"
+            >
+              <Plus className="h-4 w-4" />
+              Add Course
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-1.5 mb-4">
@@ -298,6 +421,163 @@ export function AdminCourseRequestsTab({ onReviewed }: Props) {
           </div>
         )}
       </div>
+
+      {addForm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/60 p-4"
+          onClick={() => !adding && setAddForm(null)}
+        >
+          <form
+            onSubmit={addCourse}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-ink-200 bg-white p-6 shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-ink-100 pb-4 mb-5">
+              <h3 className="text-sm font-bold text-ink-900">Add Course</h3>
+              <button
+                type="button"
+                onClick={() => setAddForm(null)}
+                className="text-ink-400 hover:text-ink-600 cursor-pointer"
+                aria-label="Close"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="sm:col-span-2">
+                <label className={labelClass}>
+                  University <span className="text-copper-500">*</span>
+                </label>
+                <select
+                  required
+                  value={addForm.universityId}
+                  onChange={(e) => updateAdd("universityId", e.target.value)}
+                  className={inputClass}
+                >
+                  <option value="">Select…</option>
+                  {universityOptions.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {u.name}
+                      {u.country ? ` (${u.country})` : ""}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelClass}>
+                  Course Name <span className="text-copper-500">*</span>
+                </label>
+                <input
+                  required
+                  maxLength={255}
+                  value={addForm.name}
+                  onChange={(e) => updateAdd("name", e.target.value)}
+                  placeholder="e.g. MSc Robotics"
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>Program Stream</label>
+                <select
+                  value={addForm.programId}
+                  onChange={(e) => updateAdd("programId", e.target.value)}
+                  className={inputClass}
+                >
+                  <option value="">Not in a listed stream</option>
+                  {programsList.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className={labelClass}>Level</label>
+                <select
+                  value={addForm.level}
+                  onChange={(e) => updateAdd("level", e.target.value)}
+                  className={inputClass}
+                >
+                  <option value="">Not stated</option>
+                  {COURSE_LEVELS.map((l) => (
+                    <option key={l} value={l}>
+                      {l}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className={labelClass}>Duration</label>
+                <input
+                  maxLength={32}
+                  value={addForm.duration}
+                  onChange={(e) => updateAdd("duration", e.target.value)}
+                  placeholder="e.g. 2 years"
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>Yearly Tuition (₹)</label>
+                <input
+                  type="number"
+                  min={0}
+                  step={1}
+                  value={addForm.yearlyTuitionINR}
+                  onChange={(e) => updateAdd("yearlyTuitionINR", e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelClass}>Disciplines</label>
+                <input
+                  value={addForm.disciplines}
+                  onChange={(e) => updateAdd("disciplines", e.target.value)}
+                  placeholder="Separate with commas, e.g. Robotics, Control Systems"
+                  className={inputClass}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelClass}>Description</label>
+                <textarea
+                  rows={3}
+                  maxLength={2000}
+                  value={addForm.description}
+                  onChange={(e) => updateAdd("description", e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            {addError && (
+              <p className="mt-4 flex items-center gap-2 rounded-xl bg-copper-50 p-3 text-xs font-semibold text-copper-700">
+                <AlertCircle className="h-4 w-4 shrink-0" /> {addError}
+              </p>
+            )}
+
+            <div className="mt-6 flex items-center justify-end gap-2 border-t border-ink-100 pt-4">
+              <p className="mr-auto text-[11px] text-ink-500">
+                Goes live on the university&apos;s profile straight away.
+              </p>
+              <button
+                type="button"
+                onClick={() => setAddForm(null)}
+                className="rounded-xl border border-ink-200 px-4 py-2.5 text-xs font-bold text-ink-600 hover:bg-ink-50 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={adding}
+                className="flex items-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] disabled:opacity-60 cursor-pointer"
+              >
+                {adding && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                Add Course
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

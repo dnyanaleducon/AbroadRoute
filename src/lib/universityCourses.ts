@@ -97,6 +97,11 @@ export const courseInputSchema = z.object({
 
 export type CourseInput = z.infer<typeof courseInputSchema>;
 
+/** Body of the admin add-course request: a course for any university */
+export const adminCourseInputSchema = courseInputSchema.extend({
+  universityId: z.string().uuid("Choose a university"),
+});
+
 export function toCourseRow(c: CourseInput) {
   return {
     name: c.name,

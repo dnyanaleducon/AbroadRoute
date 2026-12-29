@@ -12,6 +12,11 @@ import {
   sendChangeRequestDecision,
   universityContactEmail,
 } from "@/lib/email/sendEmail";
+import {
+  notifyWhatsApp,
+  sendChangeDecisionWhatsApp,
+} from "@/lib/whatsapp/templates";
+import { universityAlertWhatsApp } from "@/lib/whatsapp/universityAlerts";
 
 export const dynamic = "force-dynamic";
 
@@ -141,6 +146,17 @@ export async function PATCH(request: Request, { params }: Params) {
     if (contact) {
       await notify("Change request decision email", () =>
         sendChangeRequestDecision(contact.email, contact.universityName, {
+          field: changeRequest.field,
+          requestedValue: changeRequest.requestedValue,
+          approved: status === "approved",
+          adminNote,
+        }),
+      );
+    }
+    const alert = await universityAlertWhatsApp(changeRequest.universityId);
+    if (alert) {
+      await notifyWhatsApp("Change request decision WhatsApp", () =>
+        sendChangeDecisionWhatsApp(alert.phone, alert.universityName, {
           field: changeRequest.field,
           requestedValue: changeRequest.requestedValue,
           approved: status === "approved",

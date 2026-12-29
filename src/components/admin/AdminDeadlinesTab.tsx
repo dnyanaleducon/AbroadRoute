@@ -28,6 +28,8 @@ import {
   formatDateOnly,
 } from "@/lib/deadlines";
 import { AdminMilestonesSection } from "@/components/admin/AdminMilestonesSection";
+import { ExcelImportExport } from "@/components/admin/ExcelImportExport";
+import { IMPORT_SPECS, toImportRefs } from "@/lib/excelImport/specs";
 
 interface AdminDeadlinesTabProps {
   countriesList: Country[];
@@ -306,13 +308,26 @@ export function AdminDeadlinesTab({
               </p>
             </div>
           </div>
-          <button
-            onClick={openAdd}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] cursor-pointer shrink-0"
-          >
-            <Plus className="h-4 w-4" />
-            Add Deadline
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {!university && (
+              <ExcelImportExport
+                spec={IMPORT_SPECS.deadlines}
+                refs={toImportRefs({
+                  countries: countriesList,
+                  programs: programsList,
+                  universities: universitiesList,
+                })}
+                onImported={fetchDeadlines}
+              />
+            )}
+            <button
+              onClick={openAdd}
+              className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] cursor-pointer shrink-0"
+            >
+              <Plus className="h-4 w-4" />
+              Add Deadline
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-4">

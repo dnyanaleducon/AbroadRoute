@@ -15,15 +15,20 @@ import {
 import { Country, University } from "@/types";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { EditCountryModal } from "@/components/admin/EditCountryModal";
+import { ExcelImportExport } from "@/components/admin/ExcelImportExport";
+import { IMPORT_SPECS, toImportRefs } from "@/lib/excelImport/specs";
 
 interface AdminCountriesTabProps {
   countriesList: Country[];
   universitiesList: University[];
+  /** Re-reads the countries after an import */
+  onRefreshCountries?: () => void;
 }
 
 export function AdminCountriesTab({
   countriesList,
   universitiesList,
+  onRefreshCountries,
 }: AdminCountriesTabProps) {
   const [searchQuery, setSearchQuery] = useState("");
   // Local copy so edits show without reloading the admin page
@@ -81,9 +86,16 @@ export function AdminCountriesTab({
             </div>
           </div>
 
-          <span className="rounded-full bg-sage-50 px-3.5 py-1 text-xs font-bold text-sage-800 self-start sm:self-auto">
-            {countriesList.length} Destinations
-          </span>
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            <ExcelImportExport
+              spec={IMPORT_SPECS.countries}
+              refs={toImportRefs({ countries: countriesList })}
+              onImported={onRefreshCountries}
+            />
+            <span className="rounded-full bg-sage-50 px-3.5 py-1 text-xs font-bold text-sage-800">
+              {countriesList.length} Destinations
+            </span>
+          </div>
         </div>
 
         {/* Filter & Search Bar */}

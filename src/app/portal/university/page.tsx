@@ -45,6 +45,7 @@ import { UniversityCoursesSection } from "@/components/university/UniversityCour
 import { UniversityLivingCostsSection } from "@/components/university/UniversityLivingCostsSection";
 import { UniversityChangeRequestsSection } from "@/components/university/UniversityChangeRequestsSection";
 import { UniversityTeamSection } from "@/components/university/UniversityTeamSection";
+import { UniversityWhatsAppAlertsSection } from "@/components/university/UniversityWhatsAppAlertsSection";
 import { ProfileCompletenessCard } from "@/components/university/ProfileCompletenessCard";
 import { ProfileCompletenessStrip } from "@/components/university/ProfileCompletenessStrip";
 import { ProfileReminderModal } from "@/components/university/ProfileReminderModal";
@@ -2208,12 +2209,15 @@ export default function UniversityPortalPage() {
         )}
 
         {activeTab === "team" && university && (
-          <UniversityTeamSection
-            onLeft={() => {
-              setActiveTab("overview");
-              loadPortal();
-            }}
-          />
+          <div className="space-y-6">
+            <UniversityTeamSection
+              onLeft={() => {
+                setActiveTab("overview");
+                loadPortal();
+              }}
+            />
+            <UniversityWhatsAppAlertsSection />
+          </div>
         )}
 
         {activeTab === "upgrade" && (

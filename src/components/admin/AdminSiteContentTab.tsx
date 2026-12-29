@@ -18,6 +18,8 @@ import {
   type ContentTableConfig,
   type ContentTableKey,
 } from "@/lib/siteContentConfig";
+import { ExcelImportExport } from "@/components/admin/ExcelImportExport";
+import { getContentImportSpec, toImportRefs } from "@/lib/excelImport/specs";
 
 const inputClass =
   "w-full rounded-xl border border-ink-200 px-3.5 py-2.5 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]";
@@ -69,6 +71,11 @@ export function AdminSiteContentTab({
   const [form, setForm] = useState<FormValues>(() => emptyForm(config));
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+
+  const importRefs = useMemo(
+    () => toImportRefs({ countries: countriesList, programs: programsList }),
+    [countriesList, programsList],
+  );
 
   const countryName = useCallback(
     (id: string) => countriesList.find((c) => c.id === id)?.name ?? id,
@@ -290,7 +297,13 @@ export function AdminSiteContentTab({
             <h3 className="text-sm font-extrabold text-[#1D5A6C]">{config.title}</h3>
             <p className="text-[11px] text-ink-500">{config.description}</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <ExcelImportExport
+              key={tableKey}
+              spec={getContentImportSpec(tableKey)}
+              refs={importRefs}
+              onImported={load}
+            />
             {groups.length > 0 && (
               <select
                 value={groupFilter}

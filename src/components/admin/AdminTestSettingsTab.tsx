@@ -178,7 +178,7 @@ export function AdminTestSettingsTab() {
           </div>
         ) : (
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-            {items.map(({ examSlug, examName, bankSize, updatedAt }) => {
+            {items.map(({ examSlug, examName, updatedAt }) => {
               const draft = drafts[examSlug];
               if (!draft) return null;
               const dirty = isDirty(examSlug);
@@ -197,7 +197,7 @@ export function AdminTestSettingsTab() {
                     <div>
                       <p className="text-sm font-bold text-ink-900">{examName}</p>
                       <p className="text-[11px] text-ink-500">
-                        {approvedCount} approved Q&amp;A · {bankSize} in built-in bank ·{" "}
+                        {approvedCount} approved Q&amp;A usable online ·{" "}
                         {updatedAt ? `Saved ${new Date(updatedAt).toLocaleString()}` : "Using defaults"}
                       </p>
                     </div>
@@ -230,16 +230,14 @@ export function AdminTestSettingsTab() {
                     </div>
                     <div>
                       <label className={labelClass} htmlFor={`${examSlug}-questions`}>
-                        {draft.blueprint.length ? "Questions per paper (from format)" : `Questions per paper (max ${bankSize})`}
+                        Questions per paper (from format)
                       </label>
                       <input
                         id={`${examSlug}-questions`}
                         type="number"
-                        min={1}
-                        max={bankSize}
-                        value={draft.blueprint.length ? formatQuestions : draft.questionsPerPaper}
-                        disabled={draft.blueprint.length > 0}
-                        onChange={(e) => updateDraft(examSlug, { questionsPerPaper: Number(e.target.value) })}
+                        value={formatQuestions}
+                        disabled
+                        readOnly
                         className={`${inputClass} disabled:bg-ink-50 disabled:text-ink-500`}
                       />
                     </div>
@@ -251,7 +249,7 @@ export function AdminTestSettingsTab() {
                       <p className="text-[10px] text-ink-500">
                         {draft.blueprint.length
                           ? `${draft.blueprint.length} questions · ${formatQuestions} sub-questions · ${formatMarks} marks`
-                          : "Not set — random questions from the bank"}
+                          : "Not set — students see “Coming soon” when they start the test"}
                       </p>
                     </div>
                     <button

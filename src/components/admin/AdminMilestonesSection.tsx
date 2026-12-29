@@ -1,6 +1,8 @@
 "use client";
 
 import { EntrySourceBadges } from "@/components/admin/EntrySourceBadges";
+import { ExcelImportExport } from "@/components/admin/ExcelImportExport";
+import { IMPORT_SPECS, toImportRefs } from "@/lib/excelImport/specs";
 import { useCallback, useEffect, useState } from "react";
 import {
   AlertCircle,
@@ -241,16 +243,25 @@ export function AdminMilestonesSection({
             </p>
           </div>
         </div>
-        <button
-          onClick={() => {
-            setEditingId(null);
-            setForm(emptyForm());
-          }}
-          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] cursor-pointer shrink-0"
-        >
-          <Plus className="h-4 w-4" />
-          Add Milestone
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {!university && (
+            <ExcelImportExport
+              spec={IMPORT_SPECS.milestones}
+              refs={toImportRefs({ countries: countriesList })}
+              onImported={fetchMilestones}
+            />
+          )}
+          <button
+            onClick={() => {
+              setEditingId(null);
+              setForm(emptyForm());
+            }}
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D5A6C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#103B47] cursor-pointer shrink-0"
+          >
+            <Plus className="h-4 w-4" />
+            Add Milestone
+          </button>
+        </div>
       </div>
 
       {statusMessage && (

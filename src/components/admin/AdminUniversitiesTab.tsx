@@ -15,12 +15,16 @@ import {
   GraduationCap,
   CheckCircle2,
 } from "lucide-react";
-import { University, Country } from "@/types";
+import { University, Country, Program } from "@/types";
 import { CountryFlag } from "@/components/ui/CountryFlag";
+import { ExcelImportExport } from "@/components/admin/ExcelImportExport";
+import { IMPORT_SPECS, toImportRefs } from "@/lib/excelImport/specs";
 
 interface AdminUniversitiesTabProps {
   universitiesList: University[];
   countriesList: Country[];
+  /** For the streams sheet's program dropdown */
+  programsList?: Program[];
   onEditUniversity: (uni: University) => void;
   onRefreshUniversities?: () => Promise<void>;
 }
@@ -28,6 +32,7 @@ interface AdminUniversitiesTabProps {
 export function AdminUniversitiesTab({
   universitiesList,
   countriesList,
+  programsList = [],
   onEditUniversity,
   onRefreshUniversities,
 }: AdminUniversitiesTabProps) {
@@ -94,7 +99,25 @@ export function AdminUniversitiesTab({
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <ExcelImportExport
+              spec={IMPORT_SPECS.universities}
+              label="Profiles Excel"
+              refs={toImportRefs({
+                countries: countriesList,
+                universities: universitiesList,
+              })}
+              onImported={() => void onRefreshUniversities?.()}
+            />
+            <ExcelImportExport
+              spec={IMPORT_SPECS.universityStreams}
+              label="Streams Excel"
+              refs={toImportRefs({
+                programs: programsList,
+                universities: universitiesList,
+              })}
+              onImported={() => void onRefreshUniversities?.()}
+            />
             <button
               onClick={handleSyncUniversities}
               disabled={isSyncing}

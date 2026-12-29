@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { getTestPrepExamBySlug } from "@/lib/supabase/dataFetchers";
 import { OnlineTestRegistration } from "@/components/test-prep/OnlineTestRegistration";
-import { getTestSettings } from "@/lib/testPrep/settings";
+import { blueprintMarks, blueprintQuestionCount, getTestSettings } from "@/lib/testPrep/settings";
 
 // Rendered per request so admin changes in Test Module Settings apply immediately.
 export const dynamic = "force-dynamic";
@@ -61,10 +61,11 @@ export default async function OnlineTestPage({ params }: Props) {
               name: exam.name,
               shortName: exam.shortName,
               fullName: exam.fullName,
-              targetCountry: exam.targetCountries[0],
               sections: exam.sections.map((s) => s.name),
               durationMinutes: settings.durationMinutes,
-              questionCount: settings.questionsPerPaper,
+              // From the paper format; without one the test says "coming soon" on start
+              questionCount: settings.blueprint.length ? blueprintQuestionCount(settings.blueprint) : null,
+              totalMarks: settings.blueprint.length ? blueprintMarks(settings.blueprint) : null,
               instructions: settings.instructions,
             }}
           />

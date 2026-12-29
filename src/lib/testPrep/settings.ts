@@ -1,6 +1,6 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/server";
-import { QUESTION_BANK } from "./questionBank";
+import { BANK_QUESTION_SELECT, isUsableOnline, type BankQuestionRow } from "./answerKey";
 import type { PaperBlueprintGroup, QuestionPoolCount, TestModuleSettings } from "./types";
 
 interface SettingsRow {
@@ -23,9 +23,14 @@ interface ExamRow {
 
 const EXAM_SELECT = "id, slug, name, test_prep_sections(id, name, display_order)";
 
-function defaultsFor(exam: ExamRow): TestModuleSettings | null {
-  const bank = QUESTION_BANK[exam.slug];
-  if (!bank) return null;
+/**
+ * Starting values for an exam the admin has not saved settings for. Without a paper
+ * format the online test shows "coming soon", so these only prefill the admin form.
+ */
+const NEW_EXAM_DURATION_MINUTES = 30;
+const NEW_EXAM_QUESTIONS = 10;
+
+function defaultsFor(exam: ExamRow): TestModuleSettings {
   return {
     examSlug: exam.slug,
     examName: exam.name,
@@ -37,39 +42,51 @@ function defaultsFor(exam: ExamRow): TestModuleSettings | null {
     blueprint: [],
     questionPool: [],
     enabled: true,
-    durationMinutes: bank.durationMinutes,
-    questionsPerPaper: bank.questionsPerPaper,
+    durationMinutes: NEW_EXAM_DURATION_MINUTES,
+    questionsPerPaper: NEW_EXAM_QUESTIONS,
     showAnswerReview: true,
     instructions: null,
-    bankSize: bank.questions.length,
     updatedAt: null,
   };
 }
 
 function merge(defaults: TestModuleSettings, row?: SettingsRow): TestModuleSettings {
   if (!row) return defaults;
-  const blueprint = Array.isArray(row.paper_blueprint) ? row.paper_blueprint : [];
   return {
     ...defaults,
     enabled: row.enabled,
     durationMinutes: row.duration_minutes,
-    // Papers are still drawn from the built-in bank, so never promise more than it holds.
-    questionsPerPaper: Math.min(row.questions_per_paper, defaults.bankSize),
+    questionsPerPaper: row.questions_per_paper,
     showAnswerReview: row.show_answer_review,
     instructions: row.instructions,
-    blueprint,
+    blueprint: Array.isArray(row.paper_blueprint) ? row.paper_blueprint : [],
     updatedAt: row.updated_at,
   };
 }
 
-/** Approved Q&A-bank questions grouped by exam, then by section / type / difficulty. */
+/** Sub-questions in a paper format. */
+export function blueprintQuestionCount(blueprint: PaperBlueprintGroup[]): number {
+  return blueprint.reduce((sum, g) => sum + g.items.length, 0);
+}
+
+/** Total marks of a paper format. */
+export function blueprintMarks(blueprint: PaperBlueprintGroup[]): number {
+  const total = blueprint.reduce((sum, g) => sum + g.items.reduce((m, i) => m + i.marks, 0), 0);
+  return Math.round(total * 100) / 100;
+}
+
+/**
+ * Approved questions an online paper can use, grouped by exam, then by section / type /
+ * difficulty. A choice or fill-in-the-blank question without a usable answer key is left
+ * out, so the admin's availability check matches what a paper can actually draw.
+ */
 async function getQuestionPools(examIds: string[]): Promise<Map<string, QuestionPoolCount[]>> {
   const pools = new Map<string, QuestionPoolCount[]>();
   if (examIds.length === 0) return pools;
 
   const { data, error } = await supabaseAdmin
     .from("study_questions")
-    .select("exam_id, section_id, question_type, difficulty")
+    .select(`exam_id, ${BANK_QUESTION_SELECT}`)
     .eq("status", "approved")
     .in("exam_id", examIds);
   if (error) {
@@ -78,11 +95,14 @@ async function getQuestionPools(examIds: string[]): Promise<Map<string, Question
   }
 
   const counts = new Map<string, QuestionPoolCount & { examId: string }>();
-  for (const row of data ?? []) {
-    const key = [row.exam_id, row.section_id, row.question_type, row.difficulty].join("|");
+  for (const row of (data ?? []) as (BankQuestionRow & { exam_id: string })[]) {
+    if (!isUsableOnline(row)) continue;
+    const topic = row.topic?.trim() || null;
+    const key = [row.exam_id, row.section_id, topic?.toLowerCase(), row.question_type, row.difficulty].join("|");
     const entry = counts.get(key) ?? {
       examId: row.exam_id,
       sectionId: row.section_id,
+      topic,
       questionType: row.question_type,
       difficulty: row.difficulty,
       count: 0,
@@ -96,10 +116,8 @@ async function getQuestionPools(examIds: string[]): Promise<Map<string, Question
   return pools;
 }
 
-/** Settings for one exam, or null if the exam is not in test_prep_exams or has no question bank. */
+/** Settings for one exam, or null if the exam is not in test_prep_exams. */
 export async function getTestSettings(examSlug: string): Promise<TestModuleSettings | null> {
-  if (!QUESTION_BANK[examSlug]) return null;
-
   const [{ data: exam }, { data, error }] = await Promise.all([
     supabaseAdmin.from("test_prep_exams").select(EXAM_SELECT).eq("slug", examSlug).maybeSingle(),
     supabaseAdmin.from("test_module_settings").select("*").eq("exam_slug", examSlug).maybeSingle(),
@@ -107,12 +125,12 @@ export async function getTestSettings(examSlug: string): Promise<TestModuleSetti
   if (!exam) return null;
   if (error) console.warn("test_module_settings fetch error:", error.message);
 
-  const settings = merge(defaultsFor(exam as ExamRow)!, (data as SettingsRow | null) ?? undefined);
+  const settings = merge(defaultsFor(exam as ExamRow), (data as SettingsRow | null) ?? undefined);
   settings.questionPool = (await getQuestionPools([settings.examId])).get(settings.examId) ?? [];
   return settings;
 }
 
-/** Settings for every exam in test_prep_exams that has a question bank. */
+/** Settings for every exam in test_prep_exams. */
 export async function getAllTestSettings(): Promise<TestModuleSettings[]> {
   const [{ data, error }, { data: exams, error: examsError }] = await Promise.all([
     supabaseAdmin.from("test_module_settings").select("*"),
@@ -122,9 +140,7 @@ export async function getAllTestSettings(): Promise<TestModuleSettings[]> {
   if (examsError) console.warn("test_prep_exams fetch error:", examsError.message);
 
   const rows = new Map(((data as SettingsRow[] | null) ?? []).map((r) => [r.exam_slug, r]));
-  const settings = ((exams as ExamRow[] | null) ?? [])
-    .filter((e) => QUESTION_BANK[e.slug])
-    .map((e) => merge(defaultsFor(e)!, rows.get(e.slug)));
+  const settings = ((exams as ExamRow[] | null) ?? []).map((e) => merge(defaultsFor(e), rows.get(e.slug)));
 
   const pools = await getQuestionPools(settings.map((s) => s.examId));
   return settings.map((s) => ({ ...s, questionPool: pools.get(s.examId) ?? [] }));

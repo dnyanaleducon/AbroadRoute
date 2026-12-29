@@ -429,7 +429,7 @@ CREATE TABLE IF NOT EXISTS leads (
     phone VARCHAR(20) NOT NULL,
     is_phone_verified BOOLEAN DEFAULT FALSE,
     country_target VARCHAR(32) REFERENCES countries(id),
-    program_target program_category NOT NULL,
+    program_target program_category,  -- null when not given (0043: mock-test leads)
     highest_education VARCHAR(64),
     budget_range_inr VARCHAR(64),
     intake_year VARCHAR(16),
