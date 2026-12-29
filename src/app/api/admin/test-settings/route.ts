@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getAllTestSettings, getTestSettings, saveTestSettings } from "@/lib/testPrep/settings";
+import { formatSize } from "@/lib/testPrep/scopes";
+import { isPassageGroup } from "@/lib/testPrep/types";
 import { DIFFICULTIES, QUESTION_TYPES } from "@/lib/studyMaterials/questionTypes";
 import { requireAdmin } from "@/lib/supabase/requestAuth";
 
@@ -13,6 +15,7 @@ const blueprintItemSchema = z.object({
 
 const blueprintGroupSchema = z.object({
   id: z.string().min(1).max(64),
+  kind: z.enum(["questions", "passage"]).default("questions"),
   title: z.string().trim().min(1, "Every question needs a title").max(200),
   instructions: z
     .string()
@@ -37,6 +40,13 @@ const settingsSchema = z.object({
   examSlug: z.string().min(1),
   enabled: z.boolean(),
   durationMinutes: z.number().int().min(1, "Duration must be at least 1 minute").max(300),
+  // Section id -> minutes for that section's own test
+  sectionDurations: z
+    .record(
+      z.string().uuid(),
+      z.number().int("Section time must be whole minutes").min(1, "Section time must be at least 1 minute").max(300),
+    )
+    .default({}),
   questionsPerPaper: z.number().int().min(1, "At least 1 question is required").max(MAX_PAPER_QUESTIONS),
   showAnswerReview: z.boolean(),
   instructions: z
@@ -71,11 +81,26 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json({ success: false, error: "Unknown exam" }, { status: 404 });
     }
 
+    const sectionIds = new Set(current.sections.map((s) => s.id));
+    if (Object.keys(input.sectionDurations).some((id) => !sectionIds.has(id))) {
+      return NextResponse.json(
+        { success: false, error: "A time limit is set for a section that does not belong to this exam." },
+        { status: 400 },
+      );
+    }
+
     const blueprint = input.blueprint as typeof current.blueprint;
-    const blueprintQuestions = blueprint.reduce((sum, g) => sum + g.items.length, 0);
+    // Passages count with the length of the shortest passage that fits them
+    const blueprintQuestions = formatSize(blueprint, current.passagePool).questionCount;
+
+    if (blueprint.some((g) => isPassageGroup(g) && g.items.length !== 1)) {
+      return NextResponse.json(
+        { success: false, error: "A reading passage slot has exactly one difficulty and mark setting." },
+        { status: 400 },
+      );
+    }
 
     if (blueprint.length > 0) {
-      const sectionIds = new Set(current.sections.map((s) => s.id));
       if (blueprint.some((g) => g.sectionId && !sectionIds.has(g.sectionId))) {
         return NextResponse.json(
           { success: false, error: "A question uses a section that does not belong to this exam." },
@@ -95,7 +120,7 @@ export async function PUT(req: NextRequest) {
       instructions: input.instructions ?? null,
       blueprint,
       // With a blueprint, the paper size is the number of sub-questions it defines.
-      questionsPerPaper: blueprint.length > 0 ? blueprintQuestions : input.questionsPerPaper,
+      questionsPerPaper: blueprint.length > 0 ? Math.max(1, blueprintQuestions) : input.questionsPerPaper,
     });
     if (error) {
       return NextResponse.json({ success: false, error }, { status: 500 });

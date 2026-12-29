@@ -12,7 +12,8 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import type { PaperBlueprintGroup, TestModuleSettings } from "@/lib/testPrep/types";
+import { FULL_TEST, type PaperBlueprintGroup, type TestModuleSettings } from "@/lib/testPrep/types";
+import { formatSize, scopeGroups, testScopes } from "@/lib/testPrep/scopes";
 import { PaperBlueprintEditor } from "@/components/admin/PaperBlueprintEditor";
 import { adminFetch } from "@/lib/adminFetch";
 
@@ -86,6 +87,7 @@ export function AdminTestSettingsTab() {
     return (
       saved.enabled !== draft.enabled ||
       saved.durationMinutes !== draft.durationMinutes ||
+      JSON.stringify(saved.sectionDurations) !== JSON.stringify(draft.sectionDurations) ||
       saved.questionsPerPaper !== draft.questionsPerPaper ||
       saved.showAnswerReview !== draft.showAnswerReview ||
       (saved.instructions ?? "") !== (draft.instructions ?? "") ||
@@ -106,6 +108,12 @@ export function AdminTestSettingsTab() {
           examSlug: slug,
           enabled: draft.enabled,
           durationMinutes: draft.durationMinutes,
+          // Only sections the format still uses; the others have no test of their own
+          sectionDurations: Object.fromEntries(
+            Object.entries(draft.sectionDurations).filter(([id]) =>
+              draft.blueprint.some((g) => g.sectionId === id),
+            ),
+          ),
           questionsPerPaper: draft.questionsPerPaper,
           showAnswerReview: draft.showAnswerReview,
           instructions: draft.instructions,
@@ -182,12 +190,12 @@ export function AdminTestSettingsTab() {
               const draft = drafts[examSlug];
               if (!draft) return null;
               const dirty = isDirty(examSlug);
-              const formatQuestions = draft.blueprint.reduce((sum, g) => sum + g.items.length, 0);
-              const formatMarks =
-                Math.round(
-                  draft.blueprint.reduce((sum, g) => sum + g.items.reduce((m, i) => m + i.marks, 0), 0) * 100,
-                ) / 100;
-              const approvedCount = draft.questionPool.reduce((sum, p) => sum + p.count, 0);
+              const size = formatSize(draft.blueprint, draft.passagePool);
+              const formatQuestions = size.questionCount;
+              const formatMarks = size.totalMarks;
+              const approvedCount =
+                draft.questionPool.reduce((sum, p) => sum + p.count, 0) +
+                draft.passagePool.reduce((sum, p) => sum + p.questionCount, 0);
               return (
                 <div
                   key={examSlug}
@@ -216,7 +224,7 @@ export function AdminTestSettingsTab() {
                   <div className="mt-4 grid grid-cols-2 gap-3">
                     <div>
                       <label className={labelClass} htmlFor={`${examSlug}-duration`}>
-                        Duration (minutes)
+                        Full test duration (minutes)
                       </label>
                       <input
                         id={`${examSlug}-duration`}
@@ -261,6 +269,58 @@ export function AdminTestSettingsTab() {
                       {draft.blueprint.length ? "Edit format" : "Set up format"}
                     </button>
                   </div>
+
+                  {(() => {
+                    // Students can take each section the format covers on its own
+                    const sectionTests = testScopes(draft).filter(
+                      (t) => t.key !== FULL_TEST && scopeGroups(draft, t.key).length > 0,
+                    );
+                    if (sectionTests.length === 0) return null;
+                    return (
+                      <div className="mt-3 rounded-xl border border-ink-100 px-3.5 py-2.5">
+                        <p className="text-xs font-bold text-ink-700">Section tests</p>
+                        <p className="text-[10px] text-ink-500">
+                          Students can take each section on its own. Leave the time empty to use the full
+                          test duration.
+                        </p>
+                        <div className="mt-2 space-y-2">
+                          {sectionTests.map((test) => (
+                            <div key={test.key} className="flex items-center gap-3">
+                              <div className="min-w-0 flex-1">
+                                <p className="truncate text-xs font-semibold text-ink-800">{test.name}</p>
+                                <p className="text-[10px] text-ink-500">
+                                  {test.questionCount} questions · {test.totalMarks} marks ·{" "}
+                                  <span className={test.available ? "text-sage-700" : "text-gold-800"}>
+                                    {test.available ? "Available" : "Coming soon — not enough approved questions"}
+                                  </span>
+                                </p>
+                              </div>
+                              <label className="sr-only" htmlFor={`${examSlug}-${test.key}-minutes`}>
+                                {test.name} time limit in minutes
+                              </label>
+                              <input
+                                id={`${examSlug}-${test.key}-minutes`}
+                                type="number"
+                                min={1}
+                                max={300}
+                                value={draft.sectionDurations[test.key] ?? ""}
+                                placeholder={String(draft.durationMinutes)}
+                                onChange={(e) => {
+                                  // Empty = no own time limit (uses the full test duration)
+                                  const sectionDurations = { ...draft.sectionDurations };
+                                  if (e.target.value === "") delete sectionDurations[test.key];
+                                  else sectionDurations[test.key] = Number(e.target.value);
+                                  updateDraft(examSlug, { sectionDurations });
+                                }}
+                                className={`${inputClass} w-20`}
+                              />
+                              <span className="text-[10px] text-ink-500">min</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-ink-100 px-3.5 py-2.5">
                     <div>

@@ -14,8 +14,37 @@ function yourAnswer(r: QuestionReview): string {
   return r.response ?? "Not answered";
 }
 
+/**
+ * Heading and encouragement that match the result. Practice papers are not calibrated, so
+ * this never predicts an official score or band.
+ */
+function remark(result: TestResult, firstName: string): { heading: string; note: string } {
+  if (result.answered === 0) {
+    return {
+      heading: `Let's try that again, ${firstName}`,
+      note: "No questions were answered this time. Take the test again when you're ready.",
+    };
+  }
+  if (result.maxScore === 0) {
+    return {
+      heading: `Thanks for completing the test, ${firstName}!`,
+      note: "Your written answers aren't marked online. Compare them with the model answers below.",
+    };
+  }
+  const p = result.percentage;
+  if (p >= 85) return { heading: `Excellent work, ${firstName}!`, note: "An outstanding result. Keep your skills sharp with another paper." };
+  if (p >= 70) return { heading: `Great job, ${firstName}!`, note: "A strong result. Review the few you missed to push even higher." };
+  if (p >= 50) return { heading: `Good effort, ${firstName}!`, note: "You're on the right track. Go through the answer review to see where marks slipped." };
+  if (p >= 30) return { heading: `Keep practising, ${firstName}`, note: "You've made a start. The answer review shows exactly where to focus next." };
+  return {
+    heading: `Every attempt helps, ${firstName}`,
+    note: "This paper was a tough one. Read the explanations below, then try another test.",
+  };
+}
+
 export function OnlineTestResult({ examShortName, candidateName, result }: Props) {
   const hasAutoMarked = result.maxScore > 0;
+  const { heading, note } = remark(result, candidateName.trim().split(/\s+/)[0] || "there");
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -23,9 +52,7 @@ export function OnlineTestResult({ examShortName, candidateName, result }: Props
         <p className="text-[11px] font-bold uppercase tracking-wider text-[#D89A3E]">
           {examShortName} Mock Test Result
         </p>
-        <h1 className="mt-2 font-display text-2xl font-bold text-[#103B47]">
-          Well done, {candidateName.split(" ")[0]}!
-        </h1>
+        <h1 className="mt-2 font-display text-2xl font-bold text-[#103B47]">{heading}</h1>
 
         {hasAutoMarked ? (
           <>
@@ -33,7 +60,7 @@ export function OnlineTestResult({ examShortName, candidateName, result }: Props
               {result.percentage}%
             </p>
             <p className="mt-1 text-sm text-ink-500">
-              {result.score} of {result.maxScore} marks
+              {result.score} of {result.maxScore} marks · {result.answered} of {result.total} answered
             </p>
           </>
         ) : (
@@ -41,6 +68,7 @@ export function OnlineTestResult({ examShortName, candidateName, result }: Props
             You answered {result.answered} of {result.total} questions.
           </p>
         )}
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-600">{note}</p>
 
         {result.unmarkedMarks > 0 && (
           <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-ink-500">

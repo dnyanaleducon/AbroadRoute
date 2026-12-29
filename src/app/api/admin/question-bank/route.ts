@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
 
   let query = supabaseAdmin
     .from("study_questions")
-    .select("*, material:study_materials(title), exam:test_prep_exams(short_name), section:test_prep_sections(name)", { count: "exact" })
+    .select("*, material:study_materials(title), passage:study_passages(title), exam:test_prep_exams(short_name), section:test_prep_sections(name)", { count: "exact" })
     .order("created_at", { ascending: false })
     .order("source_page", { ascending: true })
     .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);

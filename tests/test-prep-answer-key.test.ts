@@ -19,6 +19,9 @@ const q = (over: Partial<BankQuestionRow>): BankQuestionRow => ({
   options: ["Pacinian corpuscles", "Merkel’s receptors", "Meissner corpuscles"],
   answer: null,
   explanation: null,
+  passage_id: null,
+  passage_group: null,
+  passage_order: null,
   ...over,
 });
 

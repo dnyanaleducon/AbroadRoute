@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-labelledby="title desc">
+<title id="title">Evaporative cooling cupboard — label questions 6–9</title><desc id="desc">Schematic, not to scale. Q6 points to the water reservoir on top. Q7 points to fabric around the side. Q8 points to the front air-permeable door. Q9 points to the tray beneath the cupboard.</desc>
+<defs><pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H12V12" fill="none" stroke="#9bb6b8" stroke-width="1"/></pattern></defs>
+<rect width="800" height="540" rx="16" fill="#f7faf8"/>
+<g stroke="#175462" stroke-width="3" fill="none"><rect x="270" y="145" width="255" height="280" rx="5"/><path d="M295 175H500V400H295Z" fill="url(#mesh)"/><path d="M270 145L235 175V425H270" fill="#d4e8e8"/><path d="M270 145L295 175M525 145L500 175"/><path d="M280 287H515" stroke-dasharray="6 6"/><path d="M315 70H480V126H315Z" fill="#c6e5ec"/><path d="M330 126V150H250V230" stroke="#d49a39" stroke-width="7"/><path d="M245 447H550L535 478H260Z" fill="#dbe8e6"/></g>
+<g font-family="Arial,sans-serif" font-size="22" fill="#173f48"><text x="65" y="89">Q6: ______</text><text x="40" y="265">Q7: ______</text><text x="590" y="270">Q8: ______</text><text x="590" y="465">Q9: ______</text></g>
+<g stroke="#aa7626" stroke-width="2" fill="none"><path d="M200 85H305"/><path d="M175 260H243"/><path d="M580 263H445"/><path d="M580 460H545"/></g>
+<g fill="#aa7626"><circle cx="305" cy="85" r="5"/><circle cx="243" cy="260" r="5"/><circle cx="445" cy="263" r="5"/><circle cx="545" cy="460" r="5"/></g>
+<text x="30" y="520" font-family="Arial,sans-serif" font-size="16" fill="#53686c">Prototype schematic · not to scale · write no more than two words per label</text>
+</svg>

@@ -69,7 +69,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
         updated_at: new Date().toISOString(),
       })
       .eq("id", id)
-      .select("*, material:study_materials(title), exam:test_prep_exams(short_name), section:test_prep_sections(name)")
+      .select("*, material:study_materials(title), passage:study_passages(title), exam:test_prep_exams(short_name), section:test_prep_sections(name)")
       .single();
 
     if (error) {

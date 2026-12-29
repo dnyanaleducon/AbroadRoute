@@ -8,14 +8,24 @@ import {
   isUsableOnline,
   type BankQuestionRow,
 } from "./answerKey";
-import { blueprintMarks } from "./settings";
+import { expandPassage, stripGapLabel, type StoredPassage } from "./passages";
+import {
+  passageFits,
+  passageGroupsInPickOrder,
+  scopeDuration,
+  scopeGroups,
+  slotAccepts,
+  slotsInPickOrder,
+  type PaperSlot,
+} from "./scopes";
 import {
   AUTO_MARKED_TYPES,
   CHOICE_TYPES,
-  sameTopic,
+  FULL_TEST,
+  isPassageGroup,
   type GeneratedPaper,
-  type PaperBlueprintGroup,
-  type PaperBlueprintItem,
+  type PaperGroup,
+  type PaperPassage,
   type QuestionReview,
   type SectionScore,
   type TestModuleSettings,
@@ -55,53 +65,76 @@ export type BuildPaperResult =
   | { status: "coming_soon"; reason: string };
 
 /**
- * Fills the exam's paper format with random approved questions from study_questions and
- * stores the paper in test_papers. Every sub-question of the format needs a question of
- * the right section, type and difficulty, used once per paper; if the format is empty or
- * the bank cannot fill it, the test is "coming soon".
+ * Fills the paper format of a test (the full test, or one section's part of the format)
+ * with random approved questions from study_questions and stores the paper in test_papers.
+ * Every stand-alone sub-question needs a question of the right section, type, topic and
+ * difficulty, used once per paper; every passage slot needs a different passage of the
+ * right section and difficulty, which brings all of its approved questions. If the format
+ * is empty or the bank cannot fill it, the test is "coming soon".
  */
-export async function buildPaper(settings: TestModuleSettings): Promise<BuildPaperResult> {
-  const blueprint = settings.blueprint;
+export async function buildPaper(
+  settings: TestModuleSettings,
+  scope: string = FULL_TEST,
+): Promise<BuildPaperResult> {
+  const blueprint = scopeGroups(settings, scope);
   if (blueprint.length === 0) {
-    return { status: "coming_soon", reason: "no paper format" };
+    return { status: "coming_soon", reason: `no paper format for ${scope}` };
   }
+  const durationMinutes = scopeDuration(settings, scope);
+  const needsPassages = blueprint.some(isPassageGroup);
 
-  const { data, error } = await supabaseAdmin
-    .from("study_questions")
-    .select(BANK_QUESTION_SELECT)
-    .eq("exam_id", settings.examId)
-    .eq("status", "approved")
-    .limit(10000);
+  const [{ data, error }, passagesResult] = await Promise.all([
+    supabaseAdmin
+      .from("study_questions")
+      .select(BANK_QUESTION_SELECT)
+      .eq("exam_id", settings.examId)
+      .eq("status", "approved")
+      .limit(10000),
+    needsPassages
+      ? supabaseAdmin
+          .from("study_passages")
+          .select("id, section_id, difficulty, title, subtitle, paragraphs, question_groups")
+          .eq("exam_id", settings.examId)
+      : Promise.resolve({ data: [], error: null }),
+  ]);
   if (error) throw new Error(`study_questions fetch failed: ${error.message}`);
+  if (passagesResult.error) throw new Error(`study_passages fetch failed: ${passagesResult.error.message}`);
 
   const bank = ((data ?? []) as BankQuestionRow[]).filter(isUsableOnline);
   if (bank.length === 0) {
     return { status: "coming_soon", reason: "no approved questions" };
   }
 
-  // Slots asking for a specific difficulty pick first, so "any" slots don't use up
-  // the only question of a difficulty another slot needs.
-  type Slot = { group: PaperBlueprintGroup; groupIndex: number; item: PaperBlueprintItem; order: number };
-  const slots: Slot[] = [];
-  blueprint.forEach((group, groupIndex) =>
-    group.items.forEach((item) => slots.push({ group, groupIndex, item, order: slots.length })),
+  // Passage slots: a different passage each, among those with approved questions
+  const questionsOf = new Map<string, BankQuestionRow[]>();
+  for (const q of bank) {
+    if (q.passage_id) questionsOf.set(q.passage_id, [...(questionsOf.get(q.passage_id) ?? []), q]);
+  }
+  const passages = shuffle(
+    ((passagesResult.data ?? []) as StoredPassage[]).filter((p) => questionsOf.has(p.id)),
   );
-  const pickOrder = [...slots].sort(
-    (a, b) => Number(a.item.difficulty === "any") - Number(b.item.difficulty === "any"),
-  );
-
-  const shuffled = shuffle(bank);
-  const used = new Set<string>();
-  const picked = new Map<number, BankQuestionRow>();
-  for (const slot of pickOrder) {
-    const question = shuffled.find(
-      (q) =>
-        !used.has(q.id) &&
-        q.question_type === slot.group.questionType &&
-        (!slot.group.sectionId || q.section_id === slot.group.sectionId) &&
-        (!slot.group.topic?.trim() || sameTopic(q.topic, slot.group.topic)) &&
-        (slot.item.difficulty === "any" || q.difficulty === slot.item.difficulty),
+  const pickedPassage = new Map<number, StoredPassage>();
+  for (const { group, groupIndex } of passageGroupsInPickOrder(blueprint)) {
+    const passage = passages.find(
+      (p) =>
+        ![...pickedPassage.values()].includes(p) &&
+        passageFits(group, { sectionId: p.section_id, difficulty: p.difficulty }),
     );
+    if (!passage) {
+      return {
+        status: "coming_soon",
+        reason: `not enough approved passages for "${group.title}" (${group.items[0]?.difficulty ?? "any"})`,
+      };
+    }
+    pickedPassage.set(groupIndex, passage);
+  }
+
+  // Stand-alone slots: never a passage's question, which only makes sense with its passage
+  const standalone = shuffle(bank.filter((q) => !q.passage_id));
+  const used = new Set<string>();
+  const picked = new Map<PaperSlot, BankQuestionRow>();
+  for (const slot of slotsInPickOrder(blueprint)) {
+    const question = standalone.find((q) => !used.has(q.id) && slotAccepts(slot, q));
     if (!question) {
       return {
         status: "coming_soon",
@@ -111,37 +144,78 @@ export async function buildPaper(settings: TestModuleSettings): Promise<BuildPap
       };
     }
     used.add(question.id);
-    picked.set(slot.order, question);
+    picked.set(slot, question);
+  }
+  const slotsByGroup = new Map<number, PaperSlot[]>();
+  for (const slot of [...picked.keys()].sort((a, b) => a.order - b.order)) {
+    slotsByGroup.set(slot.groupIndex, [...(slotsByGroup.get(slot.groupIndex) ?? []), slot]);
   }
 
-  const items: PaperItem[] = slots.map((slot) => {
-    const q = picked.get(slot.order)!;
-    return {
-      questionId: q.id,
-      marks: slot.item.marks,
-      groupIndex: slot.groupIndex,
-      section: sectionName(settings, q.section_id, slot.group.sectionId),
-    };
+  // Lay the paper out in format order, numbering questions 1..n across it
+  const groups: PaperGroup[] = [];
+  const paperPassages: PaperPassage[] = [];
+  const items: PaperItem[] = [];
+  const byId = new Map(bank.map((q) => [q.id, q]));
+  blueprint.forEach((group, groupIndex) => {
+    const passage = pickedPassage.get(groupIndex);
+    if (passage) {
+      const expanded = expandPassage(
+        passage,
+        questionsOf.get(passage.id) ?? [],
+        paperPassages.length,
+        paperPassages.length + 1,
+        items.length + 1,
+      );
+      const marks = group.items[0]?.marks ?? 1;
+      for (const { id, groupOffset } of expanded.questions) {
+        items.push({
+          questionId: id,
+          marks,
+          groupIndex: groups.length + groupOffset,
+          section: sectionName(settings, passage.section_id, group.sectionId),
+        });
+      }
+      groups.push(...expanded.groups);
+      paperPassages.push({
+        number: paperPassages.length + 1,
+        title: passage.title,
+        subtitle: passage.subtitle,
+        paragraphs: passage.paragraphs,
+      });
+      return;
+    }
+    const slots = slotsByGroup.get(groupIndex) ?? [];
+    if (slots.length === 0) return;
+    for (const slot of slots) {
+      const q = picked.get(slot)!;
+      items.push({
+        questionId: q.id,
+        marks: slot.item.marks,
+        groupIndex: groups.length,
+        section: sectionName(settings, q.section_id, group.sectionId),
+      });
+    }
+    groups.push({ title: group.title, instructions: group.instructions, passageIndex: null, display: null });
   });
 
   const { data: row, error: insertError } = await supabaseAdmin
     .from("test_papers")
-    .insert({ exam_id: settings.examId, duration_minutes: settings.durationMinutes, items })
+    .insert({ exam_id: settings.examId, duration_minutes: durationMinutes, items })
     .select("id")
     .single();
   if (insertError || !row) {
     throw new Error(`test_papers insert failed: ${insertError?.message ?? "no row"}`);
   }
-  const byId = new Map(bank.map((q) => [q.id, q]));
 
   return {
     status: "ready",
     paper: {
       paperId: row.id as string,
       examSlug: settings.examSlug,
-      durationMinutes: settings.durationMinutes,
-      totalMarks: blueprintMarks(blueprint),
-      groups: blueprint.map(({ title, instructions }) => ({ title, instructions })),
+      durationMinutes,
+      totalMarks: round2(items.reduce((sum, i) => sum + i.marks, 0)),
+      groups,
+      passages: paperPassages,
       questions: items.map((item) => {
         const q = byId.get(item.questionId)!;
         return {
@@ -150,7 +224,8 @@ export async function buildPaper(settings: TestModuleSettings): Promise<BuildPap
           section: item.section,
           type: q.question_type,
           marks: item.marks,
-          prompt: q.question,
+          // "Q19 — Market Row feature": the paper shows its own question numbers
+          prompt: q.passage_id ? stripGapLabel(q.question) : q.question,
           options: choiceOptions(q),
         };
       }),
@@ -251,7 +326,7 @@ export async function gradePaper(
       id: q.id,
       section,
       type: q.question_type,
-      prompt: q.question,
+      prompt: q.passage_id ? stripGapLabel(q.question) : q.question,
       marks: item.marks,
       awarded,
       isCorrect,

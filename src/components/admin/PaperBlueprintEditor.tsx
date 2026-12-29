@@ -20,13 +20,16 @@ import {
   type QuestionType,
 } from "@/lib/studyMaterials/questionTypes";
 import {
+  isPassageGroup,
   sameTopic,
   type BlueprintDifficulty,
   type PaperBlueprintGroup,
   type PaperBlueprintItem,
+  type PassagePoolEntry,
   type QuestionPoolCount,
   type TestModuleSettings,
 } from "@/lib/testPrep/types";
+import { formatSize, passageFits, shortfall } from "@/lib/testPrep/scopes";
 
 const inputClass =
   "w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-900 placeholder-ink-400 focus:border-[#1D5A6C] focus:outline-none focus:ring-1 focus:ring-[#1D5A6C]";
@@ -60,6 +63,27 @@ function newGroup(questionType: QuestionType = "short_answer"): PaperBlueprintGr
     questionType,
     items: Array.from({ length: 5 }, () => ({ marks: 1, difficulty: "any" as BlueprintDifficulty })),
   };
+}
+
+/** A slot that draws one whole reading passage with its questions. */
+function newPassageGroup(sectionId: string | null): PaperBlueprintGroup {
+  return {
+    id: crypto.randomUUID(),
+    kind: "passage",
+    title: "Reading passage",
+    instructions: null,
+    sectionId,
+    // Not used for a passage: its questions keep their own types
+    questionType: "mcq",
+    items: [{ marks: 1, difficulty: "any" }],
+  };
+}
+
+/** Passages that can fill a passage slot. */
+function checkPassageAvailability(group: PaperBlueprintGroup, passages: PassagePoolEntry[]) {
+  const fitting = passages.filter((p) => passageFits(group, p));
+  const sizes = [...new Set(fitting.map((p) => p.questionCount))].sort((a, b) => a - b);
+  return { totalHave: fitting.length, sizes };
 }
 
 /** Checks a group's sub-questions against the approved questions available for its section/type. */
@@ -103,16 +127,20 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
     [settings.sections],
   );
 
-  const totals = useMemo(
-    () => ({
-      questions: groups.reduce((sum, g) => sum + g.items.length, 0),
-      marks: round(groups.reduce((sum, g) => sum + groupMarks(g), 0)),
-    }),
-    [groups],
-  );
+  const totals = useMemo(() => {
+    const size = formatSize(groups, settings.passagePool);
+    return { questions: size.questionCount, marks: size.totalMarks, varies: size.varies };
+  }, [groups, settings.passagePool]);
+  // Each group on its own; shortfall() also catches slots competing for the same questions
   const problems = groups
-    .map((g, i) => ({ index: i, ...checkAvailability(g, settings.questionPool) }))
-    .filter((r) => r.shortfalls.length > 0);
+    .map((g, i) => ({
+      index: i,
+      short: isPassageGroup(g)
+        ? checkPassageAvailability(g, settings.passagePool).totalHave === 0
+        : checkAvailability(g, settings.questionPool).shortfalls.length > 0,
+    }))
+    .filter((r) => r.short);
+  const overall = shortfall(groups, { questions: settings.questionPool, passages: settings.passagePool });
   const invalid = groups.some((g) => !g.title.trim() || g.items.length === 0 || g.items.some((i) => !(i.marks > 0)));
 
   const updateGroup = (id: string, patch: Partial<PaperBlueprintGroup>) =>
@@ -188,20 +216,8 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
           )}
 
           {groups.map((group, index) => {
-            const { totalHave, shortfalls } = checkAvailability(group, settings.questionPool);
-            const uniformMarks = group.items.every((i) => i.marks === group.items[0]?.marks);
-            const uniformDifficulty = group.items.every((i) => i.difficulty === group.items[0]?.difficulty);
-            return (
-              <div key={group.id} className="rounded-2xl border border-ink-200 p-4">
-                {/* Group header */}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-lg bg-[#1D5A6C] px-2.5 py-1 text-[11px] font-bold text-white">
-                    Q{index + 1}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-ink-700">
-                      {group.items.length} × sub-questions · {groupMarks(group)} marks
-                    </span>
+            const controls = (
+              <>
                     <button
                       onClick={() => moveGroup(index, -1)}
                       disabled={index === 0}
@@ -238,6 +254,120 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
+              </>
+            );
+
+            if (isPassageGroup(group)) {
+              const item = group.items[0] ?? { marks: 1, difficulty: "any" as BlueprintDifficulty };
+              const { totalHave, sizes } = checkPassageAvailability(group, settings.passagePool);
+              return (
+                <div key={group.id} className="rounded-2xl border border-amethyst-200 bg-amethyst-50/30 p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-lg bg-amethyst-700 px-2.5 py-1 text-[11px] font-bold text-white">
+                      Q{index + 1} · Reading passage
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-bold text-ink-700">
+                        Whole passage with its questions · {item.marks} mark{item.marks === 1 ? "" : "s"} each
+                      </span>
+                      {controls}
+                    </div>
+                  </div>
+                  <p className="mt-2 text-[11px] text-ink-500">
+                    Draws one passage that isn&apos;t used elsewhere on the paper, with all its approved
+                    questions under their own instructions. Students read it beside the questions.
+                  </p>
+                  <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+                    <div className="md:col-span-2">
+                      <label className={labelClass}>Label (admin only)</label>
+                      <input
+                        type="text"
+                        value={group.title}
+                        onChange={(e) => updateGroup(group.id, { title: e.target.value })}
+                        placeholder="e.g., Passage 1 (easier)"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelClass}>Exam section</label>
+                      <select
+                        value={group.sectionId ?? ""}
+                        onChange={(e) => updateGroup(group.id, { sectionId: e.target.value || null })}
+                        className={inputClass}
+                      >
+                        <option value="">Any section</option>
+                        {settings.sections.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className={labelClass}>Passage difficulty</label>
+                        <select
+                          value={item.difficulty}
+                          onChange={(e) => updateItem(group.id, 0, { difficulty: e.target.value as BlueprintDifficulty })}
+                          className={inputClass}
+                        >
+                          {DIFFICULTY_OPTIONS.map((d) => (
+                            <option key={d.value} value={d.value}>
+                              {d.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className={labelClass}>Marks per question</label>
+                        <input
+                          type="number"
+                          min={0.25}
+                          step={0.25}
+                          value={item.marks}
+                          onChange={(e) => updateItem(group.id, 0, { marks: Number(e.target.value) })}
+                          className={inputClass}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className={`mt-3 flex items-start gap-2 rounded-xl px-3 py-2 text-[11px] font-semibold ${
+                      totalHave ? "bg-sage-50 text-sage-800" : "bg-gold-50 text-gold-800"
+                    }`}
+                  >
+                    {totalHave ? (
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    ) : (
+                      <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    )}
+                    <span>
+                      {totalHave} passage{totalHave === 1 ? "" : "s"} with approved questions in{" "}
+                      {group.sectionId ? sectionNames[group.sectionId] ?? "this section" : "any section"}
+                      {totalHave
+                        ? ` — ${sizes.join(" or ")} questions each.`
+                        : " — import or approve passage questions to use this slot."}
+                    </span>
+                  </div>
+                </div>
+              );
+            }
+
+            const { totalHave, shortfalls } = checkAvailability(group, settings.questionPool);
+            const uniformMarks = group.items.every((i) => i.marks === group.items[0]?.marks);
+            const uniformDifficulty = group.items.every((i) => i.difficulty === group.items[0]?.difficulty);
+            return (
+              <div key={group.id} className="rounded-2xl border border-ink-200 p-4">
+                {/* Group header */}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-lg bg-[#1D5A6C] px-2.5 py-1 text-[11px] font-bold text-white">
+                    Q{index + 1}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-bold text-ink-700">
+                      {group.items.length} × sub-questions · {groupMarks(group)} marks
+                    </span>
+                    {controls}
                   </div>
                 </div>
 
@@ -401,24 +531,54 @@ export function PaperBlueprintEditor({ settings, saving, onCancel, onSave }: Pro
             );
           })}
 
-          <button
-            onClick={() => setGroups((prev) => [...prev, newGroup(prev[prev.length - 1]?.questionType)])}
-            className="flex w-full items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-ink-200 py-3 text-xs font-bold text-ink-600 hover:border-[#1D5A6C]/40 hover:text-[#1D5A6C]"
-          >
-            <Plus className="h-4 w-4" /> Add question
-          </button>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button
+              onClick={() =>
+                setGroups((prev) => {
+                  const lastQuestions = [...prev].reverse().find((g) => !isPassageGroup(g));
+                  return [...prev, newGroup(lastQuestions?.questionType)];
+                })
+              }
+              className="flex w-full items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-ink-200 py-3 text-xs font-bold text-ink-600 hover:border-[#1D5A6C]/40 hover:text-[#1D5A6C]"
+            >
+              <Plus className="h-4 w-4" /> Add question
+            </button>
+            <button
+              onClick={() =>
+                setGroups((prev) => [
+                  ...prev,
+                  newPassageGroup(
+                    settings.sections.find((s) => s.name.toLowerCase() === "reading")?.id ?? null,
+                  ),
+                ])
+              }
+              className="flex w-full items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-amethyst-200 py-3 text-xs font-bold text-amethyst-700 hover:border-amethyst-400"
+            >
+              <Plus className="h-4 w-4" /> Add reading passage
+            </button>
+          </div>
         </div>
 
         {/* Footer */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 p-5">
           <div className="text-[11px] text-ink-600">
             <span className="font-bold text-ink-900">{groups.length}</span> questions ·{" "}
-            <span className="font-bold text-ink-900">{totals.questions}</span> sub-questions ·{" "}
-            <span className="font-bold text-ink-900">{totals.marks}</span> total marks
-            {problems.length > 0 && (
+            <span className="font-bold text-ink-900">
+              {totals.varies ? "at least " : ""}
+              {totals.questions}
+            </span>{" "}
+            sub-questions · <span className="font-bold text-ink-900">{totals.marks}</span> total marks
+            {problems.length > 0 ? (
               <span className="ml-2 font-semibold text-gold-700">
                 · {problems.map((p) => `Q${p.index + 1}`).join(", ")} can&apos;t be filled yet
               </span>
+            ) : (
+              groups.length > 0 &&
+              overall && (
+                <span className="ml-2 font-semibold text-gold-700">
+                  · Can&apos;t fill the whole paper yet: {overall}
+                </span>
+              )
             )}
           </div>
           <div className="flex items-center gap-2">

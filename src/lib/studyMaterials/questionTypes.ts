@@ -17,7 +17,11 @@ export const DIFFICULTIES: Difficulty[] = ["easy", "medium", "hard"];
 
 export interface MaterialQuestion {
   id: string;
-  material_id: string;
+  /** Null for imported questions, which have no source PDF. */
+  material_id: string | null;
+  /** Reading passage the question belongs to (imported reading sets). */
+  passage_id?: string | null;
+  passage_order?: number | null;
   run_id: string | null;
   exam_id: string | null;
   section_id: string | null;
@@ -37,6 +41,7 @@ export interface MaterialQuestion {
   created_at: string;
   updated_at: string;
   material?: { title: string } | null;
+  passage?: { title: string } | null;
   exam?: { short_name: string } | null;
   section?: { name: string } | null;
 }

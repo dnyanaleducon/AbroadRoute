@@ -818,8 +818,18 @@ export function AdminQuestionExtractionTab({ programsList }: Props) {
                       )}
                       {q.topic && <span className="rounded-md bg-ink-100 px-2 py-0.5 text-ink-600">{q.topic}</span>}
                       <span className="text-ink-400">
-                        {q.material?.title ?? "Unknown material"}
-                        {q.source_page ? ` · p. ${q.source_page}` : ""} · {q.origin === "extract" ? "from material" : "AI-generated"}
+                        {q.passage_id ? (
+                          <>
+                            Passage: {q.passage?.title ?? "Reading passage"}
+                            {q.passage_order ? ` · Q${q.passage_order}` : ""} · imported
+                          </>
+                        ) : (
+                          <>
+                            {q.material?.title ?? "Unknown material"}
+                            {q.source_page ? ` · p. ${q.source_page}` : ""} ·{" "}
+                            {q.origin === "extract" ? "from material" : "AI-generated"}
+                          </>
+                        )}
                       </span>
                     </div>
 

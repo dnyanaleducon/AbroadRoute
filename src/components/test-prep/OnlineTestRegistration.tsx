@@ -5,7 +5,7 @@ import { LeadConsentCheckbox } from "@/components/ui/ConsentText";
 import { LEAD_NOTICE, newSubmissionId } from "@/lib/consent/notices";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, Loader2, Mail, Phone, User } from "lucide-react";
-import type { GeneratedPaper, PaperResponse, TestResult } from "@/lib/testPrep/types";
+import { FULL_TEST, type GeneratedPaper, type PaperResponse, type TestResult, type TestScope } from "@/lib/testPrep/types";
 import { OnlineTestPaper, PaperAnswers } from "./OnlineTestPaper";
 import { OnlineTestResult } from "./OnlineTestResult";
 
@@ -14,13 +14,21 @@ export interface OnlineTestExam {
   name: string;
   shortName: string;
   fullName: string;
-  sections: string[];
-  durationMinutes: number;
-  /** Sub-questions in the paper format; null when no format is set. */
-  questionCount: number | null;
-  /** Total marks of the paper format; null when no format is set. */
-  totalMarks: number | null;
+  /** Section tests and the full test, in display order. */
+  tests: TestScope[];
   instructions: string | null;
+}
+
+const COMING_SOON_MESSAGE =
+  "We're preparing the question paper for this test — please check back shortly.";
+
+function testSummary(test: TestScope): string {
+  const passages = test.passageCount
+    ? `${test.passageCount} passage${test.passageCount === 1 ? "" : "s"} · `
+    : "";
+  // Passages of different lengths: the paper has at least this many questions
+  const more = test.questionCountVaries ? "+" : "";
+  return `${passages}${test.questionCount}${more} questions · ${test.durationMinutes} min`;
 }
 
 export interface OnlineTestCandidate {
@@ -52,7 +60,16 @@ function validate(candidate: OnlineTestCandidate): string | null {
 }
 
 export function OnlineTestRegistration({ exam }: Props) {
-  const [stage, setStage] = useState<Stage>("register");
+  const anyAvailable = exam.tests.some((t) => t.available);
+  // Nothing can be taken yet: say so before asking for the student's details
+  const [stage, setStage] = useState<Stage>(anyAvailable ? "register" : "coming-soon");
+  const [selectedKey, setSelectedKey] = useState(
+    () => exam.tests.find((t) => t.available)?.key ?? null,
+  );
+  const selected = exam.tests.find((t) => t.key === selectedKey) ?? null;
+  // "IELTS Reading" for a section test, "IELTS" for the full test
+  const testTitle =
+    selected && selected.key !== FULL_TEST ? `${exam.shortName} ${selected.name}` : exam.shortName;
   const [candidate, setCandidate] = useState<OnlineTestCandidate>({
     fullName: "",
     phone: "",
@@ -64,15 +81,17 @@ export function OnlineTestRegistration({ exam }: Props) {
   // One id per registration, kept across retries so the server never saves it twice
   const submissionId = useRef("");
   const [paper, setPaper] = useState<GeneratedPaper | null>(null);
-  const [comingSoonMessage, setComingSoonMessage] = useState("");
+  /** The test `paper` was drawn for. */
+  const paperScope = useRef<string | null>(null);
+  const [comingSoonMessage, setComingSoonMessage] = useState(COMING_SOON_MESSAGE);
   const [result, setResult] = useState<TestResult | null>(null);
 
-  /** Draws a paper from the exam's format; null when the test is coming soon. */
-  const drawPaper = async (): Promise<GeneratedPaper | null> => {
+  /** Draws a paper for the chosen test; null when it is coming soon. */
+  const drawPaper = async (scope: string): Promise<GeneratedPaper | null> => {
     const res = await fetch("/api/test-prep/paper", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ examSlug: exam.slug }),
+      body: JSON.stringify({ examSlug: exam.slug, scope }),
     });
     const data = (await res.json()) as PaperResponse & { error?: string };
     if (!res.ok) {
@@ -147,15 +166,22 @@ export function OnlineTestRegistration({ exam }: Props) {
       setError("Please accept the consent to continue.");
       return;
     }
+    if (!selected?.available) {
+      setError("Please choose a test to take.");
+      return;
+    }
 
     setError(null);
     setSubmitting(true);
     try {
       // Check the paper format and draw the paper first: if the test isn't ready, say
       // "coming soon" instead of registering the student for a test that can't start.
-      // A paper drawn on an earlier try (when saving the details failed) is reused.
-      const drawn = paper ?? (await drawPaper());
+      // A paper drawn on an earlier try (when saving the details failed) is reused if it
+      // is for the same test.
+      const drawn =
+        paper && paperScope.current === selected.key ? paper : await drawPaper(selected.key);
       if (!drawn) return;
+      paperScope.current = selected.key;
       setPaper(drawn);
 
       submissionId.current ||= newSubmissionId();
@@ -199,7 +225,7 @@ export function OnlineTestRegistration({ exam }: Props) {
   if (stage === "result" && result) {
     return (
       <OnlineTestResult
-        examShortName={exam.shortName}
+        examShortName={testTitle}
         candidateName={candidate.fullName}
         result={result}
       />
@@ -209,7 +235,7 @@ export function OnlineTestRegistration({ exam }: Props) {
   if (stage === "test" && paper) {
     return (
       <OnlineTestPaper
-        examShortName={exam.shortName}
+        examShortName={testTitle}
         paper={paper}
         submitting={submitting}
         error={error}
@@ -231,26 +257,32 @@ export function OnlineTestRegistration({ exam }: Props) {
           Coming Soon
         </p>
         <h1 className="mt-1 font-display text-xl font-bold text-[#103B47]">
-          {exam.shortName} Online Test
+          {anyAvailable ? testTitle : exam.shortName} Online Test
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-500">{comingSoonMessage}</p>
-        <Link
-          href={`/test-prep/${exam.slug}`}
-          className="mt-6 inline-flex min-h-[44px] items-center rounded-xl bg-[#D89A3E] px-5 py-2 text-sm font-bold text-ink-950"
-        >
-          Back to {exam.shortName} Guide
-        </Link>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          {anyAvailable && (
+            <button
+              type="button"
+              onClick={() => {
+                setError(null);
+                setStage("register");
+              }}
+              className="inline-flex min-h-[44px] items-center rounded-xl border border-[#D9CFB8] px-5 py-2 text-sm font-bold text-[#103B47] hover:bg-[#FDFCF7]"
+            >
+              Choose another test
+            </button>
+          )}
+          <Link
+            href={`/test-prep/${exam.slug}`}
+            className="inline-flex min-h-[44px] items-center rounded-xl bg-[#D89A3E] px-5 py-2 text-sm font-bold text-ink-950"
+          >
+            Back to {exam.shortName} Guide
+          </Link>
+        </div>
       </div>
     );
   }
-
-  const paperSummary = [
-    exam.questionCount !== null ? `${exam.questionCount} questions` : null,
-    exam.totalMarks !== null ? `${exam.totalMarks} marks` : null,
-    `${exam.durationMinutes} minutes`,
-  ]
-    .filter(Boolean)
-    .join(" · ");
 
   return (
     <div className="mx-auto max-w-xl rounded-3xl border border-[#D9CFB8]/80 bg-white p-6 sm:p-8 shadow-sm">
@@ -261,8 +293,8 @@ export function OnlineTestRegistration({ exam }: Props) {
         {exam.name} Online Test
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-ink-500">
-        {exam.questionCount !== null ? `${paperSummary}. ` : ""}Fill in your details to start.
-        Your paper is generated as soon as you submit.
+        Choose a section or the full test, then fill in your details to start. Your paper is
+        generated as soon as you submit.
       </p>
 
       {exam.instructions && (
@@ -271,18 +303,42 @@ export function OnlineTestRegistration({ exam }: Props) {
         </div>
       )}
 
-      {exam.sections.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {exam.sections.map((section) => (
-            <li
-              key={section}
-              className="rounded-full border border-[#D9CFB8]/70 bg-[#FDFCF7] px-3 py-1 text-[11px] font-semibold text-ink-600"
-            >
-              {section}
-            </li>
-          ))}
-        </ul>
-      )}
+      <fieldset className="mt-5">
+        <legend className="text-xs font-bold text-ink-700">Choose your test</legend>
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {exam.tests.map((test) => {
+            const isSelected = test.key === selectedKey;
+            return (
+              <label
+                key={test.key}
+                className={`flex min-h-[44px] items-start gap-3 rounded-2xl border px-4 py-3 transition ${
+                  !test.available
+                    ? "cursor-not-allowed border-[#D9CFB8]/50 bg-ink-50/60 opacity-70"
+                    : isSelected
+                      ? "cursor-pointer border-[#D89A3E] bg-[#D89A3E]/10 ring-2 ring-[#D89A3E]/20"
+                      : "cursor-pointer border-[#D9CFB8] bg-[#FDFCF7] hover:border-[#D89A3E]/60"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="ot-test"
+                  value={test.key}
+                  checked={isSelected}
+                  disabled={!test.available || submitting}
+                  onChange={() => setSelectedKey(test.key)}
+                  className="mt-0.5 accent-[#D89A3E]"
+                />
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold text-[#103B47]">{test.name}</span>
+                  <span className="block text-[11px] text-ink-500">
+                    {test.available ? testSummary(test) : "Coming soon"}
+                  </span>
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
         <div>
@@ -373,7 +429,7 @@ export function OnlineTestRegistration({ exam }: Props) {
             </>
           ) : (
             <>
-              <span>Start My {exam.shortName} Test</span>
+              <span>Start My {testTitle} Test</span>
               <ArrowRight className="h-4 w-4" />
             </>
           )}

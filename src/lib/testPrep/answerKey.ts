@@ -13,16 +13,25 @@ export interface BankQuestionRow {
   options: string[] | null;
   answer: string | null;
   explanation: string | null;
+  /** study_passages.id for a reading-passage question; null for a stand-alone question. */
+  passage_id: string | null;
+  passage_group: string | null;
+  passage_order: number | null;
 }
 
 export const BANK_QUESTION_SELECT =
-  "id, section_id, topic, question_type, difficulty, question, options, answer, explanation";
+  "id, section_id, topic, question_type, difficulty, question, options, answer, explanation, passage_id, passage_group, passage_order";
 
 const TRUE_FALSE_OPTIONS = ["True", "False"];
 
-/** Lower-case, single spaces, no surrounding quotes or trailing full stop: for comparing answers. */
+/**
+ * Lower-case, single spaces, straight apostrophes, no surrounding quotes or trailing full stop:
+ * for comparing answers.
+ */
 export function normalise(text: string): string {
   return text
+    .normalize("NFKC")
+    .replace(/(\p{L})[’‘](\p{L})/gu, "$1'$2")
     .trim()
     .replace(/^["'“‘]+|["'”’]+$/g, "")
     .replace(/[.。]+$/, "")
